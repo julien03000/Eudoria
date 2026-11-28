@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-28 (étape 2 démarrée : branche `etape-02-avatars`, plan de la 2.1 proposé)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : **plan proposé, en attente de l'OK du porteur**
+**Dernière mise à jour :** 2026-11-28 (2.1 : plan validé, phase R faite → point de contrôle R)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; **phase R faite, point de contrôle R**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -31,7 +31,7 @@
 |---|---|---|
 | Animation Blueprints / Control Rig : préciser la règle « aucune logique Blueprint » (condition de l'étape 2) | Étape 2 | ADR-0003, ADR-0008 |
 | Évaluation de MetaHuman : vue de son propre corps à la 1re personne, coût, IK du corps entier en VR, licence, taille LFS | Étape 2 | ROADMAP, ADR-0008 |
-| Nom d'affichage libre distinct du pseudo (sosies d'alphabets, modération) | Étape 2 | 1.2 |
+| ~~Nom d'affichage libre distinct du pseudo~~ — **abandonné** (décision du porteur, 2026-11-28 : le nom affiché est le pseudo) | Clos | 1.2 |
 | Identité visuelle et ergonomie des écrans (contraste) ; Widget Blueprints pour la mise en page à reconsidérer | Chantier transverse, au plus tard étape 2 | 1.5 |
 | Passage à **32 Go de RAM**, puis **campagne 2** de mesures (Lumen logiciel **et matériel**, même scène) | Avant l'étape 3 | 1.7 |
 | Compilation d'Unreal depuis les sources (serveurs dédiés) ; brancher le vérificateur de tickets dans `PreLogin` | Étape 3 | ADR-0004, 1.6 |
@@ -389,9 +389,23 @@
   production » en 5.8, mais rien d'officiel sur la forme du visage à l'exécution), méthode R → P → M avec points de
   contrôle, critères E1–E6, alternatives A–E, actions manuelles M1–M8, risques 16 Go.
 
-1. **Porteur** : relire le plan et répondre aux décisions D1 à D6 (§ 8.1), puis donner ton OK.
-2. **Claude, après l'OK** : phase R (recherche, sans rien installer), puis point de contrôle R avec la liste exacte
-   des téléchargements.
+- **Plan 2.1 ✅ validé par le porteur le 2026-11-28** : D1, D2, D3, D6 = recommandations ; D5 = compromis E (bibliothèque
+  de visages + reste réglable), avec vérification prioritaire du **mélange de visages dans le jeu** et estimation des
+  combinaisons ; D4 = test réel au **Meta Quest** (Link / Air Link) au point P, liste des installations d'abord ;
+  **nom affiché = pseudo, décision définitive** (idée de nom d'affichage retirée de la ROADMAP).
+- **Phase R faite (2026-11-28)** : `docs/research/2026-11-avatars.md`. Principaux constats :
+  - tout est déjà dans le moteur (MetaHuman, Mutable, RigLogic, DNACalib, IK, OpenXR) : **rien à installer** ;
+  - **mélange de visages officiel impossible dans le jeu** (doc Epic + code réservé à l'éditeur + licence « Engine
+    Tools ») ; **voie non officielle** proposée (morphoses Mutable + DNA recalculé par DNACalib) → essai P1 en premier ;
+  - ~20 visages sans mélange contre ~1 730 avec mélange de 2 (pas de 10 %) pour 20 visages préparés ;
+  - MetaHuman impose des Animation Blueprints d'Epic (post-traitement) → règle R1 probable ;
+  - licence : créateur dans le jeu OK ; interdits : modules d'éditeur dans le client, entraînement d'IA ;
+  - **Meta Horizon Link déjà installé** (1,7 Go sur C:, moteur OpenXR actif) : rien à installer pour le casque.
+
+1. **Porteur** : relire la note de recherche ; répondre aux questions du § 8 (modèle de Quest, câble ou Air Link) ;
+   valider la liste des téléchargements du § 9 (T1 : exemple Mutable 5.8 sur Fab) et l'ordre des essais du § 10 ;
+   donner le feu vert de la phase P.
+2. **Claude, après le feu vert** : phase P, en commençant par l'essai P1 (mélange de visages).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

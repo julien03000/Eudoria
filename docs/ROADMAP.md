@@ -143,9 +143,9 @@ visage). La règle « aucune logique Blueprint » devra être précisée pour eu
 anime le personnage en C++, sans graphe ni IK.)
 **Livrable :** éditeur d'avatar dans le client Unreal (apparence de base, couleurs, quelques vêtements) ; les paramètres de l'avatar sont stockés par le noyau et rattachés au compte.
 **Validation :** l'ADR avatar est validé ; je personnalise mon avatar, je me reconnecte depuis un autre poste, je retrouve exactement le même avatar.
-**Idée future (à décider au démarrage de l'étape, choix du porteur du 2026-11-24) :** un **« nom d'affichage » libre**
-(accents, autres alphabets), distinct du **pseudo unique** (ASCII, sert d'identifiant public, étape 1.2). Il faudra alors
-traiter les noms « sosies » (caractères qui se ressemblent d'un alphabet à l'autre) et la modération.
+**Nom affiché (décision définitive du porteur, 2026-11-28) :** le nom affiché dans EUDORIA est le **pseudo** (unique,
+étape 1.2). **Pas de nom d'affichage séparé** : l'idée d'un nom libre (accents, autres alphabets) est abandonnée
+(décision reprise dans l'ADR-0009).
 
 ## Étape 3 — Premier environnement multijoueur
 

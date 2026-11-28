@@ -1,7 +1,7 @@
 # Étape 2.1 — Évaluation de l'avatar : MetaHuman ou autre, et règle des Animation Blueprints
 
-> Statut : **📝 plan proposé le 2026-11-28, en attente de l'OK du porteur.** Aucun code, aucun téléchargement,
-> aucune installation avant cet OK.
+> Statut : **✅ plan validé par le porteur le 2026-11-28** (décisions au § 8.1.1). Phase R faite :
+> `docs/research/2026-11-avatars.md` → **point de contrôle R**.
 >
 > Portée : **la seule sous-étape 2.1**. Le découpage du reste de l'étape 2 (stockage de l'avatar par le noyau, éditeur
 > d'avatar, etc.) sera proposé **après** l'ADR-0009, parce qu'il en dépend.
@@ -161,6 +161,18 @@ analyse, documents. Rien n'est installé ni téléchargé sans ton accord explic
 | D4 | As-tu un **casque VR** utilisable sur ce PC ? Sinon, IK testé avec des cibles simulées. | Simulé suffit pour la 2.1 |
 | D5 | Le **compromis E** (visage choisi parmi des visages préparés, le reste réglable) est-il **acceptable a priori** pour toi, ou un visage sculptable dans le jeu est-il **indispensable** ? | À toi : ça change le poids du critère E1 |
 | D6 | Durée maximale de l'évaluation avant de faire le point | **~4 sessions** (R : 1, P : 2, M : 1) |
+
+### 8.1.1 Décisions du porteur (2026-11-28) — plan ✅ validé
+- **D1, D2, D3, D6** : recommandations retenues.
+- **D5** : **compromis E accepté** (visage choisi dans une bibliothèque de visages préparés, tout le reste réglable).
+  Demande : vérifier **en priorité** si l'on peut **mélanger plusieurs visages dans le jeu** (ex. 60 % A + 40 % B),
+  et **estimer le nombre de combinaisons** possibles.
+- **D4** : le porteur a un **Meta Quest**. Au point P : proposer un **test réel** du corps à la première personne avec
+  le casque relié au PC (Link ou Air Link), en plus des cibles simulées. **Lister d'abord ce qu'il faut installer**
+  (taille, part sur C:) et **attendre l'accord** avant toute installation.
+- **Nom affiché (§ 8.3)** : **décision définitive — le nom affiché est le pseudo**, pas de nom d'affichage séparé
+  (ni N2 ni N3). Idée retirée de la ROADMAP ; à reprendre dans l'ADR-0009.
+- Phase R lancée le 2026-11-28 ; arrêt au point de contrôle R.
 
 ### 8.2 À prendre en fin de 2.1 : la règle des Animation Blueprints (précision de l'ADR-0003)
 Options que je présenterai, avec ce que le prototype aura montré :
