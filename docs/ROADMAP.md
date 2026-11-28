@@ -202,12 +202,22 @@ sous-étape 1.5) et **garder son jeton hors du dépôt** : l'éditeur écrit un 
 **Objectif :** une monnaie commune et des échanges sécurisés.
 **Livrable :** monnaie gérée exclusivement par le noyau (transactions atomiques, journal d'audit), échanges entre joueurs, premier marché.
 **Validation :** aucune création/perte de monnaie possible hors règles ; chaque transaction est traçable ; tests de concurrence réussis.
+**Licence Unreal — redevance (constat de la 2.1, 2026-11-28, à garder pour les étapes 9 et 10) :** le CLUF d'Unreal
+compte dans les revenus soumis à redevance (5 % au-delà d'1 M$ par produit) l'argent tiré de la **vente, du transfert
+ou de l'échange de contenus créés par les joueurs**, des achats dans le jeu et de l'échange de monnaie virtuelle. Le
+modèle économique de l'étape 9 et la vente de créations de l'étape 10 doivent en tenir compte (relire le CLUF à jour
+avant toute commercialisation). Détail : ADR-0009 (« Licence »).
 
 ## Étape 10 — Outils de création communautaire
 
 **Objectif :** permettre à d'autres de créer des contenus/mondes.
 **Livrable :** premier kit de création (objets ou petits espaces) et processus de publication contrôlé (validation, isolation, modération).
 **Validation :** un contenu créé par un utilisateur est publié, visité par d'autres, et ne peut pas compromettre le noyau.
+**Licence Unreal — outils de création (constat de la 2.1, 2026-11-28) :** les outils de création de cette étape sont
+**nos propres outils, dans le jeu** (client EUDORIA), **jamais ceux de l'éditeur Unreal**. Le CLUF range les modules
+d'éditeur (« Engine Tools », dossiers Editor/Developer) à part : un produit qui en contient ne peut être distribué que
+par Fab ou un fork GitHub d'Unreal. Le client ne contiendra donc aucun module d'éditeur. La redevance sur les
+contenus vendus par les joueurs (voir étape 9) s'applique aussi ici. Détail : ADR-0009 (« Licence »).
 
 ---
 
@@ -215,6 +225,13 @@ sous-étape 1.5) et **garder son jeton hors du dépôt** : l'éditeur écrit un 
 
 Chantiers qui ne sont pas une étape à eux seuls ; on les ouvre quand leurs prérequis sont remplis.
 
+- **Intelligence artificielle** (`docs/VISION.md`, section 10) — **contrainte de licence relevée en 2.1 (2026-11-28,
+  décision du porteur de la noter) :** il est **interdit** d'utiliser les personnages ou les courbes d'animation
+  MetaHuman (donc nos avatars, s'ils sont faits avec MetaHuman) pour **créer ou enrichir des bases de données, ou
+  entraîner ou tester une IA** (apprentissage automatique, réseaux de neurones…), y compris avec des images rendues
+  pour imiter MetaHuman (FAQ de la licence MetaHuman, CLUF d'Unreal). **Utiliser** une IA dans un flux de travail
+  qui affiche des MetaHumans reste permis (ex. personnages non joueurs qui conversent). Toute fonctionnalité d'IA
+  de la vision devra le respecter. Détail : ADR-0009 (« Licence »).
 - **Identité visuelle et ergonomie des interfaces** *(ajouté par le porteur le 2026-11-25)* : définir l'identité
   d'EUDORIA (couleurs, typographie, style), puis refaire les écrans de connexion, d'inscription et de bienvenue
   (contraste insuffisant aujourd'hui, par exemple le texte d'aide gris clair sur fond gris clair).

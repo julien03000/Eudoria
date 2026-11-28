@@ -402,10 +402,18 @@
   - licence : créateur dans le jeu OK ; interdits : modules d'éditeur dans le client, entraînement d'IA ;
   - **Meta Horizon Link déjà installé** (1,7 Go sur C:, moteur OpenXR actif) : rien à installer pour le casque.
 
-1. **Porteur** : relire la note de recherche ; répondre aux questions du § 8 (modèle de Quest, câble ou Air Link) ;
-   valider la liste des téléchargements du § 9 (T1 : exemple Mutable 5.8 sur Fab) et l'ordre des essais du § 10 ;
-   donner le feu vert de la phase P.
-2. **Claude, après le feu vert** : phase P, en commençant par l'essai P1 (mélange de visages).
+- **Point de contrôle R ✅ (2026-11-28)** : feu vert de la phase P (P1 → P6) ; **P1 limité à ~1 session** (échec →
+  compromis E pur, puis P2) ; casque **Meta Quest 3 par câble** ; trois points de licence ajoutés à la ROADMAP
+  (étapes 9 et 10, chantier « Intelligence artificielle ») et à reprendre dans l'ADR-0009 (plan § 8.1.1).
+- Fiche Fab de T1 vérifiée : **Mutable Sample** (Epic, gratuit, licence standard de Fab, « Complete project »,
+  UE 5.5–5.8, dernière mise à jour **20/08/2026** alors que l'article d'Epic sur la version 5.8 avec MetaHuman date du
+  27/10/2026 → **à vérifier à l'ouverture** que le MetaHuman « Ada » est bien inclus). Taille non affichée sur la fiche.
+  Dossier `E:\Dev\Proto` créé (vide). C: : 65 Go libres avant téléchargement.
+
+1. **Porteur** : ajouter **Mutable Sample** à sa bibliothèque Fab, puis dans le lanceur « Créer un projet »
+   (UE 5.8, dossier `E:\Dev\Proto`, nom `AvatarEval`) **en s'arrêtant avant de valider** pour donner la taille affichée.
+2. **Claude** : vérifier la taille et la place libre, donner le feu vert du téléchargement, puis contrôler le contenu
+   (MetaHuman inclus ou non → T2/T3) et C: avant/après ; ensuite essai **P1** (mélange de visages).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

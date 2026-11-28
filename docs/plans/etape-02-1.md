@@ -174,6 +174,20 @@ analyse, documents. Rien n'est installé ni téléchargé sans ton accord explic
   (ni N2 ni N3). Idée retirée de la ROADMAP ; à reprendre dans l'ADR-0009.
 - Phase R lancée le 2026-11-28 ; arrêt au point de contrôle R.
 
+**Point de contrôle R ✅ (2026-11-28)** — feu vert de la phase P, dans l'ordre P1 → P6 de la note de recherche (§ 10) :
+- **P1 (mélange de visages) limité à ~1 session.** S'il échoue (cheveux qui flottent, expressions fausses) :
+  **compromis E pur** (visages fixes), et passage direct à P2.
+- Casque : **Meta Quest 3, relié par câble** (Link). Le suivi du corps propre au Quest 3 n'est pas utilisé
+  (OpenXR standard).
+- **Trois points de licence à inscrire dans l'ADR-0009 (section « Licence ») et dans la ROADMAP** (fait le 2026-11-28
+  pour la ROADMAP : étapes 9 et 10, chantier transverse « Intelligence artificielle ») :
+  1. outils de création de l'étape 10 = **nos propres outils, dans le jeu**, jamais ceux de l'éditeur (« Engine
+     Tools ») ;
+  2. **interdiction d'entraîner ou tester une IA** sur les MetaHumans (personnages, courbes d'animation, rendus
+     imitant MetaHuman) — lien avec la section 10 de la vision ;
+  3. **redevance** sur les revenus des contenus vendus/échangés par les joueurs (étapes 9 et 10).
+- Téléchargements Fab : le porteur est guidé (T1, puis T2/T3 si nécessaire), **tailles données avant l'import**.
+
 ### 8.2 À prendre en fin de 2.1 : la règle des Animation Blueprints (précision de l'ADR-0003)
 Options que je présenterai, avec ce que le prototype aura montré :
 - **R1 — « Graphe d'assemblage seulement »** : toute la logique (états, transitions, calculs, IK cibles) dans une classe
@@ -201,7 +215,9 @@ modération il ouvre la porte à l'usurpation (sosies). La ROADMAP le noterait �
 1. **`docs/decisions/0009-avatars.md`** (« Proposé », puis « Accepté » par toi) : option retenue et rejetées avec
    raisons ; ce que le joueur personnalise ; ce que le noyau stocke (principe ; le format exact est pour la
    sous-étape suivante) ; coûts mesurés ; LOD par plateforme ; licence en clair ; où vivent les assets (LFS ou hors
-   dépôt) ; risques restants (briques Expérimentales, bugs connus).
+   dépôt) ; risques restants (briques Expérimentales, bugs connus) ; **nom affiché = pseudo** (décision définitive
+   du 2026-11-28) ; **section « Licence » avec les trois points du § 8.1.1** (outils dans le jeu, pas d'IA entraînée
+   sur les MetaHumans, redevance sur les contenus des joueurs).
 2. **ADR-0003 précisé** : règle des Animation Blueprints / Control Rig (option R1, R2 ou R3 choisie par toi) et sa
    vérification automatique ; point ouvert fermé.
 3. **Nom d'affichage** : ta décision (N1, N2 ou N3) notée dans la ROADMAP (et l'ADR-0009 si N2).
