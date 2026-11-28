@@ -282,3 +282,48 @@ Le code du prototype n'est **pas** commité (hors dépôt).
   https://forums.unrealengine.com/t/5-8-mutable-hairstrandsmutable-grooms-in-child-extension-customizable-objects-render-invisible-passthrough-object-fails-to-resolve/2743429
 - À lire en phase R (pages qui ne s'affichaient pas sans navigateur) : *Using Mutable and MetaHumans*, *Mutable FAQ*,
   *Mutable resource usage at runtime*, CLUF Unreal (https://www.unrealengine.com/eula/unreal).
+
+## 13. Phase P — réalisation (en cours)
+
+### 13.1 Projet du prototype (2026-11-28)
+- Créé par le porteur depuis Fab (**Mutable Sample**, Epic, licence standard de Fab) dans `E:\Dev\Proto\AvatarEval`
+  (taille non relevée avant le téléchargement).
+- **Taille sur le disque : 7,6 Go** (Content 3,8 Go, DerivedDataCache fourni 3,7 Go, Binaries 62 Mo, Source C++ 42 Ko).
+  Le lanceur garde **une copie du téléchargement** dans `E:\Dev\EpicVaultCache` (**7,6 Go**, supprimable plus tard,
+  décision du porteur). E: : −15,4 Go au total.
+- **C: : 65 681 Mo libres avant, 65 669 Mo après → −12 Mo** (négligeable ; rien d'écrit sur C: par le téléchargement).
+- Projet C++ (module `MutableSample`), plugins actifs : Mutable, HairStrandsMutable, MutableClothing, RigLogic,
+  HairStrands, GameFeatures… (pas les plugins MetaHuman Creator).
+
+### 13.2 Contenu MetaHuman de l'exemple
+- **Un seul visage MetaHuman** : `MetaHumans/Head/SKM_MH_Female_FaceMesh` (+ DNA), **4 LOD** (19 283 / 4 067 / 903 /
+  243 sommets ; l'archétype du moteur en a 8, LOD0 = 34 657), **0 morphose** (expressions entièrement par les os du
+  rig, RigLogic), Animation Blueprint de post-traitement `ABP_Face_PostProcess`, DNA rangé dans `DNAAssetUserData`.
+  **~41 Mo par visage** (maillage 7 Mo, DNA 5 Mo, textures « cuites » 29 Mo).
+- Un corps féminin, **5 catégories de vêtements** (haut, bas, chaussures…), **2 coiffures MetaHuman** (Afro, Cornrows,
+  avec sourcils, cils, duvet) liées au maillage du visage ; menu de personnalisation (`DatalessCustomization`).
+- Le personnage **non MetaHuman** de l'exemple (`Character/CO_Character_Head`) a, lui, un visage réglable par
+  morphoses (menton, yeux, lèvres, nez × 3) : c'est l'option C du § 6, montrée par Epic.
+- **T2 (ressources MetaHuman de Fab : vêtements, coiffures) : pas nécessaire** pour P1 à P6.
+
+### 13.3 P1 — mélange de visages : état
+- **P1a fait** (éditeur sans affichage, script jetable `E:\Dev\Proto\AvatarEval\Scripts\p1_inspect_face.py`) :
+  résultats ci-dessus. Point favorable : **aucune morphose d'identité** dans le rig du visage → un mélange n'a que la
+  forme neutre et la position neutre des os à combiner (pas de correctifs par morphose propres à chaque visage).
+  Les coiffures sont liées au maillage du visage (100 points d'interpolation) : leur comportement sur un visage
+  déformé reste **le** risque, à voir à l'écran.
+- Fonctions Python de l'éditeur disponibles : classes `DNAAsset`, `DNAAssetUserData`, `DNAImporterLibrary` ; **pas** de
+  module Python `dnacalib` → le calcul du DNA mélangé se fera en **C++** (DNACalib, module jeu), comme prévu au § 3 de
+  la note de recherche.
+- **Bloqué** : il faut un **deuxième visage**, et pour cela deux prérequis (§ 13.4), à valider par le porteur.
+
+### 13.4 Prérequis découverts, à valider avant tout téléchargement
+| # | Quoi | Nécessaire ? | Taille | Où |
+|---|---|---|---|---|
+| C1 | **MetaHuman Creator Core Data** (option du moteur 5.8 dans le lanceur) | **Oui** : sans elle, MetaHuman Creator est « très limité » (message du moteur) ; le dossier `MetaHumanCharacter/Content/Optional` qu'il vérifie est **absent** | **Affichée par le lanceur** (Options du moteur), inconnue ici | Moteur, **E:** |
+| T3a | **Dean** — préréglage MetaHuman modifiable (`.mhpkg`), éditeur tiers *anivoramedia*, **gratuit**, licence standard de Fab, UE 5.6–5.8, « utilisation avec IA : non » | Oui (visage n° 2) | **428,79 Mo** (fiche Fab) | `E:\Dev\_downloads\metahuman` |
+| T3b | Visage n° 3 : **créé à partir de Dean dans MetaHuman Creator** (nez, mâchoire, yeux modifiés) | Oui (paire A/B de même assemblage) | 0 téléchargement (≈ 40–150 Mo une fois assemblé, estimation) | Prototype |
+| M4 | Connexion à ton **compte Epic** dans l'éditeur pour le **rig automatique** (service en ligne d'Epic, `FAutoRigServiceRequest`) | Oui, à l'assemblage | — | — |
+
+Autres préréglages gratuits vus (non retenus pour l'instant) : *Mason* 48,38 Mo, *Petra* 1,34 Go (prix à vérifier sur
+la fiche : le filtre « gratuit » de Fab les affiche, mais la fiche montre aussi des articles payants du même éditeur).

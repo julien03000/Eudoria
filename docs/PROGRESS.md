@@ -410,10 +410,18 @@
   27/10/2026 → **à vérifier à l'ouverture** que le MetaHuman « Ada » est bien inclus). Taille non affichée sur la fiche.
   Dossier `E:\Dev\Proto` créé (vide). C: : 65 Go libres avant téléchargement.
 
-1. **Porteur** : ajouter **Mutable Sample** à sa bibliothèque Fab, puis dans le lanceur « Créer un projet »
-   (UE 5.8, dossier `E:\Dev\Proto`, nom `AvatarEval`) **en s'arrêtant avant de valider** pour donner la taille affichée.
-2. **Claude** : vérifier la taille et la place libre, donner le feu vert du téléchargement, puis contrôler le contenu
-   (MetaHuman inclus ou non → T2/T3) et C: avant/après ; ensuite essai **P1** (mélange de visages).
+- **Phase P démarrée (2026-11-28)** — détail : `docs/plans/etape-02-1.md` § 13 :
+  - prototype `E:\Dev\Proto\AvatarEval` (Mutable Sample, créé par le porteur) : **7,6 Go** ; copie du lanceur dans
+    `E:\Dev\EpicVaultCache` : 7,6 Go (supprimable plus tard) ; **C: : −12 Mo seulement** ;
+  - l'exemple contient **un seul visage MetaHuman** (4 LOD, 0 morphose, ~41 Mo), 5 catégories de vêtements,
+    2 coiffures MetaHuman → **T2 inutile** ;
+  - **P1a fait** (inspection du visage) ; **P1 bloqué** : il faut un 2e visage, donc **C1 « MetaHuman Creator Core
+    Data »** (option du moteur, absente, taille dans le lanceur) et **T3a « Dean »** (Fab, gratuit, 428,79 Mo).
+
+1. **Porteur** : dans le lanceur, Options du moteur 5.8 → cocher **MetaHuman Creator Core Data** et **me donner la
+   taille affichée avant d'appliquer** ; valider (ou non) le téléchargement de **Dean** (428,79 Mo).
+2. **Claude** : après accord et installation, vérifier C:, puis suite de P1 (import de Dean, visage B dérivé,
+   assemblage, morphose + DNA mélangé en C++, essai à l'écran). P1 limité à ~1 session.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
