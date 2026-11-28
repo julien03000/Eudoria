@@ -2,9 +2,49 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-28 (1.7 partie C faite : campagne 1 (16 Go), Haute fluide ; ⏸️ validation de la 1.7 par le porteur)
-**Étape en cours :** Étape 1 — Identité numérique (branche `etape-01-identite`)
+**Dernière mise à jour :** 2026-11-28 (étape 1 🟢 validée par le porteur et fusionnée dans `main`, tag `etape-1`)
+**Étape en cours :** aucune — étape 1 terminée ; prochaine : étape 2 (avatars), à démarrer sur demande du porteur
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
+
+## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
+
+**Livré** (branche `etape-01-identite`, fusionnée dans `main`, tag `etape-1`) :
+- **Noyau .NET 10** (monolithe modulaire, PostgreSQL 18 en Docker, migrations versionnées), contrat OpenAPI core-v1
+  **1.4.0** écrit avant le code : inscription (pseudo public unique, Argon2id 64 Mio/3 passes, mots de passe courants
+  refusés), connexion, jetons d'accès ES256 15 min (`eudoria-access+jwt`) et de renouvellement rotatifs révocables,
+  profil, changement de mot de passe, « tout déconnecter », limitation des tentatives, HTTPS en local.
+- **Ticket d'entrée des mondes** (ADR-0007) : JWT ES256 60 s, usage unique, clé distincte publiée en JWKS ; vérifié
+  hors ligne par un vérificateur tiers .NET et par le vérificateur C++ d'`EudoriaCore` (mêmes verdicts sur 50 jeux
+  d'essai).
+- **Client Unreal 5.8** (C++, aucune logique Blueprint, vérifié par test) : écrans « Se connecter », « Créer un compte »,
+  « Bienvenue » ; session en mémoire avec renouvellement unique ; demande de ticket d'entrée.
+- **Scène de test de rendu** (1.7) : troisième personne en C++, Lumen + Nanite, 13 assets Megascans hors dépôt (recette
+  et scripts de mise en place), carte construite par script, parcours de mesure, version empaquetée ; **qualité Haute
+  fluide sur le poste (116 i/s au pire en 1920 × 1080, 16 Go)** ; ADR-0003 validé sur le poste.
+- **Décisions** : ADR-0001 à 0008 « Accepté » (dont ADR-0007 ticket d'entrée, ADR-0008 caméra à la première personne).
+- **Qualité** : 364 tests .NET et 47 tests Unreal passent ; compilations sans avertissement dans notre code ; tests de
+  mutation à chaque sous-étape ; procédure de lancement écrite (`docs/SETUP.md`, scripts `tools/dev/`).
+
+**Dettes et points ouverts reportés** :
+
+| Sujet | Reporté à | Origine |
+|---|---|---|
+| Animation Blueprints / Control Rig : préciser la règle « aucune logique Blueprint » (condition de l'étape 2) | Étape 2 | ADR-0003, ADR-0008 |
+| Évaluation de MetaHuman : vue de son propre corps à la 1re personne, coût, IK du corps entier en VR, licence, taille LFS | Étape 2 | ROADMAP, ADR-0008 |
+| Nom d'affichage libre distinct du pseudo (sosies d'alphabets, modération) | Étape 2 | 1.2 |
+| Identité visuelle et ergonomie des écrans (contraste) ; Widget Blueprints pour la mise en page à reconsidérer | Chantier transverse, au plus tard étape 2 | 1.5 |
+| Passage à **32 Go de RAM**, puis **campagne 2** de mesures (Lumen logiciel **et matériel**, même scène) | Avant l'étape 3 | 1.7 |
+| Compilation d'Unreal depuis les sources (serveurs dédiés) ; brancher le vérificateur de tickets dans `PreLogin` | Étape 3 | ADR-0004, 1.6 |
+| Confort en VR : téléportation ou déplacement continu, rotation par crans ; pose de la tête/des mains en réseau | Étape 4 | ADR-0008 |
+| Réactiver `AndroidFileServer` (jeton hors dépôt) ; test d'export Quest/Android | Fin d'étape 4 | 1.5, ADR-0003 |
+| Compteurs d'échecs de connexion en mémoire → stockage partagé ; en-têtes de proxy (`ForwardedHeaders`) | Étape 6 (hébergement) | 1.4 |
+| Délai de grâce du renouvellement (réseau instable, mobile/VR) | Avec les clients mobile/VR | 1.3 |
+| Nettoyage des jetons de renouvellement expirés ; course déconnexion / renouvellement (théorique) | À planifier | 1.3 |
+| Double authentification, vérification d'e-mail, mot de passe oublié, suppression RGPD, « Have I Been Pwned » | Avant toute ouverture publique | ROADMAP étape 1 |
+| Mesures de durée de la 1.4 à refaire PC au repos (non bloquant) | Quand le PC est au repos | 1.4 |
+| Seconde sauvegarde indépendante du dépôt (disque externe, ADR-0006) | À faire par le porteur | Phase 0 |
+| Docker Desktop se fige parfois (2026-11-26, 2026-11-28 ; relancé sans perte) : envisager de couper le mode « économie de ressources » | Décision du porteur | 1.6, fin d'étape 1 |
+| Nettoyages possibles : cache Fab `E:\Dev\FabCache` (8,4 Go), ancien enregistrement Fab `….item.bak`, `E:\Dev\Perf` (essais) | Décision du porteur | 1.7 |
 
 ## ✅ Fait (Phase 0)
 - Git installé (2.56.1, avec Git LFS 3.8.1), dépôt initialisé sur `main`.
@@ -35,7 +75,7 @@
 
 ## 🟡 En cours
 - Étape 1 démarrée sur `etape-01-identite`.
-- **Sous-étape 1.7 — partie C ✅ faite (2026-11-28), ⏸️ en attente de la validation du porteur** (détail et écarts :
+- **Sous-étape 1.7 ✅ validée par le porteur le 2026-11-28** ; partie C (détail et écarts :
   `docs/plans/etape-01-7.md` § 17) :
   - parcours de mesure dans le jeu (F8 ou `-EudoriaBenchmark`), version empaquetée « Development »
     (`tools/dev/package-client.ps1`, E:\Dev\Builds\Eudoria, ~3 min), `tools/dev/measure-render.ps1` ;
@@ -48,7 +88,8 @@
     états graphiques ~40 s), deux échecs d'empaquetage (fonctions réservées à l'éditeur dans un test), plusieurs défauts
     du script de mesure, **lecture de la liste des niveaux coupée à la première virgule** (campagne faite en deux
     lancements, mêmes conditions) ;
-  - non fait : **Lumen matériel** (demande une seconde version empaquetée), dépouillement de `ProfileGPU` ;
+  - **Lumen matériel : reporté par le porteur à la campagne 2** (après le passage à 32 Go : une seule version
+    empaquetée, mesures en Lumen logiciel et matériel ; `docs/perf/README.md`) ; `ProfileGPU` non dépouillé ;
   - campagne menée avec des programmes ouverts (Chrome, Discord, Spotify, Steam, Epic, Docker), noté dans les résultats.
 - **Sous-étape 1.7 — partie B ✅ faite (2026-11-27)**, essai du porteur : « rendu très réaliste, déplacements,
   animations et shaders OK » (détail et écarts : `docs/plans/etape-01-7.md` § 16) :
@@ -342,15 +383,13 @@
 - Unreal 5.9 est en Preview (2026-11-09) ; on reste sur 5.8.x.
 
 ## ⏭️ Prochaine étape exacte
-- *Non bloquant, quand le PC est au repos :* refaire les mesures de durée de la 1.4 (voir « Problèmes connus »).
-- **ROADMAP :** 10 critères de l'étape 1 sur 11 cochés ; sous-étapes 1.1 à 1.6 validées, 1.7 faite (validation du
-  porteur en attente). Reste « les tests passent » (à revérifier en fin d'étape).
-- *À surveiller :* Docker Desktop s'est figé une fois en mode « économie de ressources » (2026-11-26) ; s'il se
-  reproduit, envisager de désactiver ce mode dans ses réglages (décision du porteur).
+- **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
+  `etape-1`, branche conservée.
+- **ROADMAP :** 11 critères de l'étape 1 sur 11 cochés.
 
-1. **Porteur : valider la sous-étape 1.7** — relire `docs/perf/2026-11-28-1.7-rendu-16go.md` et la section
-   « Validation » de l'ADR-0003 ; décider si l'on fait le passage **Lumen matériel** maintenant (seconde version
-   empaquetée) ou plus tard.
-2. **Ensuite : fin de l'étape 1** — revérifier « les tests passent » (noyau + Unreal, sans erreur ni avertissement),
-   puis demande de validation de l'étape 1 et fusion de `etape-01-identite` dans `main` (décision du porteur).
-3. *Plus tard* : campagne 2 identique après le passage à 32 Go (`docs/perf/README.md`).
+1. **Porteur** : décider quand démarrer l'**étape 2 — Création et personnalisation des avatars**. Elle commence par
+   l'évaluation de MetaHuman (courte étude avec prototype, conclue par un ADR) et par la décision sur la règle des
+   Animation Blueprints / Control Rig (ADR-0003, ADR-0008).
+2. **Claude, au démarrage de l'étape 2** : créer la branche `etape-02-avatars` depuis `main`, puis proposer le
+   découpage de l'étape et le plan de la première sous-étape (évaluation de MetaHuman), avant tout code.
+3. *Avant l'étape 3* : passage à 32 Go, puis campagne 2 de mesures avec Lumen matériel (`docs/perf/README.md`).

@@ -8,7 +8,7 @@ Une étape = une branche git (`etape-XX-nom`), fusionnée dans `main` après ta 
 | # | Étape | Statut |
 |---|-------|--------|
 | 0 | Fondations du projet | 🟢 Validée (2026-11-24) |
-| 1 | Identité numérique | 🟡 En cours |
+| 1 | Identité numérique | 🟢 Validée (2026-11-28) |
 | 2 | Création et personnalisation des avatars | ⚪ À faire |
 | 3 | Premier environnement multijoueur | ⚪ À faire |
 | 4 | Déplacements et interactions | ⚪ À faire |
@@ -104,7 +104,7 @@ C'est la première brique du **noyau** : tout le reste (avatar, inventaire, éco
 - [x] Après déconnexion, le jeton de renouvellement ne fonctionne plus. *(1.3 ; et « tout déconnecter » coupe aussi les jetons d'accès, 1.4)*
 - [x] Un composant tiers (simulé dans les tests) peut vérifier un jeton et obtenir l'identifiant du compte. *(1.6 A, 2026-11-26 : ticket d'entrée vérifié par un vérificateur .NET sans lien avec le noyau, même UUID que `/me` ; ADR-0007 « Accepté » le 2026-11-26 ; vérificateur C++ `EudoriaCore` en 1.6 B, validé le 2026-11-27 : mêmes verdicts que le .NET sur les 50 jeux d'essai)*
 - [x] Après connexion, la scène de test (Lumen + Nanite, assets Fab) tourne de façon **fluide en qualité Haute** sur le poste du porteur, et les mesures (images/s, mémoire vidéo, RAM) sont notées dans `docs/`. *(1.7, 2026-11-28 : 116 i/s au pire en Haute, 1920 × 1080, 16 Go ; `docs/perf/2026-11-28-1.7-rendu-16go.md` ; ADR-0003 validé sur le poste)*
-- [ ] Les tests passent, sans erreur de compilation ni de lint. *(noyau : 364 tests ; client Unreal : 38 tests (1.6 B), 0 avertissement dans notre code (1.5) ; à revérifier à la fin de l'étape, après 1.6 et 1.7)*
+- [x] Les tests passent, sans erreur de compilation ni de lint. *(revérifié le 2026-11-28, en fin d'étape : noyau 364 tests, build 0 avertissement, `dotnet format` propre ; Unreal : recompilation complète éditeur + jeu sans avertissement dans notre code, 47 tests dont les 4 d'intégration contre le noyau lancé)*
 - [x] Tout se lance en local en suivant une procédure écrite de quelques commandes. *(noyau et client : `docs/SETUP.md` + scripts `tools/dev/`, 1.5)*
 
 ### Découpage prévisionnel (à confirmer au démarrage de l'étape)
@@ -121,7 +121,7 @@ C'est la première brique du **noyau** : tout le reste (avatar, inventaire, éco
    Les serveurs de monde ne reçoivent jamais le jeton d'accès du noyau : le noyau délivre un ticket d'entrée de
    courte durée, avec une audience propre à chaque monde. Il faut concevoir ce mécanisme en 1.6.
    (Décision du porteur, 2026-11-24 : le jeton d'accès porte l'audience `eudoria-core` et n'est accepté que par le noyau.)
-7. Test de rendu : scène de test après connexion (troisième personne en C++, Lumen, Nanite, assets Fab gratuits), mesures de performances notées dans `docs/`, validation de l'ADR-0003. 🟡 *(parties A et B faites le 2026-11-27, partie C le 2026-11-28 ; en attente de la validation du porteur)*
+7. Test de rendu : scène de test après connexion (troisième personne en C++, Lumen, Nanite, assets Fab gratuits), mesures de performances notées dans `docs/`, validation de l'ADR-0003. ✅ *(validée par le porteur le 2026-11-28 ; Lumen matériel reporté à la campagne 2, après le passage à 32 Go)*
 
 ---
 

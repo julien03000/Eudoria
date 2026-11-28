@@ -15,10 +15,16 @@ est notée dans le résultat.
 | Campagne | Poste | Statut | Résultat |
 |---|---|---|---|
 | 1 | Ryzen 9 3900X, **16 Go** de RAM, RX 9060 XT 16 Go | ✅ Faite le 2026-11-28 | [2026-11-28-1.7-rendu-16go.md](2026-11-28-1.7-rendu-16go.md) — Haute : 116 i/s au pire, fluide |
-| 2 | Même poste, **32 Go** de RAM | ⚪ À faire après le passage à 32 Go (prérequis de l'étape 3) | — |
+| 2 | Même poste, **32 Go** de RAM | ⚪ À faire après le passage à 32 Go (prérequis de l'étape 3), **avec Lumen matériel** | — |
 
 Niveaux de qualité mesurés à chaque campagne : Haute, Épique, Moyenne (2 passages chacun), Cinématique (1), après une
-chauffe ; plus Haute + Lumen matériel quand la version qui le permet existera.
+chauffe.
+
+**Lumen matériel (décision du porteur, 2026-11-28)** : mesuré **avec la campagne 2**, après le passage à 32 Go.
+Une seule version empaquetée, qui contient le lancer de rayons, servira aux deux séries de mesures : Lumen logiciel
+(comme la campagne 1) puis Lumen matériel. Il faudra vérifier que le lancer de rayons activé dans la version ne
+change pas les chiffres en Lumen logiciel (sinon, comparer la campagne 2 « logiciel » à la campagne 1 n'aurait pas
+de sens) : le plus sûr est de mesurer aussi la campagne 2 « logiciel » avec la version de la campagne 1.
 
 **Pour refaire une campagne à l'identique** (version empaquetée à jour, éditeur fermé, programmes fermés) :
 
