@@ -1,0 +1,256 @@
+# Étape 2.1 — Évaluation de l'avatar : MetaHuman ou autre, et règle des Animation Blueprints
+
+> Statut : **📝 plan proposé le 2026-11-28, en attente de l'OK du porteur.** Aucun code, aucun téléchargement,
+> aucune installation avant cet OK.
+>
+> Portée : **la seule sous-étape 2.1**. Le découpage du reste de l'étape 2 (stockage de l'avatar par le noyau, éditeur
+> d'avatar, etc.) sera proposé **après** l'ADR-0009, parce qu'il en dépend.
+
+## 1. Objectif et résultat
+
+À la fin de la 2.1, on sait **avec quelle technologie** l'avatar d'EUDORIA est fabriqué, et ce choix est **prouvé sur
+ton poste**, pas seulement lu dans une documentation. Trois livrables (détail au § 9) :
+
+1. **ADR-0009 « Avatars »** : technologie retenue (MetaHuman ou une alternative), ce que le joueur peut personnaliser,
+   ce que le noyau stocke, coût mesuré, limites connues.
+2. **Précision de l'ADR-0003** sur les Animation Blueprints et Control Rig (règle « aucune logique Blueprint »).
+3. **Ta décision sur le nom d'affichage** (libre, distinct du pseudo), notée dans la ROADMAP et l'ADR-0009 si besoin.
+
+La 2.1 **ne livre pas** de fonctionnalité dans le client Eudoria : c'est une étude. Le prototype est **jetable** et
+reste **hors du dépôt** (§ 4.2). Ce qui entre dans le dépôt : ce plan, les résultats de mesures (`docs/perf/`), l'ADR,
+et éventuellement des scripts réutilisables.
+
+## 2. Ce que j'ai déjà vérifié pour écrire ce plan (2026-11-28)
+
+Sources officielles d'Epic lues aujourd'hui (liste datée au § 12). Elles donnent la **forme** du problème ; la
+recherche (§ 4.1) les complétera.
+
+| Point | Constat (source officielle) |
+|---|---|
+| **Mutable** (personnalisation de personnages à l'exécution) | **« Prêt pour la production » dans UE 5.8** (article Epic du 27/10/2026). Exemple officiel mis à jour sur Fab, avec un **MetaHuman complet** (préréglage « Ada ») piloté par Mutable. |
+| Ce que l'exemple Mutable montre **à l'exécution** | Changer de **tenue** et de **coiffure** ; **un curseur de forme du corps** (mince → fort) avec **réajustement automatique des vêtements** ; **teinte de peau** ; **motifs de couleur** ; **décalcomanies** (tatouages, logos) ; suppression de la géométrie cachée sous les vêtements ; fusion de matériaux (moins d'appels de rendu). |
+| Ce que l'article **ne mentionne pas** | **La forme du visage.** Aucune mention de sculpter ou de faire varier le visage à l'exécution. **C'est la question n° 1 du plan.** |
+| **MetaHuman Instances** | Assemblage d'un MetaHuman **à l'exécution, dans une version empaquetée** (`UMetaHumanCharacterInstance`, `Assemble()`, `SetCharacterInstance()`) : choix de cheveux, vêtements, accessoires ; paramètres « après assemblage » (ex. couleur des cheveux, teintes de matériaux) présentés comme **adaptés à la personnalisation par le joueur**. **Statut : Expérimental** en 5.8. |
+| **MetaHuman Creator** (sculpter le visage, corps paramétrique, peau) | Décrit uniquement comme un outil **de l'éditeur** (notes de version 5.8, API Python/Blueprint de l'éditeur depuis la 5.7). Rien dans les pages lues ne dit qu'il peut tourner **dans le jeu**. À confirmer (Q1). |
+| **MetaHuman Crowds** | Foules de MetaHumans (Expérimental) : LOD gérés, personnages lointains en *Instanced Skinned Mesh*, cheveux convertis en « cartes ». Indique que les MetaHumans utilisent une **Animation Blueprint de « post-traitement »** (correctifs) — lien direct avec Q4. |
+| Plateformes, LOD | 5.8 : précision de RigLogic (FP16 mobile / FP32 PC) et plage de LOD **réglables par plateforme** depuis le même asset. |
+| **Licence** | MetaHuman fait partie de la **licence Unreal standard** (gratuit sous 1 M$ de revenus) ; utilisable « avec n'importe quel moteur » (metahuman.com/license). La FAQ a une entrée sur **l'IA** et une sur la **revente d'assets** : à lire en entier (Q8). Réponse d'Epic sur le forum (non officielle) : un créateur de personnages dans le jeu est permis, **sans laisser le joueur exporter** les assets. |
+| Connu côté communauté | Bug signalé (forum, 5.8) : coiffures (« grooms ») invisibles dans un objet Mutable enfant ; correctif 5.8.x annoncé. À surveiller. |
+
+**Conclusion provisoire :** avec MetaHuman en 5.8, on peut très probablement offrir au joueur **corps, peau,
+cheveux, yeux (à vérifier), tenues** dans le jeu. Le **visage** est le point dur : il est fabriqué dans l'éditeur.
+Si on ne peut pas le modifier dans le jeu, une solution réaliste est un **compromis** (le joueur choisit parmi des
+visages préparés par nous, puis règle le reste) — c'est l'option E du § 6. Le prototype doit trancher.
+
+## 3. Questions à trancher (de la plus risquée à la moins risquée)
+
+| # | Question | Pourquoi c'est risqué | Comment on tranche |
+|---|---|---|---|
+| **Q1** | **Le joueur peut-il personnaliser un MetaHuman dans le jeu, et jusqu'où ?** Visage (forme : yeux, nez, mâchoire… ou seulement choix parmi des visages préparés), corps, peau, yeux, cheveux, pilosité, vêtements. Que permet **réellement** UE 5.8 : Mutable, MetaHuman Instances, mélange de visages (« DNA ») à l'exécution, cibles de morphose ? | C'est le cœur de la vision (avatar unique, personnalisé). Si le visage est figé, « unique » ne tient que par la combinaison des options. | Recherche (doc Epic, code source des plugins du moteur installé, exemple Mutable) **puis** prototype : chaque paramètre est testé **dans une version empaquetée**, pas dans l'éditeur. |
+| **Q2** | **Vue à la première personne (ADR-0008)** : tête masquée pour le joueur seul, **ombre de la tête conservée**, pas de trou au cou ni d'yeux/dents/cils/cheveux qui flottent ; caméra aux yeux ; vêtements du haut (col, capuche) qui ne bouchent pas la vue. | Un MetaHuman est fait de plusieurs morceaux (visage, corps, cheveux, vêtements) ; masquer la tête proprement n'est pas garanti. | Prototype : caméra aux yeux, regarder ses pieds, ses mains, son ombre, devant un miroir/une autre caméra. Captures d'écran. |
+| **Q3** | **Coût en performances** : 1 avatar local **toujours rendu** (corps entier) + N autres avatars à l'écran (5, 10, 20). Coût du **changement d'option** (temps de génération Mutable, pic de mémoire). | MetaHuman est lourd (visage animé, cheveux en mèches, textures 4K–8K). En 1.7, la limite était déjà le processeur. | Mesures (§ 4.3) dans **la scène de la 1.7**, même parcours, pour comparer à la référence (116 i/s en Haute). |
+| **Q4** | **Animation Blueprints / Control Rig** : un MetaHuman **exige-t-il** des graphes Blueprint (ex. Animation Blueprint de post-traitement des correctifs, Control Rig du visage) ? Peut-on mettre **toute la logique en C++** (`UAnimInstance`) et ne garder que l'assemblage des poses dans le graphe ? Quelle vérification automatique (le test `Eudoria.Editor.NoBlueprintLogic` refuserait ces assets aujourd'hui) ? | Condition de l'étape 2 (ADR-0003, ADR-0008). Sans règle claire, soit on bloque MetaHuman, soit on laisse entrer de la logique non relisible. | Recherche + prototype : inventaire des graphes fournis par Epic, essai d'un `UAnimInstance` C++ avec graphe « d'assemblage seul », essai de la vérification automatique adaptée. → options proposées au § 8. |
+| **Q5** | **IK du corps entier en VR** (ADR-0008) : le squelette retenu accepte-t-il un solveur d'IK du corps entier (outils standard d'Unreal) à partir de **3 points** (tête + 2 mains) ? | Gros travail d'animation, risque de confort en VR. | Prototype **sans casque** : cibles tête/mains simulées (bougées au clavier/souris) ; on vérifie que le corps suit de façon crédible et le coût. Pas de mise au point fine (étape 4). |
+| **Q6** | **Déclinaison VR / mobile** : LOD bas disponibles, cheveux en cartes, textures réduites, coût de RigLogic en FP16. | ADR-0003 : contenu fait une fois, décliné par plateforme. | Recherche + mesure en LOD forcés (sur PC : on ne fait **pas** d'export Quest/Android, prévu fin d'étape 4). |
+| **Q7** | **Taille des assets** et **où ils vivent** (Git LFS : quota gratuit 10 Gio, ADR-0005) : taille d'un jeu de base (corps, visages, cheveux, tenues) en source et **une fois empaqueté**. | Un MetaHuman en haute qualité pèse vite plusieurs Go ; le quota LFS serait épuisé. | Mesure des dossiers du prototype et de sa version empaquetée. → recommandation : dépôt, ou hors dépôt avec recette (comme en 1.7). |
+| **Q8** | **Licence** : jeu distribué, créateur de personnages dans le jeu, **interdiction d'export** par le joueur, restrictions **IA** de la FAQ, contenus créés par la communauté (étape 10), éléments venant de Fab (licence de chaque élément). | Erreur coûteuse si on la découvre tard. | Lecture **intégrale** du CLUF Unreal (version 5.8) et de la FAQ MetaHuman ; résumé en clair dans l'ADR. Je ne suis pas juriste : les points douteux te seront signalés pour une question à Epic. |
+| **Q9** | **Ce que le noyau stocke** : l'avatar peut-il se décrire par un **petit jeu de paramètres** (identifiants d'options + valeurs bornées), validé par le serveur, rejoué à l'identique sur un autre poste ? | Critère de validation de l'étape 2 (« je retrouve exactement le même avatar ») et principe « le serveur fait autorité ». Un visage sculpté dans l'éditeur ne se stocke pas comme ça. | Prototype : sérialiser la configuration (Mutable/Instances) en texte, la recharger dans une autre session, comparer (captures identiques). Format définitif : sous-étape suivante. |
+| **Q10** | **Nom d'affichage** libre (accents, autres alphabets), distinct du pseudo. | Sosies d'alphabets (« а » cyrillique vs « a » latin), modération. Pas de risque technique pour l'avatar, mais décision attendue. | Options au § 8.3, ta décision. |
+
+## 4. Méthode
+
+Trois phases, chacune terminée par un **point de contrôle avec toi**. Si une phase montre que MetaHuman est hors jeu
+(critère éliminatoire du § 5), on s'arrête là et on passe aux alternatives au lieu de continuer pour rien.
+
+### 4.1 Phase R — Recherche (sans rien installer)
+- Lire la documentation officielle d'Epic **pour la 5.8** (pages datées, version notée) : Mutable (dont « Mutable et
+  MetaHumans », FAQ, coût à l'exécution), MetaHuman Instances / Collections / Palette, Crowds, LOD et plateformes,
+  animation des MetaHumans (Animation Blueprint de post-traitement, Control Rig), IK Rig / IK du corps entier,
+  CLUF Unreal et FAQ MetaHuman.
+- Lire **le code source des plugins déjà installés** dans `E:\Epic Games\UE_5.8\Engine\Plugins` (Mutable, MetaHuman si
+  présents) : ce qui est réellement disponible **dans le jeu** (modules « Runtime ») et ce qui n'existe que dans
+  l'éditeur (modules « Editor »). C'est la preuve la plus fiable pour Q1, plus que les articles.
+- Sources secondaires (forum, blogs) seulement pour repérer des bugs connus, toujours signalées comme telles.
+- **Sortie :** une note `docs/research/2026-11-avatars.md` (ce qui est sûr, ce qui reste à prouver), et la liste
+  exacte des téléchargements nécessaires (noms, tailles affichées par Fab/le lanceur). → **Point de contrôle R.**
+
+### 4.2 Phase P — Prototype minimal jetable (hors dépôt)
+- **Où :** un projet Unreal **séparé**, `E:\Dev\Proto\AvatarEval\` (hors du dépôt, sur E:). Le projet Eudoria
+  (`unreal/`) n'est **pas touché**. Le prototype est supprimable à la fin (ta décision).
+- **Base :** l'**exemple Mutable 5.8** d'Epic (Fab) avec son MetaHuman, + la scène de la 1.7 recopiée par
+  `setup-render-test.ps1` (adapté pour accepter un autre projet cible) pour mesurer au même endroit.
+- **Règles assouplies pour ce prototype jetable** : les Blueprints de l'exemple d'Epic sont utilisés **tels quels**.
+  Le code que j'écris (caméra première personne, masquage de la tête, générateur de N avatars, mesure, sérialisation)
+  est en **C++**, pour qu'il puisse être réécrit proprement dans Eudoria si on le garde.
+- **Ce qu'il doit montrer** (une case par question) :
+  1. un écran de personnalisation **minimal** dans le jeu (pas joli) : chaque paramètre possible (Q1) ;
+  2. la vue à la première personne de l'ADR-0008 (Q2) ;
+  3. un générateur de N avatars variés autour du joueur (Q3), avec LOD forcés (Q6) ;
+  4. une configuration sauvegardée en texte et rechargée à l'identique (Q9) ;
+  5. un essai d'IK tête + mains simulées (Q5) ;
+  6. un `UAnimInstance` C++ branché sur le squelette MetaHuman (Q4).
+- Chaque essai est fait **dans une version empaquetée** (Development), pas seulement dans l'éditeur.
+  → **Point de contrôle P** : tu essaies toi-même la personnalisation et la vue à la première personne.
+
+### 4.3 Phase M — Mesures
+- **Même scène, même parcours, mêmes réglages** que la 1.7 (plein écran 1920 × 1080, qualité Haute, version empaquetée,
+  `measure-render.ps1` adapté), PC au calme (programmes listés dans les résultats).
+- **Scénarios :** S0 = scène sans avatar (référence, doit retrouver ~116 i/s) ; S1 = joueur seul, première personne ;
+  S2 = joueur + 5 avatars ; S3 = joueur + 10 ; S4 = joueur + 20 (LOD automatiques) ; S5 = S3 en LOD bas forcés
+  (approximation VR/mobile).
+- **Mesures :** images/s (médiane, pire segment, 1 % les plus lentes), temps processeur (jeu, rendu) et GPU, mémoire
+  vidéo, RAM utilisée et libre, **temps de génération** d'un changement d'option et pic mémoire pendant ce temps,
+  taille du contenu source et empaqueté.
+- **Sortie :** `docs/perf/2026-12-xx-2.1-avatars-16go.md`. Les mesures seront **refaites à 32 Go** avec la campagne 2
+  (`docs/perf/README.md`).
+
+## 5. Critères de choix (MetaHuman retenu ou écarté)
+
+### 5.1 Éliminatoires (un seul « non » écarte MetaHuman, ou impose le compromis E)
+| # | Critère |
+|---|---|
+| E1 | Dans une **version empaquetée**, le joueur peut au moins : choisir un visage, régler **corps, peau, yeux, cheveux, tenues** ; et le résultat est visiblement **différent** d'un joueur à l'autre. (Si le visage ne peut être que **choisi** parmi des préréglages, MetaHuman reste possible en option E — à toi de dire si c'est acceptable, § 8.1.) |
+| E2 | Vue à la première personne conforme à l'ADR-0008 (tête masquée pour soi, ombre conservée, pas de trou). |
+| E3 | Performances, scénario **S3 (joueur + 10)** en Haute : **≥ 60 i/s au pire segment, ≥ 45 pour le 1 % le plus lent**, mémoire vidéo ≤ 12 Go, ≥ 2 Go de RAM libre (mêmes seuils que la 1.7, proposés à nouveau — décision D3). |
+| E4 | Licence compatible avec un jeu distribué, un créateur dans le jeu, et le modèle d'EUDORIA (pas d'export d'assets par le joueur). |
+| E5 | L'avatar se décrit par un **petit jeu de paramètres** que le noyau peut stocker et valider (Q9). |
+| E6 | Une règle Animation Blueprint **acceptable pour toi** existe (Q4, § 8.2). |
+
+### 5.2 Critères pondérés (pour comparer les options restantes)
+Liberté de personnalisation (visage surtout) · réalisme · coût en performances (S2–S4) · déclinaison VR/mobile (LOD,
+FP16) · IK du corps entier · temps de génération d'un changement · taille des assets / LFS · effort de développement
+pour un porteur seul · statut des briques (Production > Bêta > Expérimental) · pérennité (outil maintenu par Epic).
+
+## 6. Alternatives comparées
+
+| Option | Principe | À vérifier |
+|---|---|---|
+| **A. MetaHuman + Mutable** | Exemple officiel 5.8 (Production) : corps, peau, tenues, cheveux dans le jeu. | Visage (Q1), coût (Q3). Option de base de l'évaluation. |
+| **B. MetaHuman Instances** (sans Mutable) | Assemblage à l'exécution (Expérimental) : options de cheveux/vêtements, paramètres de matériaux. | Statut Expérimental (« prudence à la livraison » selon Epic) ; moins riche que Mutable ? |
+| **C. Mutable sur un corps non-MetaHuman** | Notre propre base (ex. squelette du mannequin Unreal, cibles de morphose pour le visage et le corps). | Réalisme du visage nettement inférieur ; mais visage **entièrement** modifiable par morphoses. |
+| **D. Générateur extérieur** (ex. Character Creator de Reallusion, MakeHuman/MPFB) | Création hors Unreal, import. | Licence de **personnalisation dans le jeu** (souvent restreinte ou payante), qualité, intégration. Recherche seulement, pas de prototype sauf si A/E échouent. |
+| **E. Compromis MetaHuman** | Visages **préparés par nous** dans MetaHuman Creator (une bibliothèque qui grandit) + tout le reste réglable par le joueur via Mutable ; éventuellement mélange entre visages si Q1 montre que c'est possible. | Taille de la bibliothèque (Q7), sentiment d'« avatar unique ». **Résultat le plus probable** si Q1 confirme que le visage ne se sculpte pas dans le jeu. |
+
+Seules A (et donc E, qui en découle) sont prototypées d'emblée. B est essayée dans le même prototype si c'est simple.
+C et D ne sont prototypées **que si** A/E échouent à un critère éliminatoire (nouveau point de contrôle avec toi).
+
+## 7. Ce que tu feras à la main
+
+| # | Où | Action | Quand |
+|---|---|---|---|
+| M1 | Lanceur Epic | Installer, si nécessaire, le **plugin MetaHuman** pour le moteur 5.8 (si Epic le distribue à part) — taille affichée par le lanceur, **sur E:** ; je te dis exactement quoi cocher | Début de P, après le point R |
+| M2 | fab.com (ton compte) | Lire les licences et **ajouter à ta bibliothèque** : l'exemple **Mutable 5.8** et les éléments MetaHuman nécessaires (liste exacte donnée en fin de phase R, avec les tailles) | Début de P |
+| M3 | Lanceur / Fab | Créer le projet `E:\Dev\Proto\AvatarEval` **à partir de l'exemple Mutable** (c'est une action du lanceur) | Début de P |
+| M4 | Éditeur (prototype) | Si MetaHuman Creator demande une **connexion à ton compte Epic** (certains services en ligne : texture, auto-rig), te connecter toi-même | P, si nécessaire |
+| M5 | Éditeur (prototype) | Éventuellement créer 2–3 visages dans MetaHuman Creator (option E) — je te guide pas à pas, ou je le fais par l'API Python de l'éditeur si elle le permet | P |
+| M6 | Prototype empaqueté | **Essayer** : personnaliser, regarder son corps et son ombre, me dire ton ressenti (réalisme, « est-ce que c'est *mon* avatar ? ») | Point P |
+| M7 | PC | Fermer les programmes (Chrome, Discord, Steam…) et **ne pas toucher le PC** pendant les mesures (~20–30 min) | Phase M |
+| M8 | — | Décisions du § 8 et validation de l'ADR-0009 | Fin |
+
+Je fais tout le reste : recherche, lecture du code du moteur, code C++ du prototype, scripts, empaquetage, mesures et
+analyse, documents. Rien n'est installé ni téléchargé sans ton accord explicite sur la liste (tailles comprises).
+
+## 8. Décisions
+
+### 8.1 À prendre maintenant (avec ton OK sur ce plan)
+| # | Question | Ma recommandation |
+|---|---|---|
+| D1 | Prototype dans un projet séparé hors dépôt (`E:\Dev\Proto\AvatarEval`) ? | **Oui** |
+| D2 | Prototype basé sur l'exemple Mutable 5.8 d'Epic, avec ses Blueprints tels quels (projet jetable) ? | **Oui** |
+| D3 | Seuils de performances du critère E3 (S3 = joueur + 10 avatars) | **Ceux du § 5.1** |
+| D4 | As-tu un **casque VR** utilisable sur ce PC ? Sinon, IK testé avec des cibles simulées. | Simulé suffit pour la 2.1 |
+| D5 | Le **compromis E** (visage choisi parmi des visages préparés, le reste réglable) est-il **acceptable a priori** pour toi, ou un visage sculptable dans le jeu est-il **indispensable** ? | À toi : ça change le poids du critère E1 |
+| D6 | Durée maximale de l'évaluation avant de faire le point | **~4 sessions** (R : 1, P : 2, M : 1) |
+
+### 8.2 À prendre en fin de 2.1 : la règle des Animation Blueprints (précision de l'ADR-0003)
+Options que je présenterai, avec ce que le prototype aura montré :
+- **R1 — « Graphe d'assemblage seulement »** : toute la logique (états, transitions, calculs, IK cibles) dans une classe
+  C++ dérivée d'`UAnimInstance` ; le graphe d'animation ne fait qu'**assembler des poses** à partir de variables
+  calculées par le C++ ; pas de graphe d'événements. Les assets fournis par Epic (post-traitement MetaHuman, Control
+  Rig du visage) sont acceptés **tels quels** sur une **liste blanche** nommée, non modifiés. Le test
+  `NoBlueprintLogic` est étendu pour vérifier cette règle. *(Recommandation probable.)*
+- **R2 — Tout en C++** (nœuds d'animation C++, comme en 1.7), sans graphe : le plus strict, mais probablement
+  incompatible avec les correctifs MetaHuman et coûteux en effort.
+- **R3 — Graphes libres pour l'animation** : plus simple, mais logique non relisible par moi en texte ; contraire à
+  l'esprit de l'ADR-0003.
+
+### 8.3 À prendre pendant la 2.1 : le nom d'affichage
+- **N1 — Pas de nom d'affichage pour l'instant** : le pseudo (ASCII, unique) reste le seul nom, affiché au-dessus de
+  l'avatar. Rien à faire.
+- **N2 — Nom d'affichage libre dès l'étape 2** : Unicode, non unique, toujours montré **avec** le pseudo (ex.
+  « Élodie (@elodie42) ») ; contrôle des sosies (règles Unicode UTS #39 : mélanges d'alphabets, caractères invisibles),
+  longueur, liste de mots interdits ; modération à prévoir.
+- **N3 — Reporter à l'étape 8** (systèmes sociaux), où la modération et les signalements seront traités de toute façon.
+
+**Ma recommandation : N3** (garder N1 d'ici là) : le nom d'affichage n'a pas de lien technique avec l'avatar, et sans
+modération il ouvre la porte à l'usurpation (sosies). La ROADMAP le noterait à l'étape 8.
+
+## 9. Ce qui sortira de la 2.1
+1. **`docs/decisions/0009-avatars.md`** (« Proposé », puis « Accepté » par toi) : option retenue et rejetées avec
+   raisons ; ce que le joueur personnalise ; ce que le noyau stocke (principe ; le format exact est pour la
+   sous-étape suivante) ; coûts mesurés ; LOD par plateforme ; licence en clair ; où vivent les assets (LFS ou hors
+   dépôt) ; risques restants (briques Expérimentales, bugs connus).
+2. **ADR-0003 précisé** : règle des Animation Blueprints / Control Rig (option R1, R2 ou R3 choisie par toi) et sa
+   vérification automatique ; point ouvert fermé.
+3. **Nom d'affichage** : ta décision (N1, N2 ou N3) notée dans la ROADMAP (et l'ADR-0009 si N2).
+4. `docs/research/2026-11-avatars.md` (phase R), `docs/perf/2026-12-xx-2.1-avatars-16go.md` (phase M).
+5. **Proposition de découpage du reste de l'étape 2** (2.2, 2.3…), à valider par toi.
+6. `PROGRESS.md`, `ROADMAP.md`, `ARCHITECTURE.md` (si l'avatar change la structure prévue) et `CLAUDE.md`
+   (« Stack technique ») à jour après acceptation.
+
+**« Terminé » pour une étude :** le prototype a été lancé en version empaquetée et chaque question a une réponse
+prouvée (capture, mesure ou extrait de code du moteur) ou marquée « non prouvé » ; les scripts éventuellement gardés
+dans le dépôt ont des tests ; commits faits et envoyés.
+
+## 10. Risques
+
+### 10.1 Liés à tes 16 Go de RAM (32 Go prévus)
+- **Éditeur + MetaHuman Creator + Mutable** : l'éditeur seul a déjà demandé beaucoup en 1.7 (fichier d'échange à
+  14,7 Go). MetaHuman Creator (synthèse de textures, ajustement du corps) et la **compilation d'un objet Mutable**
+  sont gourmands → risque de **plantage par manque de mémoire** ou de forte lenteur. Parades : un seul gros programme
+  ouvert (fermer Chrome, Discord…), textures de travail en 2K/4K au lieu de 8K, compilation des shaders limitée par un
+  réglage utilisateur (comme UBT), fichier d'échange sur E: déjà en place.
+- **Empaquetage** du prototype (shaders des MetaHumans, cheveux) : long et lourd → lancé en arrière-plan, éditeur fermé.
+- **Mesures biaisées** : à 16 Go, la RAM peut limiter avant le GPU (surtout S4) ; c'est justement ce qu'on veut savoir,
+  mais les conclusions seront **revues à 32 Go** (campagne 2). Si un scénario est bloqué uniquement par la RAM, je le
+  signale comme tel plutôt que d'écarter MetaHuman pour ça.
+- **Si un plantage par manque de mémoire bloque une phase** : je m'arrête et je te demande (attendre les 32 Go ou
+  réduire le scénario), je ne contourne pas en silence.
+
+### 10.2 Autres
+- **Q1 négative** (visage non modifiable dans le jeu) : probable ; option E prévue, et D5 te demande ton avis d'avance.
+- **Briques Expérimentales** (Instances, Crowds) : risque de changement ou d'abandon ; l'ADR ne s'appuiera sur elles
+  que si rien de « Production » ne fait l'affaire.
+- **Bugs de la 5.8** (ex. coiffures invisibles dans un objet Mutable enfant, correctif annoncé) : notés, contournés
+  dans le prototype si possible.
+- **Tailles de téléchargement** (exemple Mutable, MetaHumans de Fab) : inconnues avant la phase R ; plusieurs Go
+  probables ; caches Fab et lanceur déjà sur E: (`E:\Dev\FabCache`, `E:\Dev\EpicVaultCache`). Contrôle de C:
+  avant/après.
+- **Documentation d'Epic rendue en JavaScript** : certaines pages ne se lisent qu'avec un navigateur ; je les lis dans le
+  navigateur intégré, et le code source du moteur reste la référence en cas de doute.
+- **Licence** : je ne suis pas juriste ; les points douteux te seront signalés pour une question à Epic.
+
+## 11. Commits prévus (petits, sur `etape-02-avatars`)
+1. `docs(plans): plan for sub-step 2.1 (avatar evaluation)` — ce fichier (+ PROGRESS)
+2. `docs(research): avatar technology research for UE 5.8` → **point de contrôle R**
+3. (éventuel) `feat(tools): let setup-render-test.ps1 target another project` (+ test) → phase P
+4. `docs(perf): avatar measurements on the owner's PC (16 GB)` → phase M
+5. `docs(adr): ADR-0009 avatars (proposed)` + `docs(adr): ADR-0003 animation blueprint rule (proposed)`
+6. Après tes décisions : `docs(adr): accept ADR-0009 and the ADR-0003 rule` + ROADMAP / PROGRESS / CLAUDE.md
+
+Le code du prototype n'est **pas** commité (hors dépôt).
+
+## 12. Sources consultées (2026-11-28)
+- Epic, *L'exemple Mutable pour la personnalisation des personnages à l'exécution est désormais mis à jour pour
+  l'UE 5.8 !*, 27/10/2026 — https://www.unrealengine.com/news/mutable-sample-for-runtime-character-customization-now-updated-for-ue-5-8
+- Epic, *MetaHuman 5.8 Release Notes* (doc 5.8) — https://dev.epicgames.com/documentation/metahuman/metahuman-5-8-release-notes-in-unreal-engine
+- Epic, *MetaHuman Instances in Unreal Engine* (doc 5.8, Expérimental) — https://dev.epicgames.com/documentation/metahuman/metahuman-instances-in-unreal-engine
+- Epic, *MetaHuman Crowds* (Expérimental) — https://dev.epicgames.com/documentation/metahuman/metahuman-crowds-in-unreal-engine
+- Epic, *Licence MetaHuman* (FAQ non dépliée : à lire en phase R) — https://www.metahuman.com/license
+- Epic, *MetaHuman 5.7 is now available* (API Python/Blueprint de l'éditeur) — https://www.metahuman.com/releases/metahuman-5-7-is-now-available
+- Source secondaire : forum Epic, *MetaHuman EULA: permitted use in UE title's character customization system?* —
+  https://forums.unrealengine.com/t/metahuman-eula-permitted-use-in-ue-titles-character-customization-system/482221
+- Source secondaire : forum Epic, bug des coiffures dans un objet Mutable enfant (5.8) —
+  https://forums.unrealengine.com/t/5-8-mutable-hairstrandsmutable-grooms-in-child-extension-customizable-objects-render-invisible-passthrough-object-fails-to-resolve/2743429
+- À lire en phase R (pages qui ne s'affichaient pas sans navigateur) : *Using Mutable and MetaHumans*, *Mutable FAQ*,
+  *Mutable resource usage at runtime*, CLUF Unreal (https://www.unrealengine.com/eula/unreal).

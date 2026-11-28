@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-28 (étape 1 🟢 validée par le porteur et fusionnée dans `main`, tag `etape-1`)
-**Étape en cours :** aucune — étape 1 terminée ; prochaine : étape 2 (avatars), à démarrer sur demande du porteur
+**Dernière mise à jour :** 2026-11-28 (étape 2 démarrée : branche `etape-02-avatars`, plan de la 2.1 proposé)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : **plan proposé, en attente de l'OK du porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -383,6 +383,17 @@
 - Unreal 5.9 est en Preview (2026-11-09) ; on reste sur 5.8.x.
 
 ## ⏭️ Prochaine étape exacte
+- **Étape 2 démarrée le 2026-11-28** : branche `etape-02-avatars` créée depuis `main`.
+- **Plan de la sous-étape 2.1 (évaluation de l'avatar) proposé** : `docs/plans/etape-02-1.md` — questions Q1 à Q10
+  (la plus risquée : personnalisation d'un MetaHuman **par le joueur, dans le jeu** ; Mutable « prêt pour la
+  production » en 5.8, mais rien d'officiel sur la forme du visage à l'exécution), méthode R → P → M avec points de
+  contrôle, critères E1–E6, alternatives A–E, actions manuelles M1–M8, risques 16 Go.
+
+1. **Porteur** : relire le plan et répondre aux décisions D1 à D6 (§ 8.1), puis donner ton OK.
+2. **Claude, après l'OK** : phase R (recherche, sans rien installer), puis point de contrôle R avec la liste exacte
+   des téléchargements.
+
+### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
   `etape-1`, branche conservée.
 - **ROADMAP :** 11 critères de l'étape 1 sur 11 cochés.
