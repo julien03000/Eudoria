@@ -8,7 +8,7 @@ Une étape = une branche git (`etape-XX-nom`), fusionnée dans `main` après ta 
 | # | Étape | Statut |
 |---|-------|--------|
 | 0 | Fondations du projet | 🟢 Validée (2026-11-24) |
-| 1 | Identité numérique | 🟡 En cours |
+| 1 | Identité numérique | 🟢 Validée (2026-11-28) |
 | 2 | Création et personnalisation des avatars | ⚪ À faire |
 | 3 | Premier environnement multijoueur | ⚪ À faire |
 | 4 | Déplacements et interactions | ⚪ À faire |
@@ -86,26 +86,42 @@ C'est la première brique du **noyau** : tout le reste (avatar, inventaire, éco
 5. **Tests automatisés** : unitaires (règles de validation, hachage) et d'intégration (API complète contre une vraie base de test) côté noyau ; tests d'automatisation Unreal pour la partie C++ du client (appel au noyau, gestion des erreurs).
 6. **Documentation** : contrat de l'API (OpenAPI, `shared/api/`), mise à jour de `ARCHITECTURE.md` et `PROGRESS.md`.
 7. **Mise en place technique** : Git LFS activé dans le dépôt, cache de données dérivées d'Unreal déplacé sur E:.
+8. **Scène de test de rendu** (sous-étape 1.7) : après la connexion, le joueur arrive dans une petite scène
+   où il se déplace à la troisième personne (personnage de base d'Unreal, logique en **C++**), avec **Lumen** et
+   **Nanite** activés et quelques assets photoréalistes **gratuits de Fab** (licence vérifiée pour chaque asset,
+   cache de Fab redirigé vers E:, taille ajoutée à Git LFS surveillée). But : mesurer les performances réelles
+   sur le poste du porteur (images/s, mémoire vidéo, RAM) et **valider l'ADR-0003**.
+   Une **seconde campagne identique** (même scène, même parcours) sera faite après le passage à 32 Go de RAM, pour
+   comparer (`docs/perf/`).
 
 ### Critères de validation
-- [ ] Je peux créer un compte depuis le client Unreal sur PC, puis me connecter avec.
-- [ ] Le client Unreal ne contient aucune logique dans les graphes Blueprint (vérifié par script).
-- [ ] Deux comptes ne peuvent pas avoir le même pseudo ni le même e-mail.
-- [ ] Un mauvais mot de passe est refusé ; après N échecs, les tentatives sont temporairement bloquées.
-- [ ] Le mot de passe n'apparaît en clair ni en base, ni dans les logs.
-- [ ] Un jeton expiré ou falsifié est refusé par l'API.
-- [ ] Après déconnexion, le jeton de renouvellement ne fonctionne plus.
-- [ ] Un composant tiers (simulé dans les tests) peut vérifier un jeton et obtenir l'identifiant du compte.
-- [ ] Les tests passent, sans erreur de compilation ni de lint.
-- [ ] Tout se lance en local en suivant une procédure écrite de quelques commandes.
+- [x] Je peux créer un compte depuis le client Unreal sur PC, puis me connecter avec. *(1.5, test réel T4 du porteur le 2026-11-25)*
+- [x] Le client Unreal ne contient aucune logique dans les graphes Blueprint (vérifié par script). *(1.5 : test d'automatisation C++ éditeur `Eudoria.Editor.NoBlueprintLogic`, preuve sur un Blueprint fautif ; Python ne peut pas lire les nœuds, plan 1.5 § 14)*
+- [x] Deux comptes ne peuvent pas avoir le même pseudo ni le même e-mail. *(1.2, garanti par la base, testé en concurrence)*
+- [x] Un mauvais mot de passe est refusé ; après N échecs, les tentatives sont temporairement bloquées. *(1.3 + 1.4)*
+- [x] Le mot de passe n'apparaît en clair ni en base, ni dans les logs. *(1.2 à 1.4, tests des journaux + lancement réel)*
+- [x] Un jeton expiré ou falsifié est refusé par l'API. *(1.3)*
+- [x] Après déconnexion, le jeton de renouvellement ne fonctionne plus. *(1.3 ; et « tout déconnecter » coupe aussi les jetons d'accès, 1.4)*
+- [x] Un composant tiers (simulé dans les tests) peut vérifier un jeton et obtenir l'identifiant du compte. *(1.6 A, 2026-11-26 : ticket d'entrée vérifié par un vérificateur .NET sans lien avec le noyau, même UUID que `/me` ; ADR-0007 « Accepté » le 2026-11-26 ; vérificateur C++ `EudoriaCore` en 1.6 B, validé le 2026-11-27 : mêmes verdicts que le .NET sur les 50 jeux d'essai)*
+- [x] Après connexion, la scène de test (Lumen + Nanite, assets Fab) tourne de façon **fluide en qualité Haute** sur le poste du porteur, et les mesures (images/s, mémoire vidéo, RAM) sont notées dans `docs/`. *(1.7, 2026-11-28 : 116 i/s au pire en Haute, 1920 × 1080, 16 Go ; `docs/perf/2026-11-28-1.7-rendu-16go.md` ; ADR-0003 validé sur le poste)*
+- [x] Les tests passent, sans erreur de compilation ni de lint. *(revérifié le 2026-11-28, en fin d'étape : noyau 364 tests, build 0 avertissement, `dotnet format` propre ; Unreal : recompilation complète éditeur + jeu sans avertissement dans notre code, 47 tests dont les 4 d'intégration contre le noyau lancé)*
+- [x] Tout se lance en local en suivant une procédure écrite de quelques commandes. *(noyau et client : `docs/SETUP.md` + scripts `tools/dev/`, 1.5)*
 
 ### Découpage prévisionnel (à confirmer au démarrage de l'étape)
 1. Squelette du noyau + environnement local (base de données, configuration, une route « santé »).
 2. Modèle de compte + migrations + inscription.
 3. Connexion, jetons, renouvellement, déconnexion.
-4. Protections (limitation des tentatives, validations).
-5. Création du projet Unreal (C++, plugin socle, Git LFS) et client minimal.
-6. Vérification de jeton par un service tiers.
+4. Protections (limitation des tentatives, validations), dont les reports de la 1.2 (décision du porteur, 2026-11-24) :
+   - inscription : **vérifier l'e-mail avant l'insertion** au lieu d'attendre le refus de la base ;
+   - **égaliser le chemin** « e-mail déjà utilisé » et « inscription réussie » (mêmes requêtes, même durée ; écart de ~5 ms mesuré en 1.2) ;
+   - **garder la capture des courses** (refus d'unicité de PostgreSQL lors d'inscriptions simultanées → mêmes réponses) ;
+   - **supprimer l'erreur EF Core des journaux** pour un e-mail déjà utilisé (cas normal, pas une panne).
+5. Création du projet Unreal (C++, plugin socle, Git LFS) et client minimal. ✅ *(validée le 2026-11-25)*
+6. Vérification de jeton par un service tiers. ✅ *(parties A et B validées par le porteur, le 2026-11-26 et le 2026-11-27)*
+   Les serveurs de monde ne reçoivent jamais le jeton d'accès du noyau : le noyau délivre un ticket d'entrée de
+   courte durée, avec une audience propre à chaque monde. Il faut concevoir ce mécanisme en 1.6.
+   (Décision du porteur, 2026-11-24 : le jeton d'accès porte l'audience `eudoria-core` et n'est accepté que par le noyau.)
+7. Test de rendu : scène de test après connexion (troisième personne en C++, Lumen, Nanite, assets Fab gratuits), mesures de performances notées dans `docs/`, validation de l'ADR-0003. ✅ *(validée par le porteur le 2026-11-28 ; Lumen matériel reporté à la campagne 2, après le passage à 32 Go)*
 
 ---
 
@@ -117,8 +133,19 @@ personnalisation possible **par le joueur, dans le jeu** (et pas seulement dans 
 coût en performances avec plusieurs avatars à l'écran, déclinaison VR/mobile (niveaux de détail bas),
 taille des assets (impact sur le quota Git LFS, ADR-0005), conditions de licence ; et, si MetaHuman ne
 convient pas, alternatives.
+**Vue à la première personne (ADR-0008, décision du porteur du 2026-11-27) :** l'évaluation vérifie aussi la vue de
+son propre corps (tête masquée pour le joueur seul, ombre conservée, pas de trou au cou), le coût d'un avatar complet
+toujours rendu pour le joueur local, et la compatibilité avec l'IK du corps entier en VR.
+**Point ouvert à trancher dans cette évaluation (ajouté par le porteur le 2026-11-27, ADR-0003 « Points ouverts ») :**
+les Animation Blueprints et Control Rig sont l'outil standard pour un avatar réaliste (transitions, IK des pieds,
+visage). La règle « aucune logique Blueprint » devra être précisée pour eux (ex. logique dans une classe C++
+`AnimInstance`, graphe d'animation autorisé), avec une **décision du porteur à l'étape 2**. (En 1.7, la scène de test
+anime le personnage en C++, sans graphe ni IK.)
 **Livrable :** éditeur d'avatar dans le client Unreal (apparence de base, couleurs, quelques vêtements) ; les paramètres de l'avatar sont stockés par le noyau et rattachés au compte.
 **Validation :** l'ADR avatar est validé ; je personnalise mon avatar, je me reconnecte depuis un autre poste, je retrouve exactement le même avatar.
+**Idée future (à décider au démarrage de l'étape, choix du porteur du 2026-11-24) :** un **« nom d'affichage » libre**
+(accents, autres alphabets), distinct du **pseudo unique** (ASCII, sert d'identifiant public, étape 1.2). Il faudra alors
+traiter les noms « sosies » (caractères qui se ressemblent d'un alphabet à l'autre) et la modération.
 
 ## Étape 3 — Premier environnement multijoueur
 
@@ -134,7 +161,17 @@ convient pas, alternatives.
 **Objectif :** se déplacer et interagir de façon fluide, avec le **serveur qui fait autorité**.
 **Livrable :** déplacement à pied synchronisé (prédiction côté client, correction serveur), discussion textuelle de proximité, interactions simples (emotes, objets).
 **Validation :** déplacements fluides avec latence simulée ; une triche de vitesse côté client est corrigée par le serveur.
+**Caméra (ADR-0008, décision du porteur du 2026-11-27) :** première personne sur PC comme en VR ; le joueur voit son
+propre corps en regardant vers le bas (tête masquée pour lui seul, ombre comprise). Les déplacements et la
+synchronisation réseau portent aussi la pose de la tête (et des mains en VR).
+**Question ouverte — confort en VR** (à trancher dans cette étape) : **téléportation ou déplacement continu** (ou les
+deux, au choix du joueur), et **rotation par crans** (« snap turn ») ou continue ; options de réduction du mal des
+transports (vignette pendant le mouvement, etc.).
 **En fin d'étape :** test d'export sur Meta Quest / Android, pour mesurer tôt le coût du rendu sur ces plateformes (ADR-0003).
+À ce moment-là : **réactiver le plugin `AndroidFileServer`** dans `unreal/Eudoria.uproject` (désactivé le 2026-11-25,
+sous-étape 1.5) et **garder son jeton hors du dépôt** : l'éditeur écrit un `SecurityToken` aléatoire dans
+`Config/DefaultEngine.ini` (section `AndroidFileServerRuntimeSettings`) ; le placer dans un fichier de réglages non versionné
+(ex. `Saved/Config/`, ou une variable d'environnement), jamais dans un `.ini` commité.
 
 ## Étape 5 — Sauvegarde et persistance
 
@@ -171,3 +208,16 @@ convient pas, alternatives.
 **Objectif :** permettre à d'autres de créer des contenus/mondes.
 **Livrable :** premier kit de création (objets ou petits espaces) et processus de publication contrôlé (validation, isolation, modération).
 **Validation :** un contenu créé par un utilisateur est publié, visité par d'autres, et ne peut pas compromettre le noyau.
+
+---
+
+## Chantiers transverses (plus tard)
+
+Chantiers qui ne sont pas une étape à eux seuls ; on les ouvre quand leurs prérequis sont remplis.
+
+- **Identité visuelle et ergonomie des interfaces** *(ajouté par le porteur le 2026-11-25)* : définir l'identité
+  d'EUDORIA (couleurs, typographie, style), puis refaire les écrans de connexion, d'inscription et de bienvenue
+  (contraste insuffisant aujourd'hui, par exemple le texte d'aide gris clair sur fond gris clair).
+  - **Prérequis :** identité visuelle définie.
+  - **À reconsidérer au plus tard avec l'éditeur d'avatar (étape 2) :** Widget Blueprints pour la mise en page, comme
+    prévu par l'ADR-0003 (aujourd'hui, les écrans sont construits en C++ : décision 1 du plan 1.5).

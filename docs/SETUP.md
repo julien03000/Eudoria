@@ -82,10 +82,142 @@ affichée en bas de l'installateur.
 
 | Cache | Emplacement par défaut | Taille actuelle | Quand |
 |---|---|---|---|
-| Cache de données dérivées Unreal (DDC, Zen) | `%LOCALAPPDATA%\UnrealEngine\Common` | 1,9 Go (mesuré) — grossit avec les projets, souvent plusieurs dizaines de Go | Début d'étape 1 |
+| Cache de données dérivées Unreal (DDC, Zen) | `%LOCALAPPDATA%\UnrealEngine\Common` | ✅ **Redirigé le 2026-11-24** vers `E:\Dev\UnrealCache\DDC` (Zen dans `...\DDC\Zen`) par la variable d'environnement utilisateur `UE-LocalDataCachePath` ; anciens caches supprimés | Fait |
+| Cache de l'accélérateur de compilation Unreal (UBA) | `C:\ProgramData\Epic\UnrealBuildAccelerator` (jusqu'à 40 Go) | ✅ **Redirigé le 2026-11-25** vers `E:\Dev\UnrealCache\UBA` (`BuildConfiguration.xml`, `UnrealBuildAccelerator/RootDir`) ; l'ancien dossier de C: est vide, supprimable | Fait |
+| Paquets NuGet (.NET) | `%USERPROFILE%\.nuget\packages` | ✅ **Redirigé le 2026-11-24** vers `E:\Dev\NuGet\packages` (variable utilisateur `NUGET_PACKAGES`) | Fait |
 | Cache de téléchargement Visual Studio | `C:\ProgramData\Microsoft\VisualStudio\Packages` | — | À l'installation de VS |
 | Disque virtuel Docker (WSL 2) | `%LOCALAPPDATA%\Docker` | — | À l'installation de Docker |
-| Bibliothèque Fab (assets téléchargés) | `%LOCALAPPDATA%\Temp\FabLibrary` | supprimée le 2026-11-24 (6,1 Go libérés) | Rediriger vers E: dans les réglages du lanceur/Fab avant de retélécharger des assets |
+| Cache du plugin Fab (assets téléchargés) | `%LOCALAPPDATA%\Temp\FabLibrary` | ✅ **Redirigé le 2026-11-27** vers `E:\Dev\FabCache` : réglage `CacheDirectoryPath` du plugin, **par projet et par utilisateur** (`unreal\Saved\Config\WindowsEditor\EditorPerProjectUserSettings.ini`, non versionné), écrit par `tools\dev\setup-render-test.ps1` (éditeur fermé). Ancienne bibliothèque supprimée le 2026-11-24 (6,1 Go) | Fait (à refaire sur un nouveau clone : relancer le script) |
+| Cache « Vault » du lanceur Epic | `C:\ProgramData\Epic\EpicGamesLauncher\VaultCache` | ✅ **Redirigé le 2026-11-27** par le porteur vers `E:\Dev\EpicVaultCache` (Paramètres du lanceur) | Fait |
+
+## Lancer le noyau en local (depuis l'étape 1.1)
+
+Prérequis : Docker Desktop **démarré**, et (depuis 1.5) le **certificat HTTPS de développement approuvé** :
+le noyau n'écoute qu'en HTTPS (`https://localhost:5443`). Une seule fois, **dans un onglet du panneau Terminal**
+(la fenêtre de confirmation de Windows doit pouvoir s'afficher) :
+
+```powershell
+dotnet dev-certs https --trust     # puis « Oui » dans l'avertissement de sécurité de Windows
+dotnet dev-certs https --check --trust   # vérification : « A trusted certificate was found »
+```
+
+Ce certificat ne vaut que pour `localhost` ; sa clé reste sur le PC. Unreal l'accepte aussi (il consulte le magasin
+de certificats de Windows). `run-core.ps1` refuse de démarrer s'il n'est pas approuvé. Il **expire le 2027-11-24** :
+le renouveler avec `dotnet dev-certs https --clean`, puis `dotnet dev-certs https --trust`. Pour tout retirer :
+`dotnet dev-certs https --clean`.
+
+Depuis la racine du dépôt, dans PowerShell :
+
+```powershell
+Copy-Item .env.example .env       # une seule fois, puis remplacer le mot de passe dans .env
+.\tools\dev\new-signing-key.ps1   # une seule fois (depuis 1.3) : clé de signature des jetons, écrite dans .env sans être affichée
+.\tools\dev\new-signing-key.ps1 -EntryTickets   # une seule fois (depuis 1.6) : clé distincte des tickets d'entrée des mondes
+.\tools\dev\start-db.ps1          # démarre PostgreSQL (attend qu'il soit prêt)
+.\tools\dev\migrate.ps1           # applique les migrations manquantes (à relancer après chaque nouvelle migration)
+.\tools\dev\run-core.ps1          # démarre le noyau sur https://localhost:5443
+```
+
+Vérifier : <https://localhost:5443/v1/health/live> et <https://localhost:5443/v1/health/ready> → `{"status":"ok"}`.
+Créer un compte (exemple) :
+
+```powershell
+Invoke-RestMethod -Method Post -Uri https://localhost:5443/v1/accounts -ContentType 'application/json' -Body '{"email":"ana@example.com","pseudo":"Ana_42","password":"une-phrase-de-passe-longue"}'
+```
+→ `status : accepted`. Rejouer la même commande → erreur 409 (`pseudo_taken`).
+
+Se connecter, consulter son profil, renouveler, se déconnecter (depuis 1.3) :
+
+```powershell
+$session = Invoke-RestMethod -Method Post -Uri https://localhost:5443/v1/auth/login -ContentType 'application/json' -Body '{"email":"ana@example.com","password":"une-phrase-de-passe-longue"}'
+Invoke-RestMethod -Uri https://localhost:5443/v1/me -Headers @{ Authorization = "Bearer $($session.accessToken)" }
+$session = Invoke-RestMethod -Method Post -Uri https://localhost:5443/v1/auth/refresh -ContentType 'application/json' -Body (@{ refreshToken = $session.refreshToken } | ConvertTo-Json)
+Invoke-RestMethod -Method Post -Uri https://localhost:5443/v1/auth/logout -ContentType 'application/json' -Body (@{ refreshToken = $session.refreshToken } | ConvertTo-Json)
+```
+→ `/me` renvoie `id`, `pseudo`, `createdAt`. Après la déconnexion, `refresh` avec le même jeton → 401.
+
+Arrêter : `Ctrl+C` pour le noyau, `.\tools\dev\start-db.ps1 -Stop` pour la base (les données sont conservées).
+
+Vérifications de « terminé », depuis `core/` :
+
+```powershell
+dotnet build Eudoria.Core.slnx                  # 0 avertissement, 0 erreur
+dotnet test --solution Eudoria.Core.slnx        # Docker Desktop doit être démarré
+dotnet format Eudoria.Core.slnx --verify-no-changes
+```
+
+Notes :
+- **Smart App Control** (Windows 11) doit être **désactivé** : il bloquait au cas par cas les DLL fraîchement
+  compilées (erreur `0x800711C7`). Désactivé par le porteur le 2026-11-24.
+- Le cache NuGet est sur E: grâce à la variable utilisateur `NUGET_PACKAGES` ; un terminal ouvert avant sa création
+  ne la voit pas (les paquets iraient sur C:) : ouvrir un nouveau terminal.
+- Les tests créent leur propre base PostgreSQL jetable (Testcontainers) : ils n'utilisent pas celle de `start-db.ps1`.
+- La clé de signature (`IDENTITY_TOKEN_SIGNING_KEY`) est secrète : ne jamais la copier ailleurs que dans `.env`.
+  La remplacer (`new-signing-key.ps1 -Force`) oblige tout le monde à se reconnecter. Sans elle, le noyau refuse de démarrer.
+- La clé des tickets d'entrée (`IDENTITY_ENTRY_TICKET_SIGNING_KEY`, ADR-0007) est secrète elle aussi et **doit différer**
+  de la précédente (sinon le noyau refuse de démarrer). Seule sa partie publique est publiée
+  (`/v1/entry-tickets/keys`). La remplacer (`-EntryTickets -Force`) invalide seulement les tickets en cours (60 s).
+- Les jeux d'essai des tickets (`shared/test-vectors/entry-tickets/`) se régénèrent avec
+  `.\tools\dev\new-entry-ticket-vectors.ps1` (clés jetables, jamais écrites) ; à ne faire que si les règles changent.
+- `new-signing-key.ps1` compile un petit programme C# à la volée (`dotnet run --file`) ; le SDK range ce résultat
+  (environ 9 Mo) dans `%TEMP%\dotnet\runfile` sur C: (supprimable).
+- `run-core.ps1` vise `127.0.0.1` et non `localhost` : `localhost` se résout d'abord en IPv6 (`::1`), où la base
+  n'écoute pas, et Windows met environ 2 s à abandonner, soit tout le délai du contrôle de santé.
+
+## Lancer le client Unreal (depuis l'étape 1.5)
+
+Prérequis : le noyau lancé (section précédente, HTTPS sur `https://localhost:5443`). **Éditeur Unreal fermé** pour
+compiler et tester. Depuis la racine du dépôt :
+
+```powershell
+.\tools\dev\build-unreal.ps1     # compile nos modules (éditeur fermé) ; -ProjectFiles régénère unreal\Eudoria.sln
+.\tools\dev\test-unreal.ps1      # tests d'automatisation Eudoria.* sans fenêtre (~20 s)
+.\tools\dev\run-client.ps1       # ouvre le client en fenêtre 1280×720, écran « Se connecter »
+```
+
+Notes :
+- Journaux : `unreal\Saved\Logs\EudoriaClient.log` (client), `EudoriaTests.log` (tests), `Eudoria.log` (éditeur).
+- L'adresse du noyau est dans `unreal\Config\DefaultGame.ini` (`CoreBaseUrl`), **entre guillemets** : sans eux, Unreal lit
+  `//` comme un commentaire et l'adresse devient `https:` (le test `Eudoria.Core.Api.ConfiguredUrlIsSecure` le détecte).
+- Les tests `Eudoria.Integration.*` créent de vrais comptes de test (`ue-…@example.com`) dans la base locale.
+- Si l'éditeur propose de « reconstruire » des modules : répondre **Non** et compiler avec `build-unreal.ps1`.
+- 16 Go de RAM : ne pas compiler pendant que l'éditeur ou le client tourne.
+
+## Contenu de la scène de test de rendu (depuis l'étape 1.7)
+
+Ce contenu n'est **pas dans le dépôt** (plan 1.7, décision D1). Recette : `docs/render-test/assets.md`.
+
+```powershell
+.\tools\dev\setup-render-test.ps1                    # copie le mannequin depuis le moteur, met le cache Fab sur E:, vérifie les assets Fab et la carte
+.\tools\dev\setup-render-test.ps1 -BuildMap          # (re)construit la carte de test (éditeur fermé, ~15 s)
+.\tools\dev\setup-render-test.ps1 -VerifyReferences  # + demande à l'éditeur s'il manque des références, vérifie Nanite (éditeur fermé, ~1 min)
+```
+
+Après un **nouvel import** d'assets Fab, lancer aussi `unreal/Scripts/enable_fab_nanite.py` (éditeur fermé ; passage à
+blanc par défaut, `EUDORIA_DRY_RUN=0` pour appliquer) : le plugin n'active pas toujours Nanite, ni le réglage « utilisé
+avec Nanite » des matériaux (sans lui, le jeu dessine l'objet avec un matériau par défaut).
+
+**Mesurer le rendu** (éditeur fermé, PC au calme) — méthode : `docs/plans/etape-01-7.md` § 7, résultats : `docs/perf/` :
+
+```powershell
+.\tools\dev\package-client.ps1                          # version empaquetée « Development » dans E:\Dev\Builds\Eudoria (~3 min)
+.\tools\dev\measure-render.ps1 -Tag campagne2-32go      # plein écran 1920 × 1080, ~17 min, ne pas toucher le PC
+.\tools\dev\measure-render.ps1 -Tag essai -Levels 2x1 -Windowed -ResX 1280 -ResY 720   # essai court (~4 min)
+```
+
+Dans la scène (après connexion), **F8** lance le même parcours sans fermer le jeu à la fin.
+
+**Voir la scène sans se connecter** (pour vérifier le rendu) :
+`UnrealEditor.exe unreal\Eudoria.uproject /Game/RenderTest/L_RenderTest -game -windowed`, avec
+`"-ExecCmds=BugItGo x y z tangage lacet 0"` pour placer le personnage à un endroit précis (commande de développement).
+
+**Plugin Fab** (assets Megascans) : **0.0.23**, installé par le lanceur dans `E:\Epic Games\UE_5.8\Engine\Plugins\Fab`
+(117 Mo), actif par défaut dans tous les projets. La compilation C++ du projet passe avec lui (le bug `FabToolset`
+signalé pour la 0.0.22 ne concerne pas la 0.0.23, vérifié le 2026-11-27).
+- *Incident du 2026-11-27* : le lanceur refusait de l'installer (« existing install ») parce qu'un ancien enregistrement
+  pointait vers `C:\Program Files\Epic Games\UE_5.8` (dossier inexistant). Réglé en renommant, lanceur arrêté,
+  `C:\ProgramData\Epic\EpicGamesLauncher\Data\Manifests\52E3D1DF6B8DABBF4846C85F5A078A29.item` en `….item.bak`
+  (supprimable une fois la 1.7 finie), puis en réinstallant depuis le lanceur.
+- Pour quitter le lanceur, la croix ne suffit pas : clic droit sur son icône près de l'horloge → « Quitter ».
 
 ## Plan d'installation — Visual Studio 2026 et Docker Desktop (en attente de validation)
 

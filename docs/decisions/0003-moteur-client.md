@@ -123,3 +123,34 @@ Epic ne publie pas de chiffres officiels par option, et les témoignages montren
 - Le `.gitignore` et le `.gitattributes` sont adaptés à Unreal (ADR-0005).
 - Le cache de données dérivées d'Unreal (DerivedDataCache, Zen) s'écrit **par défaut sur C:** (`%LOCALAPPDATA%\UnrealEngine\Common`, déjà 1,9 Go). Il faudra le **déplacer vers E:** au début de l'étape 1 (simple réglage, pas d'installation), conformément à la règle « tout sur E: ».
 - Mise à jour de la section « Stack technique » de `CLAUDE.md` après validation.
+
+## Validation sur le poste du porteur (sous-étape 1.7, 2026-11-28)
+
+Scène de test photoréaliste (Megascans en « High », Lumen logiciel, Nanite, ombres virtuelles), version empaquetée,
+plein écran 1920 × 1080, Ryzen 9 3900X, **16 Go de RAM**, Radeon RX 9060 XT. Détail :
+`docs/perf/2026-11-28-1.7-rendu-16go.md`.
+
+| Qualité | Images/s médianes (pire segment) | 1 % les plus lentes | Limite |
+|---|---|---|---|
+| Moyenne | 140 | 101 | processeur |
+| **Haute** | **116** | **84** | processeur (GPU ~6 ms) |
+| Épique | 81 | 66 | GPU |
+| Cinématique | 36 | 33 | GPU |
+
+**Conclusion : en qualité Haute, le rendu visé (photoréaliste, Lumen + Nanite) est fluide sur le poste du porteur, avec
+une large marge** (seuils du plan 1.7 : ≥ 60 i/s médianes, ≥ 45 pour le 1 % le plus lent, 99e centile ≤ 25 ms, aucune
+saccade > 100 ms, ≤ 12 Go de mémoire vidéo, ≥ 2 Go de RAM libre — tous tenus). Le choix d'Unreal Engine 5 est confirmé
+pour le PC. Restent à mesurer : Lumen matériel, et la même campagne après le passage à 32 Go ; la VR et le mobile
+seront mesurés à la fin de l'étape 4 (ROADMAP).
+
+## Points ouverts
+
+- **Animation des avatars et règle « aucune logique Blueprint »** *(ajouté le 2026-11-27, à la demande du porteur,
+  plan 1.7 décision D3)* : les **Animation Blueprints** et les **Control Rig** sont l'outil standard d'Unreal pour un
+  avatar réaliste (transitions entre animations, ajustement des pieds au sol (IK), visage). La règle 2 (« pas de logique
+  dans les graphes Blueprint ») devra être **précisée pour eux** — par exemple : toute la logique dans une classe C++
+  dérivée d'`AnimInstance`, et le graphe d'animation autorisé pour le seul assemblage des poses. **Décision du porteur
+  à l'étape 2** (évaluation de MetaHuman). D'ici là, la scène de test de la 1.7 anime le personnage en C++
+  (mode « nœud unique », sans graphe ni IK). **Renforcé par l'ADR-0008** (première personne, corps visible, IK du corps
+  entier en VR) : cette précision devient une condition de l'étape 2.
+- Seconde campagne de mesures identique prévue après le passage à 32 Go de RAM (`docs/perf/README.md`).
