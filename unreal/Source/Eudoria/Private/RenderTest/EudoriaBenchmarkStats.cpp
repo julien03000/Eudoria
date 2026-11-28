@@ -1,5 +1,7 @@
 #include "RenderTest/EudoriaBenchmarkStats.h"
 
+#include "Misc/Parse.h"
+
 namespace EudoriaBenchmark
 {
 	float Percentile(TArray<float> Values, float Percent)
@@ -64,6 +66,16 @@ namespace EudoriaBenchmark
 	FString DefaultLevels()
 	{
 		return TEXT("2x2,3x2,1x2,4x1");
+	}
+
+	FString LevelsFromCommandLine(const TCHAR* CommandLine)
+	{
+		FString Levels;
+		if (CommandLine && FParse::Value(CommandLine, TEXT("EudoriaBenchmarkLevels="), Levels, false))
+		{
+			return Levels;
+		}
+		return DefaultLevels();
 	}
 
 	bool ParseLevels(const FString& Text, TArray<FLevelRuns>& OutLevels)

@@ -51,6 +51,12 @@ namespace EudoriaBenchmark
 	EUDORIA_API FString DefaultLevels();
 
 	/**
+	 * The -EudoriaBenchmarkLevels= value of a command line, whole (commas included), else DefaultLevels().
+	 * Unreal's FParse::Value stops at the first comma by default: campaign 1 measured only "2x2" because of it.
+	 */
+	EUDORIA_API FString LevelsFromCommandLine(const TCHAR* CommandLine);
+
+	/**
 	 * Parses "2x2,3x2,1x2,4x1" (level x runs). Returns false, with no partial result, on anything else:
 	 * a level outside 0..4, runs outside 1..10, an empty list.
 	 */

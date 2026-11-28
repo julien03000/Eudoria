@@ -372,6 +372,12 @@ bool FEudoriaBenchmarkPlanTest::RunTest(const FString&)
 	// 5 x 4 + 7 x (5 x 20 + 35) = 965 s: about 16 minutes away from the PC.
 	TestEqual(TEXT("total duration"), PlanSeconds(Steps), 965.0f, 0.01f);
 	TestEqual(TEXT("no level, no plan"), BuildPlan({}, Timings).Num(), 0);
+
+	// The whole list is read from the command line, commas included (bug of campaign 1: only "2x2" was read).
+	TestEqual(TEXT("levels with commas from the command line"),
+		LevelsFromCommandLine(TEXT("/Game/RenderTest/L_RenderTest -fullscreen -EudoriaBenchmark -EudoriaBenchmarkLevels=3x2,1x2,4x1 -EudoriaBenchmarkTag=t")),
+		FString(TEXT("3x2,1x2,4x1")));
+	TestEqual(TEXT("no option -> default levels"), LevelsFromCommandLine(TEXT("-EudoriaBenchmark")), DefaultLevels());
 	TestEqual(TEXT("segment name (CSV markers)"), SegmentName(Steps[5]), FString(TEXT("view-L2-R1-V1")));
 	TestEqual(TEXT("traverse name"), SegmentName(Steps[10]), FString(TEXT("traverse-L2-R1-V0")));
 	return true;

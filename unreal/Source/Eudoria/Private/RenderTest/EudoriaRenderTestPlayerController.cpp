@@ -130,8 +130,7 @@ void AEudoriaRenderTestPlayerController::StartBenchmark(bool bQuitWhenDone)
 	{
 		return;
 	}
-	FString LevelsText = EudoriaBenchmark::DefaultLevels();
-	FParse::Value(FCommandLine::Get(), TEXT("EudoriaBenchmarkLevels="), LevelsText);
+	const FString LevelsText = EudoriaBenchmark::LevelsFromCommandLine(FCommandLine::Get());
 	TArray<EudoriaBenchmark::FLevelRuns> Levels;
 	if (!EudoriaBenchmark::ParseLevels(LevelsText, Levels))
 	{
