@@ -410,4 +410,10 @@ unreal/
     carte ; au retour, le front-end montre « Bienvenue » si la session est ouverte ;
   - carte construite par `unreal/Scripts/build_render_test_map.py` (graine fixe), qui mesure chaque maillage avec
     `fab_mesh_geometry.py` pour ne jamais montrer le dos d'un scan ouvert (murs invisibles autour de la zone de jeu) ;
-  - la scène reste à la troisième personne : la vue du jeu sera à la première personne (ADR-0008).
+  - la scène reste à la troisième personne : la vue du jeu sera à la première personne (ADR-0008) ;
+  - **mesure du rendu** : `AEudoriaRenderBenchmark` (posé par le contrôleur sur F8, ou au lancement avec
+    `-EudoriaBenchmark`) promène une caméra sur les 5 points de vue et le trajet, à chaque niveau de qualité, et écrit
+    un JSON par segment ; la logique pure (`EudoriaBenchmark` : statistiques, programme, lecture des options) est
+    testée. Les temps du fil de rendu et la mémoire vidéo viennent du profil CSV d'Unreal, découpé par les repères
+    « Eudoria/<segment>/begin|end ». Outils : `tools/dev/package-client.ps1` (version empaquetée sur E:) et
+    `tools/dev/measure-render.ps1` (lancement, relevés externes, résumé) ; résultats dans `docs/perf/`.

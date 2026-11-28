@@ -196,6 +196,16 @@ Après un **nouvel import** d'assets Fab, lancer aussi `unreal/Scripts/enable_fa
 blanc par défaut, `EUDORIA_DRY_RUN=0` pour appliquer) : le plugin n'active pas toujours Nanite, ni le réglage « utilisé
 avec Nanite » des matériaux (sans lui, le jeu dessine l'objet avec un matériau par défaut).
 
+**Mesurer le rendu** (éditeur fermé, PC au calme) — méthode : `docs/plans/etape-01-7.md` § 7, résultats : `docs/perf/` :
+
+```powershell
+.\tools\dev\package-client.ps1                          # version empaquetée « Development » dans E:\Dev\Builds\Eudoria (~3 min)
+.\tools\dev\measure-render.ps1 -Tag campagne2-32go      # plein écran 1920 × 1080, ~17 min, ne pas toucher le PC
+.\tools\dev\measure-render.ps1 -Tag essai -Levels 2x1 -Windowed -ResX 1280 -ResY 720   # essai court (~4 min)
+```
+
+Dans la scène (après connexion), **F8** lance le même parcours sans fermer le jeu à la fin.
+
 **Voir la scène sans se connecter** (pour vérifier le rendu) :
 `UnrealEditor.exe unreal\Eudoria.uproject /Game/RenderTest/L_RenderTest -game -windowed`, avec
 `"-ExecCmds=BugItGo x y z tangage lacet 0"` pour placer le personnage à un endroit précis (commande de développement).

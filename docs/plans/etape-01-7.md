@@ -328,6 +328,45 @@ copié depuis le moteur (sans Animation Blueprint), scripts de vérification et 
 - **décision du porteur pendant la partie B : ADR-0008** (première personne sur PC comme en VR) ; la scène de test
   reste à la troisième personne.
 
+## 17. Partie C — réalisation et écarts (2026-11-28)
+
+**Livré** (commits 7 à 9 du § 13) :
+- **parcours de mesure** dans le jeu (`AEudoriaRenderBenchmark`, F8 ou `-EudoriaBenchmark`) : chauffe, puis par niveau
+  et par passage les 5 points de vue (5 s de stabilisation, 15 s de mesure) et un trajet de 30 s ; statistiques par
+  segment en JSON (`Saved/Benchmarks/`) ; repères de segment dans le profil CSV d'Unreal ; une capture `ProfileGPU` par
+  niveau ; le jeu se ferme seul en mode automatique. Logique pure testée (`EudoriaBenchmark` : statistiques, programme,
+  lecture des niveaux) ;
+- `tools/dev/package-client.ps1` (version « Development » cuisinée dans `E:\Dev\Builds\Eudoria`, ~3 min) et
+  `tools/dev/measure-render.ps1` (lance le jeu, relève RAM et mémoire vidéo de l'extérieur chaque seconde, découpe le
+  CSV par segment, range tout dans `E:\Dev\Perf\<date>-<tag>` avec un `summary.md`) ;
+- **campagne 1 (16 Go)** : `docs/perf/2026-11-28-1.7-rendu-16go.md` ; **Haute fluide avec une large marge** (116 i/s
+  au pire) ; section « Validation » ajoutée à l'ADR-0003 ; critère de la ROADMAP coché ;
+- **tests** : 9 tests `Eudoria.RenderTest.*` (2 nouveaux : statistiques et programme du parcours, dont la lecture de la liste des niveaux) ; la cible de jeu compile aussi (elle est désormais
+  compilée avant chaque empaquetage).
+
+**Écarts et défauts trouvés en route :**
+- **mesure sans connexion** : la campagne ouvre la scène directement (`/Game/RenderTest/L_RenderTest`), sans noyau ni
+  Docker ; plus proche du PC d'un joueur (le noyau sera sur un serveur), et sans action du porteur pendant la mesure.
+  F8 reste disponible dans la scène après connexion ;
+- **temps « Draw »** : le compteur du fil de rendu lu dans le moteur n'est rempli que quand les statistiques d'Unreal
+  tournent (0 ms la plupart du temps) → les temps Render, RHI et GPU et la mémoire vidéo viennent du **profil CSV**,
+  découpé par les repères ;
+- **chauffe** : 20 s ne suffisaient pas ; la version empaquetée compile ses états graphiques (PSO) pendant ~40 s, ce qui
+  doublait tous les temps processeur → la chauffe dure jusqu'à la fin de ces compilations (45 s à 3 min) ;
+- **empaquetage** : deux échecs de compilation (fonctions Nanite réservées à l'éditeur dans un test) → la cible de jeu
+  est compilée avant d'empaqueter ;
+- **script de mesure** : argument collé (`-windowed-ResX`), lanceur surveillé à la place du jeu, repères CSV non reconnus
+  (le profileur ajoute l'heure), accents illisibles par PowerShell 5.1 (fichier sans BOM) — corrigés et vérifiés sur
+  deux essais courts ;
+- **campagne en deux lancements** : `FParse::Value` d'Unreal s'arrête à la première virgule par défaut ; le premier
+  lancement n'a mesuré que Haute → corrigé (fonction testée avec des virgules), puis Épique, Moyenne et Cinématique
+  mesurées dans les mêmes conditions ;
+- **programmes ouverts pendant la campagne** (Chrome, Discord, Spotify, Steam, lanceur Epic, Docker : ~2,8 Go) :
+  noté dans les résultats ; la RAM libre n'est jamais descendue sous 4 Go ;
+- **non fait** : Lumen matériel (D6 : demande une seconde version empaquetée avec le lancer de rayons) ; dépouillement
+  de `ProfileGPU` (tableau du journal difficile à lire automatiquement) ; tests de mutation du parcours (seulement le
+  test de lecture des niveaux, écrit après le défaut réel).
+
 ## Sources consultées
 - Forum Epic, bug `FabToolset` avec Fab 0.0.22 / UE 5.8.4 :
   https://forums.unrealengine.com/t/ue-5-8-4-launcher-install-c-build-fails-with-ruleserror-fabtoolset-after-fab-plugin-0-0-22-is-installed/2846815

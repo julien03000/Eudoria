@@ -2,7 +2,7 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-27 (1.7 partie B terminée et vérifiée par le porteur ; ADR-0008 « Accepté » ; partie C à venir)
+**Dernière mise à jour :** 2026-11-28 (1.7 partie C faite : campagne 1 (16 Go), Haute fluide ; ⏸️ validation de la 1.7 par le porteur)
 **Étape en cours :** Étape 1 — Identité numérique (branche `etape-01-identite`)
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
@@ -35,6 +35,21 @@
 
 ## 🟡 En cours
 - Étape 1 démarrée sur `etape-01-identite`.
+- **Sous-étape 1.7 — partie C ✅ faite (2026-11-28), ⏸️ en attente de la validation du porteur** (détail et écarts :
+  `docs/plans/etape-01-7.md` § 17) :
+  - parcours de mesure dans le jeu (F8 ou `-EudoriaBenchmark`), version empaquetée « Development »
+    (`tools/dev/package-client.ps1`, E:\Dev\Builds\Eudoria, ~3 min), `tools/dev/measure-render.ps1` ;
+  - **campagne 1 (16 Go)**, plein écran 1920 × 1080 : **Haute 116 i/s au pire** (moyenne 129), 1 % les plus lentes
+    ≥ 84, 99e centile ≤ 11,4 ms, aucune saccade, 3,2 Go de mémoire vidéo, ≥ 4 Go de RAM libre → **tous les seuils
+    tenus, large marge** ; limite = processeur (GPU ~6 ms). Épique 81, Moyenne 140, Cinématique 36 i/s.
+    `docs/perf/2026-11-28-1.7-rendu-16go.md` ; **ADR-0003 : section « Validation » ajoutée** ; critère de la ROADMAP
+    « fluide en Haute » **coché** (10 sur 11) ;
+  - défauts trouvés et corrigés en route : temps « Draw » faux (→ profil CSV), chauffe trop courte (compilation des
+    états graphiques ~40 s), deux échecs d'empaquetage (fonctions réservées à l'éditeur dans un test), plusieurs défauts
+    du script de mesure, **lecture de la liste des niveaux coupée à la première virgule** (campagne faite en deux
+    lancements, mêmes conditions) ;
+  - non fait : **Lumen matériel** (demande une seconde version empaquetée), dépouillement de `ProfileGPU` ;
+  - campagne menée avec des programmes ouverts (Chrome, Discord, Spotify, Steam, Epic, Docker), noté dans les résultats.
 - **Sous-étape 1.7 — partie B ✅ faite (2026-11-27)**, essai du porteur : « rendu très réaliste, déplacements,
   animations et shaders OK » (détail et écarts : `docs/plans/etape-01-7.md` § 16) :
   - personnage à la troisième personne en C++ (marche 300 / course 600 cm/s = vitesses des animations), animation en
@@ -328,13 +343,14 @@
 
 ## ⏭️ Prochaine étape exacte
 - *Non bloquant, quand le PC est au repos :* refaire les mesures de durée de la 1.4 (voir « Problèmes connus »).
-- **ROADMAP :** 9 critères de l'étape 1 sur 11 cochés ; sous-étapes 1.1 à 1.6 validées. Restent la scène de rendu (1.7)
-  et « les tests passent » (à revérifier en fin d'étape).
+- **ROADMAP :** 10 critères de l'étape 1 sur 11 cochés ; sous-étapes 1.1 à 1.6 validées, 1.7 faite (validation du
+  porteur en attente). Reste « les tests passent » (à revérifier en fin d'étape).
 - *À surveiller :* Docker Desktop s'est figé une fois en mode « économie de ressources » (2026-11-26) ; s'il se
   reproduit, envisager de désactiver ce mode dans ses réglages (décision du porteur).
 
-1. **Porteur (rapide)** : revérifier la scène après la correction des maillages ouverts (aucun objet ne doit
-   disparaître quand on tourne autour) ; confirmer le sens de la souris (haut = regarder en haut).
-2. **Claude : partie C — mesures** (plan 1.7 § 7 et commits 7 à 9 du § 13) : parcours de mesure automatique (5 points
-   de vue + trajet, touche F8), `tools/dev/measure-render.ps1`, version empaquetée « Development » sur E:, campagne 1
-   (16 Go) notée dans `docs/perf/`, puis section « Validation » de l'ADR-0003.
+1. **Porteur : valider la sous-étape 1.7** — relire `docs/perf/2026-11-28-1.7-rendu-16go.md` et la section
+   « Validation » de l'ADR-0003 ; décider si l'on fait le passage **Lumen matériel** maintenant (seconde version
+   empaquetée) ou plus tard.
+2. **Ensuite : fin de l'étape 1** — revérifier « les tests passent » (noyau + Unreal, sans erreur ni avertissement),
+   puis demande de validation de l'étape 1 et fusion de `etape-01-identite` dans `main` (décision du porteur).
+3. *Plus tard* : campagne 2 identique après le passage à 32 Go (`docs/perf/README.md`).
