@@ -8,6 +8,10 @@
 #include "EudoriaSessionSubsystem.h"
 #include "GameMapsSettings.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "RenderTest/EudoriaBenchmarkStats.h"
+#include "RenderTest/EudoriaRenderBenchmark.h"
 #include "RenderTest/EudoriaRenderTestInput.h"
 #include "UI/EudoriaPauseMenu.h"
 
@@ -35,6 +39,12 @@ void AEudoriaRenderTestPlayerController::BeginPlay()
 		Subsystem->AddMappingContext(GetRenderTestInput()->Context, 0);
 	}
 	UseGameInput();
+
+	// Unattended measurement: the game was launched on the test map with -EudoriaBenchmark.
+	if (FParse::Param(FCommandLine::Get(), TEXT("EudoriaBenchmark")))
+	{
+		StartBenchmark(true);
+	}
 }
 
 void AEudoriaRenderTestPlayerController::SetupInputComponent()
@@ -44,6 +54,7 @@ void AEudoriaRenderTestPlayerController::SetupInputComponent()
 	if (UEnhancedInputComponent* Enhanced = Cast<UEnhancedInputComponent>(InputComponent))
 	{
 		Enhanced->BindAction(GetRenderTestInput()->Pause, ETriggerEvent::Started, this, &ThisClass::OpenPauseMenu);
+		Enhanced->BindAction(GetRenderTestInput()->Benchmark, ETriggerEvent::Started, this, &ThisClass::HandleBenchmarkKey);
 	}
 }
 
@@ -106,6 +117,43 @@ void AEudoriaRenderTestPlayerController::LogoutAndReturnToFrontEnd()
 		});
 	}
 	ReturnToFrontEnd();
+}
+
+void AEudoriaRenderTestPlayerController::HandleBenchmarkKey()
+{
+	StartBenchmark(false);
+}
+
+void AEudoriaRenderTestPlayerController::StartBenchmark(bool bQuitWhenDone)
+{
+	if (Benchmark && Benchmark->IsRunning())
+	{
+		return;
+	}
+	FString LevelsText = EudoriaBenchmark::DefaultLevels();
+	FParse::Value(FCommandLine::Get(), TEXT("EudoriaBenchmarkLevels="), LevelsText);
+	TArray<EudoriaBenchmark::FLevelRuns> Levels;
+	if (!EudoriaBenchmark::ParseLevels(LevelsText, Levels))
+	{
+		UE_LOG(LogEudoria, Error, TEXT("Render benchmark: invalid -EudoriaBenchmarkLevels=%s (expected e.g. 2x2,3x2,1x2,4x1)."), *LevelsText);
+		return;
+	}
+	FString Tag;
+	FParse::Value(FCommandLine::Get(), TEXT("EudoriaBenchmarkTag="), Tag);
+
+	ClosePauseMenu();
+	if (!Benchmark)
+	{
+		Benchmark = GetWorld()->SpawnActor<AEudoriaRenderBenchmark>();
+	}
+	if (!Benchmark || !Benchmark->Begin(this, Levels, Tag, bQuitWhenDone))
+	{
+		UE_LOG(LogEudoria, Error, TEXT("Render benchmark could not start."));
+		if (bQuitWhenDone)
+		{
+			FPlatformMisc::RequestExit(false, TEXT("Render benchmark could not start"));
+		}
+	}
 }
 
 void AEudoriaRenderTestPlayerController::UseGameInput()

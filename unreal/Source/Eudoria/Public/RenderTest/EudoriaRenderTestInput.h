@@ -22,6 +22,7 @@ namespace EudoriaRenderTestInput
 		Jump,
 		Run,  // held
 		Pause, // opens the Escape menu
+		Benchmark, // starts the render benchmark (F8)
 	};
 
 	struct FBinding
@@ -65,4 +66,7 @@ public:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> Pause;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> Benchmark;
 };

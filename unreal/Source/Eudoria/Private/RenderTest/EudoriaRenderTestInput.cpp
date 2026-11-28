@@ -34,6 +34,8 @@ namespace EudoriaRenderTestInput
 
 			{EKeys::Escape, EAction::Pause},
 			{EKeys::Gamepad_Special_Right, EAction::Pause},
+
+			{EKeys::F8, EAction::Benchmark},
 		};
 	}
 }
@@ -58,6 +60,7 @@ UEudoriaRenderTestInput* UEudoriaRenderTestInput::Create(UObject* Outer)
 	Input->Jump = NewAction(Input, TEXT("IA_Jump"), EInputActionValueType::Boolean);
 	Input->Run = NewAction(Input, TEXT("IA_Run"), EInputActionValueType::Boolean);
 	Input->Pause = NewAction(Input, TEXT("IA_Pause"), EInputActionValueType::Boolean);
+	Input->Benchmark = NewAction(Input, TEXT("IA_Benchmark"), EInputActionValueType::Boolean);
 	Input->Context = NewObject<UInputMappingContext>(Input, TEXT("IMC_RenderTest"));
 
 	for (const FBinding& Binding : DefaultBindings())
@@ -95,6 +98,8 @@ const UInputAction* UEudoriaRenderTestInput::GetAction(EudoriaRenderTestInput::E
 		return Run;
 	case EudoriaRenderTestInput::EAction::Pause:
 		return Pause;
+	case EudoriaRenderTestInput::EAction::Benchmark:
+		return Benchmark;
 	}
 	return nullptr;
 }

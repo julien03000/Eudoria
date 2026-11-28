@@ -17,6 +17,7 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "Misc/AutomationTest.h"
+#include "RenderTest/EudoriaBenchmarkStats.h"
 #include "RenderTest/EudoriaLocomotion.h"
 #include "RenderTest/EudoriaRenderTestInput.h"
 #include "RenderTest/EudoriaRenderTestSettings.h"
@@ -149,6 +150,7 @@ bool FEudoriaRenderTestKeysTest::RunTest(const FString&)
 		{EKeys::SpaceBar, Input->Jump}, {EKeys::Gamepad_FaceButton_Bottom, Input->Jump},
 		{EKeys::LeftShift, Input->Run}, {EKeys::Gamepad_LeftThumbstick, Input->Run},
 		{EKeys::Escape, Input->Pause}, {EKeys::Gamepad_Special_Right, Input->Pause},
+		{EKeys::F8, Input->Benchmark},
 	};
 	for (const TPair<FKey, const UInputAction*>& Pair : Others)
 	{
@@ -285,7 +287,7 @@ bool FEudoriaRenderTestMapTest::RunTest(const FString&)
 			if (Mesh && Mesh->GetPathName().StartsWith(TEXT("/Game/Fab/")))
 			{
 				++Meshes;
-				NaniteMeshes += Mesh->IsNaniteEnabled() ? 1 : 0;
+				NaniteMeshes += Mesh->HasValidNaniteData() ? 1 : 0; // built Nanite data (the settings accessors are editor-only)
 			}
 		}
 	}
@@ -298,6 +300,80 @@ bool FEudoriaRenderTestMapTest::RunTest(const FString&)
 	TestTrue(TEXT("hundreds of Fab props"), Meshes > 300);
 	TestEqual(TEXT("every Fab prop is Nanite"), NaniteMeshes, Meshes);
 	AddInfo(FString::Printf(TEXT("%d Fab props, %d Nanite."), Meshes, NaniteMeshes));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEudoriaBenchmarkStatsTest, "Eudoria.RenderTest.Benchmark.Statistics", TestFlags)
+bool FEudoriaBenchmarkStatsTest::RunTest(const FString&)
+{
+	using namespace EudoriaBenchmark;
+	constexpr float Tolerance = 0.01f;
+
+	TestEqual(TEXT("percentile of nothing"), Percentile({}, 50.0f), 0.0f);
+	TestEqual(TEXT("median (nearest rank)"), Percentile({4.0f, 1.0f, 3.0f, 2.0f}, 50.0f), 2.0f);
+	TestEqual(TEXT("99th of 1..100"), Percentile([] { TArray<float> V; for (int32 I = 1; I <= 100; ++I) { V.Add(static_cast<float>(I)); } return V; }(), 99.0f), 99.0f);
+
+	// 198 frames at 10 ms, then 2 hitches of 50 and 150 ms: 2000 ms in all, 200 frames.
+	TArray<EudoriaBenchmark::FFrame> Frames;
+	for (int32 Index = 0; Index < 198; ++Index)
+	{
+		Frames.Add(EudoriaBenchmark::FFrame{10.0f, 4.0f, 8.0f});
+	}
+	Frames.Add(EudoriaBenchmark::FFrame{50.0f, 4.0f, 30.0f});
+	Frames.Add(EudoriaBenchmark::FFrame{150.0f, 4.0f, 9.0f});
+	const FSummary S = Summarize(Frames);
+	TestEqual(TEXT("frames"), S.Frames, 200);
+	TestEqual(TEXT("seconds"), static_cast<float>(S.Seconds), 2.18f, Tolerance);
+	TestEqual(TEXT("mean fps = frames / time"), S.FpsMean, 200.0f / 2.18f, Tolerance);
+	TestEqual(TEXT("median fps"), S.FpsMedian, 100.0f, Tolerance);
+	TestEqual(TEXT("1% low = mean of the 2 slowest (100 ms) -> 10 fps"), S.Low1PercentFps, 10.0f, Tolerance);
+	// Nearest rank: the 198th of 200 sorted frames is still a 10 ms frame (only 2 hitches = 1 %).
+	TestEqual(TEXT("p99 frame time with 1 % of hitches"), S.P99FrameMs, 10.0f, Tolerance);
+	TArray<EudoriaBenchmark::FFrame> ThreeHitches = Frames;
+	ThreeHitches[0].FrameMs = 50.0f; // now 3 slow frames: 50, 50, 150
+	TestEqual(TEXT("p99 frame time with 1.5 % of hitches"), Summarize(ThreeHitches).P99FrameMs, 50.0f, Tolerance);
+	TestEqual(TEXT("max frame"), S.MaxFrameMs, 150.0f, Tolerance);
+	TestEqual(TEXT("frames over 33 ms"), S.Over33Ms, 2);
+	TestEqual(TEXT("frames over 100 ms"), S.Over100Ms, 1);
+	TestEqual(TEXT("GPU median"), S.GpuMsMedian, 8.0f, Tolerance);
+	TestEqual(TEXT("game median"), S.GameMsMedian, 4.0f, Tolerance);
+
+	const FSummary Empty = Summarize({});
+	TestEqual(TEXT("no frame -> zeros"), Empty.FpsMean, 0.0f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEudoriaBenchmarkPlanTest, "Eudoria.RenderTest.Benchmark.Plan", TestFlags)
+bool FEudoriaBenchmarkPlanTest::RunTest(const FString&)
+{
+	using namespace EudoriaBenchmark;
+
+	TArray<FLevelRuns> Levels;
+	TestTrue(TEXT("default levels parse"), ParseLevels(DefaultLevels(), Levels));
+	TestEqual(TEXT("4 levels by default"), Levels.Num(), 4);
+	TestTrue(TEXT("High first, twice"), Levels.Num() == 4 && Levels[0].Level == 2 && Levels[0].Runs == 2);
+	TestTrue(TEXT("Cinematic last, once"), Levels.Num() == 4 && Levels[3].Level == 4 && Levels[3].Runs == 1);
+
+	TArray<FLevelRuns> Untouched = Levels;
+	for (const TCHAR* Bad : {TEXT(""), TEXT("5x1"), TEXT("2x0"), TEXT("2x11"), TEXT("2"), TEXT("ax2"), TEXT("2x2,9x1"), TEXT("-1x2"), TEXT("2.5x1")})
+	{
+		TestFalse(*FString::Printf(TEXT("'%s' refused"), Bad), ParseLevels(Bad, Untouched));
+	}
+	TestEqual(TEXT("a refused text leaves the list as it was"), Untouched.Num(), Levels.Num());
+
+	EudoriaBenchmark::FTimings Timings; // 5 views, settle 5 s, measure 15 s, warm-up 4 s per view
+	const TArray<FStep> Steps = BuildPlan(Levels, Timings);
+	// Warm-up 5 + 7 runs x (5 views + 1 traverse) = 47 steps.
+	TestEqual(TEXT("steps"), Steps.Num(), 5 + 7 * 6);
+	TestTrue(TEXT("starts with the warm-up at the first level"), Steps.Num() > 0 && Steps[0].Kind == EStepKind::Warmup && Steps[0].Level == 2);
+	TestTrue(TEXT("then view 1 of High, run 1"), Steps.Num() > 5 && Steps[5].Kind == EStepKind::View && Steps[5].View == 1 && Steps[5].Run == 1);
+	TestTrue(TEXT("each run ends with a traverse"), Steps.Num() > 10 && Steps[10].Kind == EStepKind::Traverse);
+	TestTrue(TEXT("ends with Cinematic"), Steps.Num() > 0 && Steps.Last().Level == 4 && Steps.Last().Kind == EStepKind::Traverse);
+	// 5 x 4 + 7 x (5 x 20 + 35) = 965 s: about 16 minutes away from the PC.
+	TestEqual(TEXT("total duration"), PlanSeconds(Steps), 965.0f, 0.01f);
+	TestEqual(TEXT("no level, no plan"), BuildPlan({}, Timings).Num(), 0);
+	TestEqual(TEXT("segment name (CSV markers)"), SegmentName(Steps[5]), FString(TEXT("view-L2-R1-V1")));
+	TestEqual(TEXT("traverse name"), SegmentName(Steps[10]), FString(TEXT("traverse-L2-R1-V0")));
 	return true;
 }
 

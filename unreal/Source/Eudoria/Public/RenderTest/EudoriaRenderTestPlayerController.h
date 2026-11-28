@@ -5,6 +5,7 @@
 
 #include "EudoriaRenderTestPlayerController.generated.h"
 
+class AEudoriaRenderBenchmark;
 class UEudoriaPauseMenu;
 class UEudoriaRenderTestInput;
 
@@ -31,6 +32,12 @@ public:
 	/** Logs out (tokens forgotten at once, the core told in the background), then back to the front-end. */
 	void LogoutAndReturnToFrontEnd();
 
+	/**
+	 * Starts the render benchmark (F8, or -EudoriaBenchmark on the command line: then the game quits at the end).
+	 * Levels from -EudoriaBenchmarkLevels=, else EudoriaBenchmark::DefaultLevels(); label from -EudoriaBenchmarkTag=.
+	 */
+	void StartBenchmark(bool bQuitWhenDone);
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;
@@ -43,4 +50,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UEudoriaPauseMenu> PauseMenu;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AEudoriaRenderBenchmark> Benchmark;
+
+	void HandleBenchmarkKey();
 };
