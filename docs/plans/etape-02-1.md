@@ -327,3 +327,9 @@ Le code du prototype n'est **pas** commité (hors dépôt).
 
 Autres préréglages gratuits vus (non retenus pour l'instant) : *Mason* 48,38 Mo, *Petra* 1,34 Go (prix à vérifier sur
 la fiche : le filtre « gratuit » de Fab les affiche, mais la fiche montre aussi des articles payants du même éditeur).
+
+### 13.5 Accords du porteur (2026-11-29)
+- **C1 accepté** : MetaHuman Creator Core Data, **5,753 Go** (taille affichée par le lanceur), installé avec le moteur sur E:.
+- **T3a accepté** : Dean (428,79 Mo), téléchargé dans `E:\Dev\_downloads\metahuman`.
+- Espace libre avant installation : **C: 64 956 Mo** (déjà −713 Mo depuis la veille, sans lien avec nos outils : rien
+  n'a tourné entre-temps), E: 802 857 Mo.
