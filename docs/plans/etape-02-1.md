@@ -333,3 +333,61 @@ la fiche : le filtre « gratuit » de Fab les affiche, mais la fiche montre auss
 - **T3a accepté** : Dean (428,79 Mo), téléchargé dans `E:\Dev\_downloads\metahuman`.
 - Espace libre avant installation : **C: 64 956 Mo** (déjà −713 Mo depuis la veille, sans lien avec nos outils : rien
   n'a tourné entre-temps), E: 802 857 Mo.
+
+### 13.6 Vérifications après installation (2026-11-29)
+- **Core Data installée sur E:** : `E:\Epic Games\UE_5.8\Engine\Plugins\MetaHuman\MetaHumanCharacter\Content\Optional`,
+  **5,8 Go** (Animation, Body, BodyTextures, Clothing, DCC, Grooms, Migration, **Presets**, TextureSynthesis). Moteur :
+  37 Go au total.
+- **C: : 66 636 Mo libres après, contre 64 956 avant → +1 680 Mo** (place rendue par Windows ; l'installation n'a rien
+  pris sur C:).
+- **Dean : aucun fichier trouvé** (ni dans `E:\Dev\_downloads\metahuman`, ni dans `Téléchargements`, ni ailleurs sur C:
+  ou E:) : il a sans doute été seulement **ajouté à la bibliothèque Fab** (le registre `FabLibrary` du lanceur a changé
+  à 01:34). **Plus nécessaire** : la Core Data contient **29 visages préréglés d'Epic** (Ada, Aera, Aoi, Asha, Bo,
+  Bruce, Cameron, Celeste, Dominic, Etta, Grace, Isaiah, Jelena, Jorge, Kelvin, Lani, Lorenzo, Mateo, Mikel, Omari,
+  Orlando, Sook-ja, Sunita, Trey, Tuya, Victor, Vivian, Walter, Zuri ; 260 Mo). Visages d'Epic = pas de dépendance à
+  un éditeur tiers.
+- API Python de MetaHuman Creator (exemples fournis par Epic dans le plugin) : création d'asset, **rig automatique
+  « joints seulement »** (service en ligne), assemblage `OPTIMIZED` / `MEDIUM`, et **coefficients du modèle de visage**
+  (`get_face_model_coefficients` / `set_face_model_coefficients`) : le visage de Creator est un **modèle paramétrique**.
+  Utile pour P1 : le « vrai » mélange 60/40 de Creator (coefficients mélangés dans l'éditeur) servira de **référence**
+  pour juger le mélange fait dans le jeu.
+- Plugins MetaHuman Creator activés **dans le prototype seulement** (`AvatarEval.uproject`, copie d'origine gardée).
+
+### 13.7 P1 — résultats intermédiaires (2026-11-29)
+**Fabrication des visages (scripts jetables dans `E:\Dev\Proto\AvatarEval\Scripts`)**
+- Deux visages d'Epic copiés depuis la Core Data (**Ada**, **Vivian**), **rig automatique « joints seulement »** et
+  **textures 2K** demandés au service en ligne d'Epic (connexion au compte Epic acceptée sans incident), puis
+  **assemblés** (pipeline « UE Cine », qualité « Medium »).
+- Écarts trouvés : en mode script sans fenêtre (commandlet), l'assemblage **échoue toujours** (textures « cuites » par
+  le *Texture Graph*, qui a besoin de l'éditeur complet), même avec le rendu hors écran. **Solution : lancer l'éditeur
+  complet avec le script** (fenêtre ouverte quelques minutes, fermée seule). Le premier lancement du mélange n'avait
+  pas enregistré les assets assemblés (sauvegarde ajoutée).
+- Tailles : visage assemblé « Cine » **345–417 Mo** (dont coiffures) + dossier commun 285 Mo ; assets « Character »
+  ~107 Mo chacun ; prototype : **9,5 Go** au total. Mémoire : pic **~6,6 Go** (commandlet), sans souci avec 16 Go.
+  C: : 66 602 Mo libres (stable).
+
+**Mesures**
+| Mesure (LOD0, 33 845 sommets, positions centrées) | RMS | Max |
+|---|---|---|
+| **Même topologie** Ada / Vivian | ✅ oui (33 845 = 33 845) | |
+| Ada ↔ Vivian | 3,41 mm | 16,0 mm |
+| Mélange « Creator » 60/40 (coefficients mélangés dans l'éditeur) ↔ Ada | 0,93 mm | 4,5 mm |
+| Mélange « Creator » 60/40 ↔ **mélange linéaire des sommets** 60/40 (ce que ferait une morphose dans le jeu) | 1,00 mm | 5,5 mm |
+
+**Lecture**
+- ✅ Tous les visages MetaHuman ont **la même topologie** → une morphose « Ada → Vivian » est techniquement possible.
+- ⚠️ Le mélange linéaire **n'est pas** le mélange de Creator : Creator ne mélange pas les sommets en ligne droite
+  (le visage 60/40 de Creator est plus proche d'Ada que le mélange linéaire). Un visage mélangé dans le jeu sera donc
+  **un visage différent** de celui que Creator aurait produit, mais lisse et cohérent (même maillage). Est-il crédible ?
+  → seulement **à l'écran**.
+- 🔶 Coiffures : elles sont liées au visage par triangles ; les sourcils et cils MetaHuman suivent déjà les morphoses
+  d'expression des rigs « avec morphoses » d'Epic → **bon espoir** qu'elles suivent une morphose d'identité, **non
+  vérifié**.
+- ❓ Expressions : le rig (positions des os) doit être mélangé aussi (DNACalib, C++) ; **non vérifié**.
+- Le mélange **dans l'éditeur** (coefficients) marche parfaitement : on peut donc aussi **pré-fabriquer** des visages
+  mélangés hors jeu (bibliothèque agrandie à moindre effort : ~1 visage = 1 script de ~4 min), à défaut du mélange
+  dans le jeu.
+
+**Reste pour conclure P1 (essai visuel, C++ dans le prototype)** : outil éditeur qui crée la morphose « Ada → Vivian »
+sur le visage d'Ada ; à l'exécution, poids 0 / 40 / 60 / 100 %, rig mélangé par DNACalib, expressions (sourire,
+clignement, bouche) et coiffure ; comparaison avec le visage « Creator » 60/40. Estimation : **~1 session de plus**.
