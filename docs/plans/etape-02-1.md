@@ -436,3 +436,37 @@ le compromis E devient la **solution de repli** si un point bloque plus tard. Co
 l'acceptation finale, notées dans le brouillon `docs/decisions/0009-avatars.md` : raccord du cou, cheveux longs,
 expressions en mouvement, LOD 1 à 7, coût en performances (phase M), risque « technique non officielle, à revérifier
 à chaque montée de version du moteur ». Suite : **P2** (première personne).
+
+### 13.9 P2 — première personne (2026-11-29)
+**Code (C++, prototype, `Source/MutableSample/P2FirstPersonCharacter.*`)** : personnage `AP2FirstPersonCharacter`
+(+ mode de jeu `AP2GameMode`) qui crée le MetaHuman assemblé choisi (`-P2Avatar=Nom`, Lorenzo par défaut) et
+l'attache à sa capsule ; caméra **entre les deux yeux**, accrochée à l'os `head` (position), orientée par la souris ;
+déplacements ZQSD/WASD ; touche **V** = vue extérieure. Carte `/Game/P2/P2_FirstPerson` (gabarit d'Epic). Captures
+par script (`Scripts/p2_screen.py`, mode Play, 8 vues par avatar, Lorenzo et Ada). Compilation : 0 erreur
+(Smart App Control désactivé, aucun blocage).
+
+**Masquage de la tête (ADR-0008)** : le visage et **tout ce qui y est attaché** (cheveux, sourcils, cils, barbe) sont
+« invisibles pour leur propriétaire » (`SetOwnerNoSee`) mais **projettent toujours leur ombre** (`SetCastHiddenShadow`).
+
+| Vérification | Résultat |
+|---|---|
+| Tête invisible pour soi, visible de l'extérieur | ✅ (touche V : tête, cheveux et barbe visibles) |
+| Ombre de la tête conservée, **cheveux longs compris** | ✅ (Lorenzo : silhouette des cheveux longs dans l'ombre ; Ada : boucles) |
+| **Trou au cou** en regardant à la verticale | ❌ puis ✅ : sans correction, on voit **l'intérieur du col** (le cou fait partie du maillage du visage, masqué). **Correction** : une **copie du maillage du visage visible seulement par soi, sans ombre, os `head` masqué** (`HideBoneByName`) : seul le cou reste et bouche le trou. |
+
+**Limites constatées**
+- La copie « cou » est **dans sa pose de repos** : elle suit le corps tant que le cou n'est pas animé. Une copie qui
+  suit la pose d'un autre composant (« leader pose ») **ne peut pas masquer d'os** (vérifié dans le code du moteur,
+  `ShouldUpdateBoneVisibility`) : avec un corps animé (étape 4), il faudra un graphe d'animation qui **copie la pose**
+  (« Copy Pose From Mesh », compatible avec la règle R1 du § 8.2). Coût : un maillage de visage de plus, pour le
+  joueur local seulement (à mesurer en phase M).
+- Le corps reste en **pose A** (aucune animation) ; la tête ne s'incline pas quand on regarde vers le bas (la caméra
+  tourne sur place) : sujets de l'étape 4 et de P5/P6.
+- Cheveux longs sur un visage **mélangé** (condition C2 de l'ADR-0009) : non testé ici (P2 utilise des visages non
+  mélangés, la morphose de P1 n'étant pas enregistrée).
+- Essai fait en mode Play et en jeu lancé depuis l'éditeur (`-game`), **pas encore en version empaquetée**
+  (prévu au point de contrôle P, avec P3).
+
+**Pour essayer toi-même** (fenêtre 1280 × 720, souris pour regarder, ZQSD pour marcher, V pour la vue extérieure,
+Échap puis Alt+F4 pour quitter ; remplacer `Lorenzo` par `Ada`, `Vivian`, `Kelvin` ou `Mix60`) :
+`& "E:\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe" "E:\Dev\Proto\AvatarEval\AvatarEval.uproject" /Game/P2/P2_FirstPerson -game -windowed -resx=1280 -resy=720 -P2Avatar=Lorenzo`

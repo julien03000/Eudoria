@@ -31,8 +31,8 @@ d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (
 #### Conditions à vérifier avant l'acceptation finale de cet ADR
 | # | Condition | Constat P1 | Où la vérifier |
 |---|---|---|---|
-| C1 | **Raccord du cou** : pas de déchirure du col / de trou entre tête et corps quand le cou change beaucoup | ⚠️ col du t-shirt déchiré (Ada → Kelvin, un peu Kelvin → Lorenzo) | P2 (cou à la 1re personne), puis solution (morphose du haut du corps ou contrainte au raccord) |
-| C2 | **Cheveux longs** sur un visage mélangé | non testé (coiffures courtes seulement) | P2 |
+| C1 | **Raccord du cou** : pas de déchirure du col / de trou entre tête et corps quand le cou change beaucoup | ⚠️ col du t-shirt déchiré (Ada → Kelvin, un peu Kelvin → Lorenzo). À la 1re personne (P2), trou au cou corrigé par une copie « cou seul » visible par soi (plan § 13.9), à rendre animée | solution pour le col (morphose du haut du corps ou contrainte au raccord) ; copie du cou animée (étape 4) |
+| C2 | **Cheveux longs** sur un visage mélangé | P2 : cheveux longs OK à la 1re personne (masqués, ombre conservée) sur un visage **non** mélangé ; sur un visage mélangé : non testé | essai visuel type P1 avec Lorenzo comme visage de départ |
 | C3 | **Expressions en mouvement** (animation réelle, pas seulement des poses fixes) | non testé | P2 / P6 |
 | C4 | **LOD 1 à 7** : morphose présente et correcte sur tous les niveaux de détail | non testé (LOD0 seulement) | P3 / phase M |
 | C5 | **Coût en performances** (mémoire des morphoses, temps de calcul, S1–S5) | non mesuré | phase M |
