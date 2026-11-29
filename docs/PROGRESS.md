@@ -445,6 +445,7 @@ Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 ```powershell
 & "E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe" -windowed -resx=1600 -resy=900
 ```
+
 | Touche | Effet |
 |---|---|
 | **Tab** | bascule **personnalisation ↔ première personne** |
@@ -455,6 +456,7 @@ Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 | ZQSD (ou WASD) + souris | marcher et regarder (première personne) ; regarder vers le bas : corps, mains, ombre |
 | I | IK des mains vers des cibles simulées (P5) |
 | Échap puis Alt+F4 | quitter |
+
 Le temps de chaque génération s'affiche sous le menu et s'écrit dans `…\Saved\P3\generation_times.csv`.
 À regarder : le mélange de visages (Ada de base + Vivian / Kelvin / Lorenzo), la bascule, la vue de son corps, le
 trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage mélangé restent ceux de l'exemple.
