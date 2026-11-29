@@ -452,7 +452,7 @@ Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 | Haut / Bas | choisir une ligne du menu (personnalisation) |
 | Gauche / Droite | changer la valeur : « Visage % Vivian / Kelvin / Lorenzo » (pas de 10 %), coiffure, haut, chaussures, bas |
 | R | configuration aléatoire · **Origine** (Home) : valeurs par défaut |
-| F5 / F9 | sauvegarder / recharger la configuration (texte JSON : `…\Windows\AvatarEval\Saved\P3vatar.json`) |
+| F5 / F9 | sauvegarder / recharger la configuration (texte JSON : `…\Windows\AvatarEval\Saved\P3\avatar.json`) |
 | ZQSD (ou WASD) + souris | marcher et regarder (première personne) ; regarder vers le bas : corps, mains, ombre |
 | I | IK des mains vers des cibles simulées (P5) |
 | Échap puis Alt+F4 | quitter |
