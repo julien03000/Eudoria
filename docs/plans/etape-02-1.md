@@ -430,3 +430,9 @@ expressions sont fausses → **compromis E** (bibliothèque de visages fixes, 29
   Kelvin), expressions **en mouvement** (seulement des poses fixes), LOD 1 à 7 (morphose sur LOD0 seulement), VR.
 
 **Décision attendue du porteur** : poursuivre le mélange dans le jeu (morphoses) ou passer au compromis E, puis P2.
+
+**Décision du porteur (2026-11-29)** : **mélange de visages dans le jeu, construit sur la bibliothèque de visages** ;
+le compromis E devient la **solution de repli** si un point bloque plus tard. Conditions à vérifier avant
+l'acceptation finale, notées dans le brouillon `docs/decisions/0009-avatars.md` : raccord du cou, cheveux longs,
+expressions en mouvement, LOD 1 à 7, coût en performances (phase M), risque « technique non officielle, à revérifier
+à chaque montée de version du moteur ». Suite : **P2** (première personne).

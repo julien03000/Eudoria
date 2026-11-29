@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : P1 essai à l'écran fait → verdict du porteur attendu)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 fait, verdict du porteur attendu**
+**Dernière mise à jour :** 2026-11-29 (2.1 : P1 conclu — mélange de visages retenu ; P2 en cours)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 conclu (mélange retenu), P2 en cours**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -426,9 +426,11 @@
     défauts : **col du t-shirt déchiré** quand le cou change beaucoup, peau restant celle de A ; non testé : cheveux
     longs, expressions en mouvement, LOD 1–7, VR.
 
-1. **Porteur** : juger les planches et trancher : **mélange dans le jeu** (morphoses, en gardant les limites ci-dessus)
-   ou **compromis E** (bibliothèque de visages fixes, 29 visages d'Epic au départ).
-2. **Claude** : consigner la décision dans le plan (§ 13.8), puis **P2** (selon le plan, § 4.2).
+- **Décision du porteur (2026-11-29)** : **mélange de visages dans le jeu, sur la bibliothèque de visages** ; compromis
+  E = repli. Brouillon **ADR-0009** créé (`docs/decisions/0009-avatars.md`, « Proposé ») avec 6 conditions à vérifier
+  avant acceptation : cou, cheveux longs, expressions en mouvement, LOD 1–7, performances, technique non officielle.
+
+1. **Claude** : **P2 — première personne** dans le prototype (tête masquée pour soi, ombre, cou, cheveux longs).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
