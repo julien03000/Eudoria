@@ -525,3 +525,17 @@ rechargement, bascule Tab, première personne avec cou ; plus d'échec de la 1re
 | 1re génération (chargement compris) | **7,0 s** | +921 Mo |
 | Chaque option ensuite | **68 à 110 ms** | +7 à +54 Mo |
 | Visage (morphose) | instantané (sans régénération) | 0 |
+
+**P6 — `UAnimInstance` C++ (sans graphe) + post-traitement d'Epic** (`P6AnimInstances.*`) : `UP6BodyAnimInstance`
+(pose calculée en C++ dans le « proxy » : bras baissés depuis la pose A, cou et tête qui suivent le regard en première
+personne) ; `UP6FaceAnimInstance` (recopie la pose du corps sur les os communs, comme « Copy Pose From Mesh ») ;
+**l'Animation Blueprint de post-traitement d'Epic `ABP_Face_PostProcess` (RigLogic) tourne toujours sur le visage**
+(vérifié par l'autotest, version empaquetée). Va dans le sens de la règle R1 du § 8.2 (à trancher par le porteur).
+Erreur corrigée en route : la tête basculait en arrière quand on regardait vers le bas (signe inversé).
+
+**P5 — IK avec cibles simulées** (même fichier) : IK à deux os (`AnimationCore::SolveTwoBoneIK`) des deux bras vers
+deux cibles simulées devant la poitrine (stand-in des manettes VR), qui tournent lentement ; touche **I**. Vu à la
+première personne : les deux mains devant soi. **Test au casque : à faire avec le porteur** (non fait).
+
+**Version empaquetée n° 2 (P3 + P4 + P5 + P6)** : `E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe`,
+~10 min d'empaquetage, autotest réussi (1re génération 0,6 s, options 54–66 ms).

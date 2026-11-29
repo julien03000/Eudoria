@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3, P4 faits, version empaquetée OK ; P6/P5 en cours)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1, P2, P3, P4 faits ; empaquetage en cours (session autonome)**
+**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3 à P6 faits, version empaquetée prête pour le point de contrôle P)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 à P6 faits (P5 sans casque) ; point de contrôle P à faire par le porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -437,9 +437,30 @@
 
 - **Session autonome du 2026-11-30 (porteur absent)** — détail : plan § 13.10 : P3 (personnalisation Mutable +
   mélange de visages dans le jeu + bascule Tab vers la première personne + chronomètre) et P4 (sauvegarde texte
-  rechargée à l'identique) **faits et testés**, y compris **dans une version empaquetée** (1,81 Go). En cours : P6, P5.
+  rechargée à l'identique), P6 (`UAnimInstance` C++ + post-traitement RigLogic d'Epic) et P5 (IK, cibles simulées)
+  **faits et testés dans une version empaquetée**.
 
-1. **Claude (en cours)** : P6, P5, nouvelle version empaquetée, puis phase M si le temps le permet.
+#### 🎮 Point de contrôle P — comment tester la version empaquetée
+Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
+```powershell
+& "E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe" -windowed -resx=1600 -resy=900
+```
+| Touche | Effet |
+|---|---|
+| **Tab** | bascule **personnalisation ↔ première personne** |
+| Haut / Bas | choisir une ligne du menu (personnalisation) |
+| Gauche / Droite | changer la valeur : « Visage % Vivian / Kelvin / Lorenzo » (pas de 10 %), coiffure, haut, chaussures, bas |
+| R | configuration aléatoire · **Origine** (Home) : valeurs par défaut |
+| F5 / F9 | sauvegarder / recharger la configuration (texte JSON : `…\Windows\AvatarEval\Saved\P3vatar.json`) |
+| ZQSD (ou WASD) + souris | marcher et regarder (première personne) ; regarder vers le bas : corps, mains, ombre |
+| I | IK des mains vers des cibles simulées (P5) |
+| Échap puis Alt+F4 | quitter |
+Le temps de chaque génération s'affiche sous le menu et s'écrit dans `…\Saved\P3\generation_times.csv`.
+À regarder : le mélange de visages (Ada de base + Vivian / Kelvin / Lorenzo), la bascule, la vue de son corps, le
+trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage mélangé restent ceux de l'exemple.
+
+1. **Porteur** : point de contrôle P avec la version ci-dessus ; test au casque (P5) ensemble.
+2. **Claude** : phase M si non faite (voir plan § 13.10), puis bilan de la 2.1 et ADR-0009 avec le porteur.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
