@@ -513,3 +513,15 @@ C: 64,8 Go libres, E: 764,6 Go.
 - ⚠️ **Trou dans le sweat** sur la poitrine dans certaines combinaisons : découpage des vêtements de l'exemple d'Epic
   (non lié au visage), non corrigé.
 - ⚠️ Peau et textures restent celles d'Ada quel que soit le mélange (déjà noté en P1).
+
+**P3c — première version empaquetée (2026-11-30, ~10 min d'empaquetage)** : `E:\Dev\Proto\AvatarEvalBuild\Windows\`
+(Windows, Development, **1,81 Go**), carte de départ `/Game/P3/P3_Main`. Réglages ajoutés au prototype :
+`GameDefaultMap` = P3_Main, liste de cuisson limitée à P3_Main + dossier de l'objet Mutable (copies d'origine des `.ini`
+gardées dans `%TEMP%`). **Autotest dans la version empaquetée réussi** : menu 7 lignes, P4 identique au
+rechargement, bascule Tab, première personne avec cou ; plus d'échec de la 1re génération.
+
+| Version empaquetée | Temps | Pic mémoire |
+|---|---|---|
+| 1re génération (chargement compris) | **7,0 s** | +921 Mo |
+| Chaque option ensuite | **68 à 110 ms** | +7 à +54 Mo |
+| Visage (morphose) | instantané (sans régénération) | 0 |

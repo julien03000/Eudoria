@@ -2,7 +2,7 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3, P4 faits ; empaquetage en cours)
+**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3, P4 faits, version empaquetée OK ; P6/P5 en cours)
 **Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1, P2, P3, P4 faits ; empaquetage en cours (session autonome)**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
@@ -437,9 +437,9 @@
 
 - **Session autonome du 2026-11-30 (porteur absent)** — détail : plan § 13.10 : P3 (personnalisation Mutable +
   mélange de visages dans le jeu + bascule Tab vers la première personne + chronomètre) et P4 (sauvegarde texte
-  rechargée à l'identique) **faits et testés** en jeu lancé depuis l'éditeur. En cours : version empaquetée.
+  rechargée à l'identique) **faits et testés**, y compris **dans une version empaquetée** (1,81 Go). En cours : P6, P5.
 
-1. **Claude (en cours)** : version empaquetée, puis P6, P5, puis phase M si le temps le permet.
+1. **Claude (en cours)** : P6, P5, nouvelle version empaquetée, puis phase M si le temps le permet.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
