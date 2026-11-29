@@ -391,3 +391,42 @@ la fiche : le filtre « gratuit » de Fab les affiche, mais la fiche montre auss
 **Reste pour conclure P1 (essai visuel, C++ dans le prototype)** : outil éditeur qui crée la morphose « Ada → Vivian »
 sur le visage d'Ada ; à l'exécution, poids 0 / 40 / 60 / 100 %, rig mélangé par DNACalib, expressions (sourire,
 clignement, bouche) et coiffure ; comparaison avec le visage « Creator » 60/40. Estimation : **~1 session de plus**.
+
+### 13.8 P1 — essai à l'écran (2026-11-29, session de prolongation accordée par le porteur)
+**Consigne du porteur** : une seule session de plus ; tester neutre, sourire, clignement, bouche, cheveux, sourcils et
+cils sur 2–3 paires à 0 / 40 / 60 / 100 % ; captures pour qu'il juge lui-même. Si les cheveux flottent ou si les
+expressions sont fausses → **compromis E** (bibliothèque de visages fixes, 29 visages d'Epic au départ), puis P2.
+
+**Montage (script jetable `E:\Dev\Proto\AvatarEval\Scripts\p1_screen.py`, rien n'est enregistré dans les assets)**
+- Deux visages de plus assemblés comme les premiers : **Kelvin**, **Lorenzo** (~4 min chacun, rig automatique d'Epic).
+- Morphose d'identité « A → B » ajoutée au maillage du visage A (LOD0, 33 845 sommets, même topologie), calculée par
+  Geometry Script (positions de B recentrées sur A). **Le squelette et le rig RigLogic restent ceux de A** (pas de DNA
+  mélangé : c'est le cas le plus simple et le plus défavorable pour les expressions).
+- Expressions jouées par de petites animations de courbes lues par RigLogic : sourire (77 courbes de la pose « Happy »
+  d'Epic), clignement (`eyeBlinkL/R` = 1), bouche (`jawOpen` = 0,6).
+- Captures en mode **Play** (dans le monde de l'éditeur, l'animation du visage ne tourne pas), face et profil,
+  1000 × 1000 : **128 images en 4 min**, aucune erreur. Planches : `Saved\P1Screen\planches\` (6 fichiers).
+
+| Paire | Écart A ↔ B (RMS / max) | Remarque |
+|---|---|---|
+| Ada → Vivian | 3,4 / 16 mm | proches ; référence « Creator 60 % » incluse |
+| Kelvin → Lorenzo | 6,9 / 39 mm | nez, sourcils, mâchoire nettement différents |
+| Ada → Kelvin | 8,8 / 34 mm | cas extrême (femme → homme) |
+
+**Ce que montrent les captures (mon avis ; le verdict revient au porteur)**
+- ✅ La forme du visage change **progressivement et sans défaut** de 0 à 100 % ; à 100 %, le profil (nez, front,
+  menton) rejoint bien celui du visage cible.
+- ✅ **Expressions** : sourire, clignement (paupières bien fermées) et bouche ouverte restent **correctes à tous les
+  poids**, même à 100 % sur la paire extrême, avec le rig de A.
+- ✅ **Cheveux, sourcils, cils, barbe de trois jours** : ils suivent la nouvelle forme (racine des cheveux, arcade) ;
+  **aucun cheveu qui flotte** vu, de face comme de profil.
+- ⚠️ **Raccord du cou** : quand le cou change beaucoup (Ada → Kelvin, un peu Kelvin → Lorenzo), le **col du t-shirt se
+  déchire** (le corps, lui, n'est pas déformé). À traiter par une morphose du haut du corps ou une contrainte au raccord.
+- ⚠️ **Peau** : seule la forme change ; couleur, pores et texture restent ceux de A (mélanger les textures est un autre
+  sujet).
+- ⚠️ Mélange linéaire ≠ mélange Creator (1 mm RMS, § 13.7) : sur la planche Ada → Vivian, 60 % et « Creator 60 % » sont
+  très proches à l'œil.
+- **Non testé** : coiffures longues sur un visage déformé (seulement coiffures courtes : boucles d'Ada, dégradé de
+  Kelvin), expressions **en mouvement** (seulement des poses fixes), LOD 1 à 7 (morphose sur LOD0 seulement), VR.
+
+**Décision attendue du porteur** : poursuivre le mélange dans le jeu (morphoses) ou passer au compromis E, puis P2.

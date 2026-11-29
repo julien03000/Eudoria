@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-28 (2.1 : plan validé, phase R faite → point de contrôle R)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; **phase R faite, point de contrôle R**
+**Dernière mise à jour :** 2026-11-29 (2.1 : P1 essai à l'écran fait → verdict du porteur attendu)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 fait, verdict du porteur attendu**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -418,10 +418,17 @@
   - **P1a fait** (inspection du visage) ; **P1 bloqué** : il faut un 2e visage, donc **C1 « MetaHuman Creator Core
     Data »** (option du moteur, absente, taille dans le lanceur) et **T3a « Dean »** (Fab, gratuit, 428,79 Mo).
 
-1. **Porteur** : dans le lanceur, Options du moteur 5.8 → cocher **MetaHuman Creator Core Data** et **me donner la
-   taille affichée avant d'appliquer** ; valider (ou non) le téléchargement de **Dean** (428,79 Mo).
-2. **Claude** : après accord et installation, vérifier C:, puis suite de P1 (import de Dean, visage B dérivé,
-   assemblage, morphose + DNA mélangé en C++, essai à l'écran). P1 limité à ~1 session.
+- **P1 prolongé d'une session (consigne du porteur, 2026-11-29)** — détail : plan § 13.8 :
+  - Kelvin et Lorenzo assemblés ; morphose d'identité A → B sur 3 paires (Ada → Vivian, Kelvin → Lorenzo, Ada → Kelvin)
+    à 0 / 40 / 60 / 100 %, rig de A conservé ; neutre, sourire, clignement, bouche ; face et profil ; **128 captures**,
+    6 planches dans `E:\Dev\Proto\AvatarEval\Saved\P1Screen\planches` ;
+  - à mon avis : forme progressive et propre, **expressions correctes**, **cheveux, sourcils, cils sans flottement** ;
+    défauts : **col du t-shirt déchiré** quand le cou change beaucoup, peau restant celle de A ; non testé : cheveux
+    longs, expressions en mouvement, LOD 1–7, VR.
+
+1. **Porteur** : juger les planches et trancher : **mélange dans le jeu** (morphoses, en gardant les limites ci-dessus)
+   ou **compromis E** (bibliothèque de visages fixes, 29 visages d'Epic au départ).
+2. **Claude** : consigner la décision dans le plan (§ 13.8), puis **P2** (selon le plan, § 4.2).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
