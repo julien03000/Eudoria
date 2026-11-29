@@ -539,3 +539,20 @@ première personne : les deux mains devant soi. **Test au casque : à faire avec
 
 **Version empaquetée n° 2 (P3 + P4 + P5 + P6)** : `E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe`,
 ~10 min d'empaquetage, autotest réussi (1re génération 0,6 s, options 54–66 ms).
+
+**Phase M — mise en place (même session autonome)**
+- **Scène et parcours de la 1.7 repris à l'identique** : carte `L_RenderTest` et ses assets Megascans (`Content/Fab`,
+  1,4 Go) **copiés** du projet Eudoria vers le prototype (copie locale, Eudoria non modifié) ; code du parcours
+  (`EudoriaRenderBenchmark`, `EudoriaBenchmarkStats`) **recopié tel quel** (seuls le nom du module et la catégorie de
+  journal changent) → même JSON, mêmes marqueurs CSV, **même outil `tools/dev/measure-render.ps1`**.
+- `AP7BenchGameMode` (prototype) : crée N avatars Mutable (configuration et mélange de visages **aléatoires**,
+  animation C++ de P6), les place **en grille devant la caméra de mesure** (rangs à 3, 5, 7, 9, 11 m, 5 par rang, au
+  sol), attend qu'ils soient tous générés, puis lance le parcours. `-P7LowLOD` force le LOD le plus bas.
+- Version de mesure empaquetée à part : `E:\Dev\Proto\AvatarEvalBuildM` (celle du point de contrôle P n'est pas
+  touchée).
+- **Différences de conditions avec la 1.7** (à garder en tête) : le prototype garde `r.AllowStaticLighting=True`
+  (Eudoria : False ; le changer imposait de recompiler tous les shaders, > 1 h) ; pas de personnage joueur
+  (mannequin) dans la scène ; **S1 = 1 avatar vu de l'extérieur** (pas la vue à la première personne, la caméra de
+  mesure remplace la vue du joueur).
+- Scénarios : S0 = 0 avatar, S1 = 1, S2 = 5, S3 = 10, S4 = 20, S5 = 10 en LOD le plus bas ; qualité **Haute**,
+  **2 passages**, plein écran 1920 × 1080 ; mesures faites **en l'absence du porteur**.
