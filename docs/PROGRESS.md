@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : P1 conclu — mélange retenu ; P2 fait)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 conclu (mélange retenu), P2 fait**
+**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3, P4 faits ; empaquetage en cours)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1, P2, P3, P4 faits ; empaquetage en cours (session autonome)**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -435,9 +435,11 @@
   puis corrigé (copie « cou seul » visible par soi) ; limites : copie du cou non animée, corps en pose A, pas encore en
   version empaquetée, cheveux longs sur visage mélangé non testés. Planche : `E:\Dev\Proto\AvatarEval\Saved\P2Screen\P2_premiere_personne.jpg`.
 
-1. **Porteur** (facultatif, ~1 min) : essayer la vue à la première personne (commande dans le plan, § 13.9).
-2. **Claude** : **P3 — personnalisation** dans une version empaquetée (plan § 4.2 et note de recherche § 10), en
-   commençant par vérifier la place sur C: et E: avant l'empaquetage.
+- **Session autonome du 2026-11-30 (porteur absent)** — détail : plan § 13.10 : P3 (personnalisation Mutable +
+  mélange de visages dans le jeu + bascule Tab vers la première personne + chronomètre) et P4 (sauvegarde texte
+  rechargée à l'identique) **faits et testés** en jeu lancé depuis l'éditeur. En cours : version empaquetée.
+
+1. **Claude (en cours)** : version empaquetée, puis P6, P5, puis phase M si le temps le permet.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

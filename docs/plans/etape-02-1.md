@@ -470,3 +470,46 @@ par script (`Scripts/p2_screen.py`, mode Play, 8 vues par avatar, Lorenzo et Ada
 **Pour essayer toi-même** (fenêtre 1280 × 720, souris pour regarder, ZQSD pour marcher, V pour la vue extérieure,
 Échap puis Alt+F4 pour quitter ; remplacer `Lorenzo` par `Ada`, `Vivian`, `Kelvin` ou `Mix60`) :
 `& "E:\Epic Games\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe" "E:\Dev\Proto\AvatarEval\AvatarEval.uproject" /Game/P2/P2_FirstPerson -game -windowed -resx=1280 -resy=720 -P2Avatar=Lorenzo`
+
+### 13.10 Session autonome du 2026-11-30 (porteur absent) — P3, P4
+**Avant de commencer** : RAM libre 8,06 Go avant et après le nettoyage (`wsl --shutdown`, `dotnet build-server
+shutdown` ; aucun reste de compilation Unreal, Chrome fermé) ; RobloxPlayerBeta ouvert, non touché (hors liste).
+C: 64,8 Go libres, E: 764,6 Go.
+
+**P3a — objet Mutable avec mélange de visages**
+- Le MetaHuman de l'exemple Mutable **est Ada** (écart de 0 mm avec notre Ada assemblée) et son visage a la topologie
+  des LOD 1/3/5/7 de nos visages Creator (19 283 / 4 067 / 903 / 243 sommets).
+- **3 morphoses d'identité enregistrées** sur `SKM_MH_Female_FaceMesh`, **sur ses 4 LOD** : `ID_Vivian`, `ID_Kelvin`,
+  `ID_Lorenzo` (écarts RMS 3,5 / 8,7 / 10,2 mm au LOD0). Copie d'origine gardée dans `%TEMP%`.
+- `CO_MH_Female` : option **morphoses temps réel** activée (outil C++ `UP3EditorLibrary`, appelé par
+  `Scripts/p3_setup.py`) ; le visage y est un **paramètre de maillage** : Mutable reprend alors automatiquement toutes
+  les morphoses du maillage de référence (code de Mutable). Compilation de l'objet : 1,4 s.
+- Options Mutable de l'exemple : **coiffure** (tresses / afro), **haut**, **chaussures**, **bas** (avec / sans). Pas de
+  couleur de peau ni de corps réglables dans cet objet (le corps est un paramètre de maillage sans choix).
+
+**P3b — écran de personnalisation + première personne (C++, `P3Avatar.*`, `P3Character.*`)**
+- `AP3Avatar` : corps et tête générés par Mutable (même montage que l'acteur de la carte Showcase), menu construit
+  **automatiquement** à partir des paramètres de l'objet + 3 lignes « Visage % Vivian / Kelvin / Lorenzo » (pas de
+  10 %). **Chronomètre** de chaque changement (de la demande à la fin de la génération) + pic de mémoire, affichés à
+  l'écran et écrits dans `Saved/P3/generation_times.csv`.
+- `AP3Character` : **Tab** bascule personnalisation ↔ **première personne** (logique de P2 : tête et poils invisibles
+  pour soi avec ombre, copie « cou seul », caméra entre les yeux). `AP3HUD` : menu dessiné en C++.
+- **Autotest** `-P3SelfTest -P3SelfTestQuit` : parcourt chaque option, mélange les visages, aléatoire, sauvegarde /
+  rechargement, bascule, captures (`Saved/P3/selftest_*.png`, rapport `selftest.txt`).
+
+**Résultats (jeu lancé depuis l'éditeur, `-game`)**
+| Changement | Temps de génération | Pic mémoire |
+|---|---|---|
+| Visage (morphose temps réel) | **< 12 ms, sans régénération** | 0 |
+| Coiffure tresses → afro (1re fois) | 397 ms | — |
+| Autres options (haut, chaussures, bas, coiffure) | **34 à 74 ms** | +4 à +67 Mo |
+| Aléatoire / valeurs par défaut / rechargement | 36 à 763 ms (le plus long au premier passage) | +4 à +105 Mo |
+- ✅ Le mélange de visages marche **sur le visage généré par Mutable** (capture 100 % Kelvin nettement différente).
+- ✅ **P4** : configuration écrite en texte (JSON : objet Mutable, poids des visages, valeur de chaque option),
+  **rechargée à l'identique** (texte relu = texte sauvegardé), F5 / F9 dans le jeu.
+- ✅ Première personne avec l'avatar Mutable : caméra sur la tête, corps visible, cou bouché, ombre avec cheveux.
+- ⚠️ La **1re génération échoue** à chaque lancement (`EUpdateResult::Error`) puis réussit 1 s plus tard (relance
+  automatique) ; cause non élucidée (objet en cours de chargement ?).
+- ⚠️ **Trou dans le sweat** sur la poitrine dans certaines combinaisons : découpage des vêtements de l'exemple d'Epic
+  (non lié au visage), non corrigé.
+- ⚠️ Peau et textures restent celles d'Ada quel que soit le mélange (déjà noté en P1).
