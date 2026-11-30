@@ -37,7 +37,7 @@ d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (
 | C4 | **Mélange sur tous les LOD** | ⚠️ visage Mutable à 4 LOD (= LOD 1/3/5/7 de Creator) : forme gardée aux LOD 0–2 ; **au LOD 3 (le plus bas, vu de loin) le visage redevient Ada** (morphose écrite dans le maillage mais non appliquée par Mutable, cause non établie) | § 13.12 |
 | C5 | **Coût en performances** | voir « Coûts mesurés » ci-dessous | `docs/perf/2026-11-30-2.1-*` |
 | C6 | **Technique non officielle**, à revérifier à chaque montée de version | accepté comme risque ; procédure : rejouer les autotests `-P3FaceShots`, `-P3LODShots`, `-P3ExprShots`, `-P3HairShots` et comparer les planches | — |
-| C7 *(nouvelle, 2026-11-30)* | **Physique des cheveux** : la simulation de la coiffure afro générée par Mutable explose (racines non attachées) ; contournée en **coupant la physique des cheveux** (`r.HairStrands.Simulation=0`) | ⚠️ ouverte : à revérifier avec une version plus récente du moteur, ou cheveux simulés autrement | § 13.11 (point 2) |
+| C7 *(nouvelle, 2026-11-30)* | **Physique des cheveux** | ✅ **cause trouvée** : le solveur « Cosserat Rods » de l'afro de l'exemple explose (même sans Mutable) ; passée au solveur « Angular Springs », elle reste stable **avec la simulation**, à l'arrêt, en marchant et en courant. Coût : ~10 i/s à 10 avatars. Règle à proposer : vérifier le solveur de chaque coiffure ajoutée | § 13.11 (point 2), 13.13 |
 
 ### 1 bis. Ce que le prototype a établi (2.1, phase P et corrections)
 - **Option retenue : A + mélange de visages** (MetaHuman + Mutable, l'exemple Mutable 5.8 d'Epic) : corps, tenues,
@@ -69,6 +69,10 @@ segment (1 % les plus lents), parcours de la 1.7 :
 | 10 avatars, biais de LOD 1 + animation moins fréquente au loin (2 passages) | 75 | 49 | 8,7 / 13,0 |
 | 10 avatars, + cheveux en cartes (1 passage) | 82 | 50 | 7,4 / 11,5 |
 | 10 avatars, sans aucun poil (1 passage) | 92 | 69 | 7,1 / 10,7 |
+| 10 avatars, **simulation des cheveux active** (après la correction C7) | 62 | 45 | 11,1 / 15,4 |
+| **25 avatars de 3 à 40 m** (place publique), sans levier | 54 | 38 | 12,2 / 18,4 |
+| 25 avatars, cartes au-delà de 8 m + biais de LOD 1 + URO | 56 | 42 | 11,8 / 17,5 |
+| 30 avatars, mêmes leviers | 53 | 38 | 11,3 / 18,8 |
 Part des poils dans le coût de 10 avatars : ~2,5 ms GPU et ~3 ms de fil de rendu ; ce qui limite est le fil de
 rendu du processeur. Temps de génération Mutable : 54 à 110 ms par option (version empaquetée).
 
@@ -78,7 +82,7 @@ la 1.7) : plusieurs Go, non modifiés (hors morphoses), réinstallables ; **nos*
 Mutable « Eudoria », réglages) dans le dépôt via Git LFS. Taille LFS à mesurer à la sous-étape 2.3.
 
 ### Risques restants
-Passerelle cheveux-Mutable expérimentale (C7) ; LOD le plus bas du visage (C4) ; technique de mélange non
+Solveur de cheveux « Cosserat Rods » instable en 5.8 sur l'afro de l'exemple (C7, contourné par le solveur « Angular Springs ») ; coût de la simulation des cheveux ; LOD le plus bas du visage (C4) ; technique de mélange non
 officielle (C6) ; texture de peau toujours celle d'Ada (le mélange ne change que la forme) ; un seul corps
 (féminin) dans l'objet de l'exemple ; dépendance à l'Animation Blueprint de post-traitement d'Epic (ADR-0010).
 

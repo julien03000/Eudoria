@@ -732,3 +732,17 @@ des mains non reprise des manettes (position seulement).
   cet asset : non vérifié (pas d'accès internet utilisé).
 - **Contournement global retiré** : `r.HairStrands.Simulation=0` supprimé de la configuration du prototype ; les
   cheveux sont de nouveau simulés. Coût de la simulation : mesuré ci-dessous (tâche 4).
+
+**Tâche 4 — performances, scénario « place publique »** : `docs/perf/2026-11-30-2.1-leviers-16go.md`, section
+« Session autonome n° 3 ». 25 à 30 avatars de 3 à 40 m, cheveux simulés : **54 i/s** (25, sans levier),
+**56** (25, cartes au-delà de 8 m + biais de LOD 1 + URO), **53** (30, mêmes leviers) ; 10 avatars : **62** avec
+simulation des cheveux, **72** sans. La limite reste le fil de rendu du processeur. ⚠️ Une première série a été
+**écartée** : un jeu laissé ouvert par l'essai `-vr` (lanceur fermé, jeu non) tournait en arrière-plan ; tout a été
+refait. Une mesure (Q03) n'a pas de profil CSV (fichier verrouillé deux fois) : chiffres lus dans le JSON du jeu.
+
+**Tâche 5 — mesures de durée de la 1.4** : refaites au repos (Docker, base et noyau lancés puis arrêtés, WSL arrêté) ;
+résultats dans `docs/plans/etape-01-4.md`, fin du § 15. Écarts sans direction constante, mais > 1 ms dans 3 séries
+sur 6 → à juger par le porteur.
+
+**Tâche 6 — documents** : plan de la sous-étape 2.2 proposé (`docs/plans/etape-02-2.md`, statut Proposé, en
+attente des décisions sur les ADR-0009 et ADR-0010) ; bilan de la 2.1 en tête de `docs/PROGRESS.md`.
