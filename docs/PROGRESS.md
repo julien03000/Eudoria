@@ -2,9 +2,44 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome n° 2 — corrections du point P faites, conditions de l'ADR-0009, performances)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 à P6 faits (P5 sans casque) ; phase M faite (16 Go) ; point de contrôle P à faire par le porteur**
+**Dernière mise à jour :** 2026-11-30 (2.1 : sessions autonomes n° 2 et 3 — évaluation terminée, décisions du porteur attendues)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **en attente : test au casque, décisions sur les ADR-0009 et ADR-0010**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
+
+## 🔶 Bilan de la sous-étape 2.1 — évaluation des avatars (2026-11-30) : à regarder et décider en premier
+
+**En une phrase** : MetaHuman + Mutable fonctionne **dans le jeu** (personnalisation, mélange de visages à 100 %,
+première personne, marche / course, sauvegarde en texte), en version empaquetée ; avec 10 avatars, le critère E3
+est tenu en images/s (62 au pire et 45 pour le 1 % le plus lent avec les cheveux simulés, de justesse ; 72 / 52 sans
+simulation), **mais pas toujours la RAM libre** (1,0 Go au minimum dans la mesure « cheveux simulés », seuil 2 Go,
+16 Go de RAM) ; reste le test au casque et tes décisions.
+
+**1. Essayer (≈ 15 min)** — version empaquetée n° 5, procédure plus bas (« Point de contrôle P » et « Test au casque ») :
+mélange de visages (une ligne au maximum = 100 %), coupe afro **avec cheveux simulés**, cou et sweat avec Kelvin ou
+Lorenzo à 100 %, marche / course à la première personne (regarder ses pieds), mains au repos, puis **le casque**
+(ensemble).
+
+**2. Décider (par ordre d'importance)**
+| # | Décision | Où lire | Ma proposition (tu décides) |
+|---|---|---|---|
+| D1 | **Accepter l'ADR-0009** (MetaHuman + Mutable + mélange de visages, compromis E en repli) | `docs/decisions/0009-avatars.md` | Accepter, avec les conditions ouvertes ci-dessous suivies en 2.3–2.7 |
+| D2 | **Accepter l'ADR-0010** (règle R1 pour les Animation Blueprints, liste blanche des assets d'Epic) | `docs/decisions/0010-animation-blueprints.md` | R1 |
+| D3 | Critère E3 et leviers : lesquels garder (biais de LOD 1, URO, cartes au loin) | `docs/perf/2026-11-30-2.1-leviers-16go.md` | à discuter (chiffres seulement) |
+| D4 | Condition **C4** ouverte : au LOD le plus bas, le visage redevient Ada | plan § 13.12 | à creuser en 2.3 (ou interdire ce LOD) |
+| D5 | Où vivront les assets MetaHuman (dépôt LFS ou hors dépôt avec recette) | ADR-0009 | hors dépôt + recette, nos assets en LFS |
+| D6 | Mesures de durée de la 1.4 : critère « < 1 ms » jugé tenu ou non | `docs/plans/etape-01-4.md` fin § 15 | — |
+| D7 | Découpage du reste de l'étape 2 et **plan de la 2.2** | plan 2.1 § 14 ; `docs/plans/etape-02-2.md` (questions Q1–Q6) | valider après D1, D2 |
+
+**3. Résultats clés** (détail : plan 2.1 § 13.7–13.13)
+- Mélange de visages **dans le jeu** par morphoses temps réel de Mutable, total toujours 100 %, sans le cou (plus de
+  col déchiré) ; expressions en mouvement ✅ ; cheveux longs suivent le visage ✅ ; LOD 0–2 ✅, LOD 3 ⚠️.
+- Afro « explosée » : **cause trouvée** (solveur de cheveux « Cosserat Rods » de l'exemple d'Epic, même sans
+  Mutable) → solveur « Angular Springs », cheveux de nouveau simulés.
+- Performances (16 Go, Haute) : 10 avatars **62–72 i/s** (cheveux simulés / non), 25 avatars de 3 à 40 m **54–56**,
+  30 avatars **53** ; limite = fil de rendu du processeur.
+- Mode VR prêt (OpenXR, Meta Horizon Link) mais **non testé au casque**.
+- Incidents de la session : une série de mesures faussée par un jeu resté ouvert (écartée et refaite) ; deux
+  mesures sans profil CSV (fichier verrouillé à la fermeture du jeu).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
 
@@ -507,10 +542,11 @@ et le jeu continue à l'écran (vérifié).
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Claude (session autonome n° 2, en cours)** : points 1 à 4 ✅ (plan § 13.11–13.12) ; conditions C2, C3 ✅, C4 ⚠️
-   (LOD le plus bas) ; puis version empaquetée n° 4, performances, documents.
-2. **Porteur** : nouvel essai de la version corrigée ; test au casque (P5) ensemble.
-3. **Ensemble** : conclusions de la phase M, règle des Animation Blueprints (plan § 8.2), ADR-0009.
+1. **Porteur** : lire le bilan de la 2.1 (en tête de ce fichier), essayer la version empaquetée n° 5, puis décider
+   D1 à D7.
+2. **Ensemble** : test au casque Meta Quest 3 (procédure « Test au casque » ci-dessus).
+3. **Claude, après tes décisions** : ADR-0009 / ADR-0010 passés à « Accepté » (ou corrigés), CLAUDE.md (stack) et
+   ROADMAP mis à jour, puis plan de la 2.2 finalisé et attente de ton « OK ».
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

@@ -706,6 +706,11 @@ Perte visuelle des leviers « cartes » et « biais de LOD » : `Saved\P3\P3_lev
 de près, invisible de loin ; biais de LOD 1–2 : minime).
 
 ### 13.13 Session autonome n° 3 (2026-11-30, soir, ~3 h)
+**Résumé de la session** : mode VR prêt (non testé au casque) ; **physique des cheveux réglée** (cause : solveur
+« Cosserat Rods » de l'afro de l'exemple) ; mesures « place publique » (25–30 avatars de 3 à 40 m : 53–56 i/s) et coût
+de la simulation des cheveux (10 avatars : 62 contre 72 i/s) — une première série faussée par un jeu resté ouvert a
+été écartée et refaite ; mesures de durée de la 1.4 refaites au repos ; plan de la 2.2 proposé ; bilan de la 2.1 en
+tête de `PROGRESS.md`.
 Aucune extinction n'était programmée (`shutdown -a` : « rien à annuler »).
 
 **Tâche 2 — mode VR (OpenXR) dans le prototype** (code C++, non testé au casque) : plugin **OpenXR activé dans le
