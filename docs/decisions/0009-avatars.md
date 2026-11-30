@@ -1,8 +1,8 @@
 # ADR-0009 — Avatars
 
-- **Statut :** Proposé — **brouillon**, complété au fil de la sous-étape 2.1 (évaluation), puis soumis au porteur
-  pour acceptation en fin de 2.1
-- **Date :** 2026-11-29 (création du brouillon)
+- **Statut :** Proposé — complété le 2026-11-30 (session autonome n° 2) avec tous les résultats de la 2.1 ; **à
+  accepter (ou non) par le porteur**
+- **Date :** 2026-11-29 (création du brouillon), 2026-11-30 (complété)
 - **Liée à :** ADR-0003 (client Unreal, règle des Animation Blueprints), ADR-0008 (première personne) ;
   plan `docs/plans/etape-02-1.md` ; recherche `docs/research/2026-11-avatars.md` ; ROADMAP étape 2
 
@@ -28,15 +28,49 @@ d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (
   100 %, neutre, sourire, clignement, bouche, face et profil : forme progressive, expressions correctes avec le rig du
   visage de départ, cheveux / sourcils / cils sans flottement.
 
-#### Conditions à vérifier avant l'acceptation finale de cet ADR
-| # | Condition | Constat P1 | Où la vérifier |
+#### Conditions à vérifier avant l'acceptation finale de cet ADR — état au 2026-11-30
+| # | Condition | État | Preuve (plan `etape-02-1.md`) |
 |---|---|---|---|
-| C1 | **Raccord du cou** : pas de déchirure du col / de trou entre tête et corps quand le cou change beaucoup | ⚠️ col du t-shirt déchiré (Ada → Kelvin, un peu Kelvin → Lorenzo). À la 1re personne (P2), trou au cou corrigé par une copie « cou seul » visible par soi (plan § 13.9), à rendre animée | solution pour le col (morphose du haut du corps ou contrainte au raccord) ; copie du cou animée (étape 4) |
-| C2 | **Cheveux longs** sur un visage mélangé | P2 : cheveux longs OK à la 1re personne (masqués, ombre conservée) sur un visage **non** mélangé ; sur un visage mélangé : non testé | essai visuel type P1 avec Lorenzo comme visage de départ |
-| C3 | **Expressions en mouvement** (animation réelle, pas seulement des poses fixes) | non testé | P2 / P6 |
-| C4 | **LOD 1 à 7** : morphose présente et correcte sur tous les niveaux de détail | non testé (LOD0 seulement) | P3 / phase M |
-| C5 | **Coût en performances** (mémoire des morphoses, temps de calcul, S1–S5) | non mesuré | phase M |
-| C6 | **Risque « technique non officielle »** : la morphose d'identité n'est ni documentée ni garantie par Epic ; **à revérifier à chaque montée de version du moteur** (test visuel P1 rejoué) | accepté comme risque | à chaque montée de version (procédure à écrire) |
+| C1 | **Raccord du cou** | ✅ morphoses recalculées **sans le cou** (poids de peau des os du cou, recalage sur le cou) : plus de col déchiré ni de trou, même Kelvin / Lorenzo à 100 % ; à la 1re personne, copie « cou seul » visible par soi, **animée** (classe C++ du visage). Limite : le cou reste celui d'Ada | § 13.9, 13.11 (point 3) |
+| C2 | **Cheveux longs** sur un visage mélangé | ✅ coiffure longue de Lorenzo (Creator) sur Lorenzo → Kelvin 0–100 %, afro (Mutable) sur Kelvin 100 % : les cheveux suivent. ⚠️ **cheveux en mouvement non testés** (physique coupée, voir C7) ; l'objet Mutable de l'exemple n'a pas de coiffure longue | § 13.11 (point 2), 13.12 |
+| C3 | **Expressions en mouvement** | ✅ boucle d'expression d'Epic jouée sur un mélange à 3 visages et Kelvin 100 % : correct | § 13.12 |
+| C4 | **Mélange sur tous les LOD** | ⚠️ visage Mutable à 4 LOD (= LOD 1/3/5/7 de Creator) : forme gardée aux LOD 0–2 ; **au LOD 3 (le plus bas, vu de loin) le visage redevient Ada** (morphose écrite dans le maillage mais non appliquée par Mutable, cause non établie) | § 13.12 |
+| C5 | **Coût en performances** | voir « Coûts mesurés » ci-dessous | `docs/perf/2026-11-30-2.1-*` |
+| C6 | **Technique non officielle**, à revérifier à chaque montée de version | accepté comme risque ; procédure : rejouer les autotests `-P3FaceShots`, `-P3LODShots`, `-P3ExprShots`, `-P3HairShots` et comparer les planches | — |
+| C7 *(nouvelle, 2026-11-30)* | **Physique des cheveux** : la simulation de la coiffure afro générée par Mutable explose (racines non attachées) ; contournée en **coupant la physique des cheveux** (`r.HairStrands.Simulation=0`) | ⚠️ ouverte : à revérifier avec une version plus récente du moteur, ou cheveux simulés autrement | § 13.11 (point 2) |
+
+### 1 bis. Ce que le prototype a établi (2.1, phase P et corrections)
+- **Option retenue : A + mélange de visages** (MetaHuman + Mutable, l'exemple Mutable 5.8 d'Epic) : corps, tenues,
+  coiffures générés **dans le jeu** par Mutable ; visage = Ada (visage de l'exemple) + **morphoses d'identité temps
+  réel** vers les visages de la bibliothèque (Vivian, Kelvin, Lorenzo dans le prototype), **total toujours 100 %**.
+  **Repli : compromis E** (visage choisi sans mélange). **Écartées** : B (MetaHuman Instances, expérimental, non
+  nécessaire), C (corps non-MetaHuman : réalisme inférieur), D (générateur extérieur : licences, non testé).
+- **Le joueur personnalise** (prototype) : parts du mélange de visages, coiffure, haut, bas, chaussures. Peau,
+  couleurs et corps : non réglables dans l'objet de l'exemple (à construire, sous-étape 2.3 proposée).
+- **Ce que le noyau stockera (principe)** : un **texte** court (JSON dans le prototype) : version du format,
+  identifiant de l'objet Mutable, parts du visage, valeur de chaque option par son nom ; **rechargé à l'identique**
+  (autotest P4). Le serveur devra valider noms, plages et total de 100 % (sous-étape 2.2 proposée).
+- **Première personne (ADR-0008)** : tête et poils invisibles pour soi, ombre conservée, cou bouché ; marche et
+  course (animations de la 1.7) ; mains naturelles au repos ; IK des mains par cibles simulées (test au casque à
+  faire).
+- **Temps de génération Mutable** (version empaquetée) : 0,6–0,9 s pour la première, **54 à 110 ms par option**,
+  visage instantané (morphose temps réel).
+- **Animation** : tout en C++ sauf l'Animation Blueprint de post-traitement d'Epic pour le visage → proposition de
+  règle R1 dans l'**ADR-0010** (Proposé).
+
+### Coûts mesurés (phase M, 16 Go, qualité Haute) — chiffres, sans conclusion
+Mesures en cours (session autonome n° 2) : `docs/perf/2026-11-30-2.1-leviers-16go.md`. La phase M du
+2026-11-30 (matin) est **faussée** (coiffure afro qui explosait) et ne doit pas servir.
+
+### Où vivront les assets (proposition, à trancher)
+Contenu MetaHuman / Mutable d'Epic **hors dépôt** avec recette et scripts de mise en place (comme les Megascans de
+la 1.7) : plusieurs Go, non modifiés (hors morphoses), réinstallables ; **nos** assets (morphoses d'identité, objet
+Mutable « Eudoria », réglages) dans le dépôt via Git LFS. Taille LFS à mesurer à la sous-étape 2.3.
+
+### Risques restants
+Passerelle cheveux-Mutable expérimentale (C7) ; LOD le plus bas du visage (C4) ; technique de mélange non
+officielle (C6) ; texture de peau toujours celle d'Ada (le mélange ne change que la forme) ; un seul corps
+(féminin) dans l'objet de l'exemple ; dépendance à l'Animation Blueprint de post-traitement d'Epic (ADR-0010).
 
 ### 2. Nom affiché = pseudo (porteur, 2026-11-28, décision définitive)
 Le nom affiché au-dessus de l'avatar est le **pseudo** du compte ; pas de nom d'affichage séparé.
@@ -48,9 +82,5 @@ Le nom affiché au-dessus de l'avatar est le **pseudo** du compte ; pas de nom d
    imitant MetaHuman) — lien avec la section 10 de la vision.
 3. **Redevance** sur les revenus des contenus vendus ou échangés par les joueurs (étapes 9 et 10).
 
-## À compléter en fin de 2.1
-- Options retenues et rejetées (A à E du plan § 6) avec raisons.
-- Ce que le joueur personnalise ; ce que le noyau stocke (principe ; format exact à la sous-étape suivante).
-- Coûts mesurés (phase M) ; LOD par plateforme (PC, VR, mobile).
-- Où vivent les assets (LFS ou hors dépôt) ; risques restants (briques Expérimentales, bugs connus).
-- Conséquences sur l'ADR-0003 (règle des Animation Blueprints, plan § 8.2).
+## Conséquences sur l'ADR-0003
+La règle « aucune logique Blueprint » est précisée pour l'animation par l'**ADR-0010** (règle R1, Proposé).

@@ -696,3 +696,11 @@ tests, ADR si une techno change).
 **Points à trancher par le porteur avant 2.2** : acceptation de l'ADR-0009 et de l'ADR-0010 ; physique des cheveux
 (coupée dans le prototype, condition à ajouter) ; défaut du LOD le plus bas du visage (C4) ; où vivent les assets
 MetaHuman (LFS ou hors dépôt) ; ordre 2.5 / 2.6.
+
+**Priorité 3 — performances (en cours)** : même parcours que la 1.7, qualité Haute, **1 passage** par mesure
+(version empaquetée n° 4, physique des cheveux coupée). Premiers chiffres (images/s médianes, min. des segments) :
+S0 (0 avatar) 126 ; **S3 (10 avatars) 70** (1 % les plus lentes 52 ; Game 7,2 / Render 13,7 / GPU 9,5 ms) ;
+S3 sans aucun poil 92. **La limite est le fil de rendu du processeur**, pas le GPU. La phase M du matin (46 i/s)
+était faussée par l'afro qui explosait. Leviers et décomposition par différence (peau, ombres, Lumen) : en cours.
+Perte visuelle des leviers « cartes » et « biais de LOD » : `Saved\P3\P3_leviers_visuel.jpg` (cartes : très visible
+de près, invisible de loin ; biais de LOD 1–2 : minime).
