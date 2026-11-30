@@ -442,7 +442,7 @@
   conclusion) : `docs/perf/2026-11-30-2.1-avatars-16go.md` — images/s au pire en Haute : 0 avatar 132, 1 → 108,
   5 → 59, 10 → 46, 20 → 40, 10 en LOD bas → 50.
 - **Problèmes connus** : 1re génération Mutable en échec au tout premier lancement depuis l'éditeur (relance auto 1 s
-  après, sans souci en version empaquetée) ; trou dans le sweat de l'exemple d'Epic ; peau toujours celle d'Ada ;
+  après, sans souci en version empaquetée) ; trou dans le sweat (en fait le cou morphosé qui traverse le haut, point 3) ; peau toujours celle d'Ada ;
   cheveux longs sur visage mélangé, expressions en mouvement : non testés ; S5 relancé une fois (profil CSV verrouillé) ;
   conditions de la phase M légèrement différentes de la 1.7 (voir le fichier de résultats).
 
@@ -474,7 +474,8 @@ trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage m
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Claude** : corrections dans l'ordre 1 → 3 → 2 → 4 (plan § 13.11), nouvelle version empaquetée, captures.
+1. **Claude** : point 1 ✅ (mélange à 100 %, planche de mélanges à 3 visages) ; suite : 3 → 2 → 4 (plan § 13.11), puis
+   nouvelle version empaquetée et captures.
 2. **Porteur** : nouvel essai de la version corrigée ; test au casque (P5) ensemble.
 3. **Ensemble** : conclusions de la phase M, règle des Animation Blueprints (plan § 8.2), ADR-0009.
 

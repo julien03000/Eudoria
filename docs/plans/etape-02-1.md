@@ -587,3 +587,15 @@ Le porteur a testé la version empaquetée. **À corriger dans le prototype** :
 
 **Ordre de travail proposé** : 1 (mélange à 100 %) → 3 (cou, lié à la morphose du visage) → 2 (diagnostic de la coupe
 afro + coût des strands, nouvelle mesure) → 4 (marche et course, le plus long : reciblage d'animations).
+
+**Point 1 — fait (2026-11-30)** : le mélange totalise **toujours 100 %**. Le menu a une 4e ligne « Visage % Ada
+(base) » ; monter un curseur réduit les autres en proportion (s'ils étaient tous à 0, le reste va à Ada ; baisser Ada
+seule répartit le reste à parts égales) ; aléatoire et rechargement normalisés aussi (un fichier ancien qui dépasse
+100 % est ramené à 100 %). Touche **F** : gros plan sur le visage. Autotest `-P3FaceShots` : 4 visages purs, 5
+mélanges à 3 visages, puis **tous les curseurs poussés au maximum → total 1,000** (le dernier poussé l'emporte).
+Planche : `E:\Dev\Proto\AvatarEval\Saved\P3\P3_melanges_3_visages.jpg` — têtes de taille normale, traits
+intermédiaires cohérents. (Testé en jeu lancé depuis l'éditeur ; nouvelle version empaquetée à la fin des corrections.)
+
+**Correction d'un diagnostic de la session autonome** : le « trou dans le sweat » n'est **pas** un défaut de l'exemple
+d'Epic. Il n'apparaît qu'avec Kelvin et Lorenzo (cou plus large) : c'est la **peau du cou morphosé qui traverse le
+haut** → relève du point 3 (condition C1).
