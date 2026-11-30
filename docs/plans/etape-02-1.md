@@ -672,3 +672,8 @@ priorité 2 pour inclure ses tests).
   est jouée par la classe C++ du visage (P6) ; ses courbes pilotent le post-traitement RigLogic d'Epic (squelette du
   visage déclaré compatible avec celui de l'animation). Images successives sur un **mélange à 3 visages** et sur
   **Kelvin 100 %** : sourire, yeux et tête bougent, **sans défaut visible**. Planche `P2c_expressions.jpg`. ✅
+
+**Version empaquetée n° 4 (2026-11-30, ~9 min)** : points 1 à 4 + correctif P4 + tests de la priorité 2 + leviers de
+la priorité 3. `E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe`. **Autotests réussis** : `-P3SelfTest`
+(P4 identique, bascule, marche / course, retour au menu) et `-P3FaceShots` (total 1,000). Procédure de retest :
+`docs/PROGRESS.md`, « Point de contrôle P ».

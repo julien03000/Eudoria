@@ -446,7 +446,7 @@
   cheveux longs sur visage mélangé, expressions en mouvement : non testés ; S5 relancé une fois (profil CSV verrouillé) ;
   conditions de la phase M légèrement différentes de la 1.7 (voir le fichier de résultats).
 
-#### 🎮 Point de contrôle P — comment tester la version empaquetée
+#### 🎮 Point de contrôle P — comment retester la version empaquetée (version n° 4, corrections 1 à 4)
 Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 ```powershell
 & "E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe" -windowed -resx=1600 -resy=900
@@ -456,16 +456,19 @@ Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 |---|---|
 | **Tab** | bascule **personnalisation ↔ première personne** |
 | Haut / Bas | choisir une ligne du menu (personnalisation) |
-| Gauche / Droite | changer la valeur : « Visage % Vivian / Kelvin / Lorenzo » (pas de 10 %), coiffure, haut, chaussures, bas |
+| Gauche / Droite | changer la valeur : « Visage % Ada (base) / Vivian / Kelvin / Lorenzo » (**total toujours 100 %** : monter une ligne baisse les autres), coiffure, haut, chaussures, bas |
+| **F** | gros plan sur le visage (personnalisation) |
 | R | configuration aléatoire · **Origine** (Home) : valeurs par défaut |
 | F5 / F9 | sauvegarder / recharger la configuration (texte JSON : `…\Windows\AvatarEval\Saved\P3\avatar.json`) |
-| ZQSD (ou WASD) + souris | marcher et regarder (première personne) ; regarder vers le bas : corps, mains, ombre |
-| I | IK des mains vers des cibles simulées (P5) |
+| ZQSD (ou WASD) + souris | marcher et regarder (première personne) ; **Maj** enfoncée : courir |
+| I | IK des mains vers des cibles simulées (P5, désactivé par défaut) |
 | Échap puis Alt+F4 | quitter |
 
 Le temps de chaque génération s'affiche sous le menu et s'écrit dans `…\Saved\P3\generation_times.csv`.
-À regarder : le mélange de visages (Ada de base + Vivian / Kelvin / Lorenzo), la bascule, la vue de son corps, le
-trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage mélangé restent ceux de l'exemple.
+**À regarder** : (1) le mélange à 100 % (pousser une ligne au maximum) ; (2) la coupe afro ; (3) le cou et le sweat
+avec Kelvin ou Lorenzo à 100 % ; (4) la marche et la course à la première personne (regarder ses pieds) et la pose
+des mains au repos (Tab pour voir de l'extérieur). **Changement à connaître** : la physique des cheveux est coupée
+(contournement du point 2, cheveux immobiles).
 
 - **Point de contrôle P (2026-11-30, porteur)** — détail : plan § 13.11. À corriger : (1) mélange de visages qui
   dépasse 100 % ; (2) coupe afro cassée + part des cheveux strands dans le coût ; (3) cou qui réapparaît quand le
