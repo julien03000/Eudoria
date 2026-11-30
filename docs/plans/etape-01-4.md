@@ -365,3 +365,24 @@ Puis envoi de la branche sur GitHub. Rien ne commence avant ton « OK » sur ce 
 | Journal réel | **Aucune ligne `fail:`** ni `warn:` ; ni e-mail, ni mot de passe |
 | Mesures de durée | **Non concluantes** : pendant les mesures, le poste faisait tourner un jeu (3,2 Go) avec **0,6 Go de RAM libre** et ~30 % de processeur occupé ; toutes les durées étaient 2 à 3 fois plus longues qu'en 1.3 (inscription ~165–245 ms, connexion ~150–210 ms) et le bruit atteignait ±15 ms. Écarts des médianes (3 séries de 30 inscriptions) : +17,9 / +5,7 / −3,8 ms ; connexion (3 × 20) : −6,3 / −15,8 / +7,0 ms → **aucune direction constante**, mais le critère « < 1 ms » ne peut pas être vérifié dans ces conditions. L'égalité est en revanche **prouvée par le test** des requêtes SQL identiques. À refaire sur un poste au repos |
 | Coût du contrôle `tokens_valid_after` | `/me` : médiane 15 ms sur 50 appels (poste chargé, journaux réduits) ; non isolé du reste |
+
+### Mesures refaites au repos (2026-11-30, session autonome du porteur absent)
+**Conditions** : noyau lancé par `tools/dev/run-core.ps1` (Development, HTTPS local), base Docker ; **limites de débit
+et blocages relevés dans l'environnement du seul processus du noyau** (`Identity__Throttling__Registration__PermitLimit`,
+`…Login__PermitLimit`, `…FreeFailures`, `…IdentifierMaxFailures` = 100 000), sinon 180 inscriptions et 60 échecs de
+connexion auraient été bloqués ; le code et les fichiers de configuration ne sont pas modifiés. Client : script
+PowerShell temporaire (hors dépôt) avec `System.Net.Http.HttpClient` et chronomètre, requêtes **alternées** (un cas
+puis l'autre), 10 requêtes de chauffe jetées. Processeur à **4 %** avant la mesure, **2,3 Go** de RAM libre
+(Docker / WSL ouverts ; en arrière-plan : antivirus, Spotify, RobloxPlayerBeta). Un premier essai fait alors qu'un
+jeu tournait encore (1,1 Go libres, processeur à 76 %) a été **écarté** (inscription ≈ 165 ms, connexion ≈ 158 ms).
+
+| Série | Inscription : nouvel e-mail / e-mail utilisé (médianes, 30 + 30) | Écart | Connexion : e-mail inconnu / mauvais mot de passe (20 + 20) | Écart |
+|---|---|---|---|---|
+| 1 | 103,7 / 98,8 ms | −4,9 ms | 95,1 / 94,8 ms | −0,3 ms |
+| 2 | 102,1 / 104,7 ms | +2,7 ms | 98,8 / 101,1 ms | +2,3 ms |
+| 3 | 101,1 / 101,1 ms | 0,0 ms | 101,1 / 100,2 ms | −0,9 ms |
+
+Codes : inscription 202 dans les deux cas (180/180), connexion 401 dans les deux cas (120/120). **Constat** : aucune
+direction constante ; le critère « écart des médianes < 1 ms » n'est **pas** tenu dans 3 séries sur 6 (écarts de
+2 à 5 ms, du même ordre que le bruit d'une requête qui calcule un hachage Argon2id de ~100 ms). L'égalité des
+chemins reste **prouvée par le test** des requêtes SQL identiques. Décision (critère jugé tenu ou non) : porteur.

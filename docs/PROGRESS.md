@@ -41,7 +41,7 @@
 | Délai de grâce du renouvellement (réseau instable, mobile/VR) | Avec les clients mobile/VR | 1.3 |
 | Nettoyage des jetons de renouvellement expirés ; course déconnexion / renouvellement (théorique) | À planifier | 1.3 |
 | Double authentification, vérification d'e-mail, mot de passe oublié, suppression RGPD, « Have I Been Pwned » | Avant toute ouverture publique | ROADMAP étape 1 |
-| Mesures de durée de la 1.4 à refaire PC au repos (non bloquant) | Quand le PC est au repos | 1.4 |
+| Mesures de durée de la 1.4 : **refaites le 2026-11-30 au repos** (écarts sans direction constante, mais > 1 ms dans 3 séries sur 6) — **à juger par le porteur** | Décision du porteur | 1.4 |
 | Seconde sauvegarde indépendante du dépôt (disque externe, ADR-0006) | À faire par le porteur | Phase 0 |
 | Docker Desktop se fige parfois (2026-11-26, 2026-11-28 ; relancé sans perte) : envisager de couper le mode « économie de ressources » | Décision du porteur | 1.6, fin d'étape 1 |
 | Nettoyages possibles : cache Fab `E:\Dev\FabCache` (8,4 Go), ancien enregistrement Fab `….item.bak`, `E:\Dev\Perf` (essais) | Décision du porteur | 1.7 |
@@ -341,7 +341,11 @@
 | Réglages éditeur 5.8 | `%LOCALAPPDATA%\UnrealEngine\5.8` | 0,12 Go | À garder (installation actuelle) |
 
 ## ⚠️ Problèmes connus / points d'attention
-- **Tâche non bloquante (décision du porteur, 2026-11-24) : refaire plus tard, PC au repos, les mesures de durée de la 1.4**
+- **Mesures de durée de la 1.4 refaites le 2026-11-30 (session autonome n° 3)** — détail : `docs/plans/etape-01-4.md`,
+  § 15 « Mesures refaites au repos ». Écarts des médianes (≈ 100 ms par requête) : inscription −4,9 / +2,7 / 0,0 ms,
+  connexion −0,3 / +2,3 / −0,9 ms → **aucune direction constante**, mais le critère « < 1 ms » n'est pas tenu dans
+  3 séries sur 6 (bruit de quelques ms). À juger par le porteur. Historique ci-dessous.
+- *(historique)* **Tâche non bloquante (décision du porteur, 2026-11-24) : refaire plus tard, PC au repos, les mesures de durée de la 1.4**
   (aucun jeu ni gros programme ouvert ; ne bloque pas la 1.5). Mesures : inscription « nouvel e-mail » / « e-mail utilisé »,
   connexion « e-mail inconnu » / « mauvais mot de passe ») : pendant la mesure, un jeu tournait (0,6 Go de RAM libre),
   bruit de ±15 ms. L'égalité des requêtes est prouvée par un test ; seule la mesure chiffrée manque.
