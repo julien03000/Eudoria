@@ -646,3 +646,29 @@ de l'extérieur, repos mains détendues, première personne en marchant (jambe, 
 autotest corrigé → « back to customization after the run: yes ».
 Limites : pas de transition entre directions (changement net), pieds qui peuvent glisser légèrement (vitesses de
 référence estimées), pas de saut.
+
+**Version empaquetée n° 3 (points 1 à 4)** : `E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe` (≈ 10 min),
+autotests `-P3SelfTest` et `-P3FaceShots` passés **sauf P4 : rechargement non identique** (parts du visage
+différentes au 8e chiffre : ma normalisation à 100 % redivisait les valeurs au chargement). **Corrigé** (pas de
+division quand le total vaut déjà 100 % ; rescalage seulement pour un fichier ancien > 100 %) et vérifié en jeu
+depuis l'éditeur (« P4 reload identical: yes ») → **une version empaquetée n° 4 est nécessaire** (faite après la
+priorité 2 pour inclure ses tests).
+
+**Priorité 2 — conditions ouvertes de l'ADR-0009** (jeu lancé depuis l'éditeur, planches dans
+`E:\Dev\Proto\AvatarEval\Saved\P3\` et `…\Saved\P2bLongHair\planches\`)
+- **C4 — mélange sur les LOD** (`-P3LODShots`, LOD de la tête forcé) : le visage Mutable a 4 LOD (= LOD 1, 3, 5, 7 de
+  Creator). Kelvin 100 % et un mélange à 3 visages **gardent leur forme aux LOD 0, 1 et 2**. Au **LOD 3** (le plus
+  bas, 211 sommets, vu seulement de loin), le visage **redevient celui d'Ada** alors que la morphose y est bien écrite
+  dans le maillage : Mutable ne semble pas l'appliquer à ce LOD (cause non établie). Planche `P2a_lod.jpg`. Pistes :
+  vérifier le nombre de LOD générés par Mutable et l'option de LOD des morphoses temps réel ; à défaut, interdire le
+  LOD 3 du visage (coût à mesurer). **⚠️ ouvert.**
+- **C2 — cheveux longs sur visage mélangé** : l'objet Mutable de l'exemple n'a pas de coiffure longue (tresses, afro).
+  Afro sur visage mélangé : ✅ (point 2). Vrais cheveux longs : coiffure de **Lorenzo** (Creator) sur un mélange
+  Lorenzo → Kelvin (méthode de P1, 40 captures) : ✅ **les cheveux longs, la moustache et le bouc suivent le visage**
+  à 0 / 40 / 60 / 100 %, de face et de profil, sans flotter. Le col déchiré visible sur ces captures vient de
+  l'ancienne méthode de P1 (morphose du cou), pas de celle du jeu (point 3). Limite : **physique des cheveux coupée**
+  (point 2) → cheveux longs **en mouvement** non testés.
+- **C3 — expressions en mouvement** (`-P3ExprShots`) : la boucle d'expression « Happy » d'Epic (10,6 s, 135 courbes)
+  est jouée par la classe C++ du visage (P6) ; ses courbes pilotent le post-traitement RigLogic d'Epic (squelette du
+  visage déclaré compatible avec celui de l'animation). Images successives sur un **mélange à 3 visages** et sur
+  **Kelvin 100 %** : sourire, yeux et tête bougent, **sans défaut visible**. Planche `P2c_expressions.jpg`. ✅

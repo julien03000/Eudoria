@@ -2,7 +2,7 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : point de contrôle P fait par le porteur → 4 corrections du prototype en cours)
+**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome n° 2 — corrections du point P faites, conditions de l'ADR-0009, performances)
 **Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 à P6 faits (P5 sans casque) ; phase M faite (16 Go) ; point de contrôle P à faire par le porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
@@ -474,8 +474,8 @@ trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage m
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Claude** : point 1 ✅ (mélange à 100 %, planche de mélanges à 3 visages) ; suite : 3 → 2 → 4 (plan § 13.11), puis
-   nouvelle version empaquetée et captures.
+1. **Claude (session autonome n° 2, en cours)** : points 1 à 4 ✅ (plan § 13.11–13.12) ; conditions C2, C3 ✅, C4 ⚠️
+   (LOD le plus bas) ; puis version empaquetée n° 4, performances, documents.
 2. **Porteur** : nouvel essai de la version corrigée ; test au casque (P5) ensemble.
 3. **Ensemble** : conclusions de la phase M, règle des Animation Blueprints (plan § 8.2), ADR-0009.
 
