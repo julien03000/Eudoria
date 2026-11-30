@@ -704,3 +704,31 @@ S3 sans aucun poil 92. **La limite est le fil de rendu du processeur**, pas le G
 était faussée par l'afro qui explosait. Leviers et décomposition par différence (peau, ombres, Lumen) : en cours.
 Perte visuelle des leviers « cartes » et « biais de LOD » : `Saved\P3\P3_leviers_visuel.jpg` (cartes : très visible
 de près, invisible de loin ; biais de LOD 1–2 : minime).
+
+### 13.13 Session autonome n° 3 (2026-11-30, soir, ~3 h)
+Aucune extinction n'était programmée (`shutdown -a` : « rien à annuler »).
+
+**Tâche 2 — mode VR (OpenXR) dans le prototype** (code C++, non testé au casque) : plugin **OpenXR activé dans le
+prototype seulement** ; runtime OpenXR actif sur le PC = **Meta Horizon Link** (registre `ActiveRuntime`). Le mode VR
+s'active **automatiquement si un casque est détecté** au lancement : première personne, caméra pilotée par le casque
+(origine au sol), corps MetaHuman placé sous le casque (même cap, yeux de l'avatar à la hauteur du casque — les pieds
+peuvent donc flotter ou s'enfoncer si ta taille diffère de celle de l'avatar), **tête et cou orientés par le casque**,
+**IK à deux os des deux bras vers les manettes** (P5 réutilisé), tête masquée pour soi, ombre conservée. Commandes :
+stick gauche = marcher (dans la direction du regard), **stick droit = rotation par crans de 45°** (aussi flèches
+gauche / droite), **B = recentrer** (aussi touche C), Y = personnalisation, X = IK des cibles simulées. Vérifié **sans
+casque** par un casque simulé (`-P8FakeVR -P8VRShots`) : corps posé sous la tête, tête qui suit l'inclinaison, mains
+qui suivent leurs cibles (journal de diagnostic : cibles devant le corps, à 30–45 cm des épaules). Limite : rotation
+des mains non reprise des manettes (position seulement).
+
+**Tâche 3 — physique des cheveux : vraie solution trouvée**
+| Essai (simulation active) | Afro |
+|---|---|
+| Afro générée par Mutable | ❌ explose |
+| Afro d'Epic posée directement sur la tête générée (sans Mutable pour les cheveux) | ❌ explose |
+| **Test pur** : visage d'origine de l'exemple + afro d'Epic + liaison exacte, sans Mutable ni code d'avatar | ❌ **explose** → **Mutable n'est pas en cause** |
+| Lecture des réglages : afro = solveur **« Cosserat Rods »** ; coiffure longue de Lorenzo (Creator, simulée sans souci en P2) : autre solveur | — |
+| **Afro passée au solveur standard « Angular Springs »** (asset du prototype, copie d'origine `Saved/Hair_L_AfroCurly.uasset.orig`), objet Mutable recompilé | ✅ **stable**, Ada et Kelvin 100 %, **à l'arrêt, en marchant et en courant** |
+- **Cause** : le solveur de simulation **Cosserat Rods** de l'afro de l'exemple (5.8). Bug connu ou réglage propre à
+  cet asset : non vérifié (pas d'accès internet utilisé).
+- **Contournement global retiré** : `r.HairStrands.Simulation=0` supprimé de la configuration du prototype ; les
+  cheveux sont de nouveau simulés. Coût de la simulation : mesuré ci-dessous (tâche 4).
