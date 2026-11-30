@@ -35,3 +35,12 @@ de sens) : le plus sûr est de mesurer aussi la campagne 2 « logiciel » avec l
 
 Le jeu passe en plein écran 1920 × 1080 et se ferme seul (~17 min) ; tout est rangé dans `E:\Dev\Perf\<date>-<tag>`
 (`summary.md` prêt à copier). Ne pas toucher le PC pendant la mesure.
+
+## Avatars (sous-étape 2.1, phase M)
+
+Même scène, même parcours et même outil que la 1.7, avec N avatars MetaHuman + Mutable du prototype devant la caméra,
+qualité Haute seulement. Mesures faites **en l'absence du porteur** ; conclusions à tirer ensemble (ADR-0009).
+
+| Date | Poste | Résultat |
+|---|---|---|
+| 2026-11-30 | 16 Go | [2026-11-30-2.1-avatars-16go.md](2026-11-30-2.1-avatars-16go.md) — S0 132 · S1 108 · S2 (5) 59 · S3 (10) 46 · S4 (20) 40 · S5 (10, LOD bas) 50 i/s au pire |

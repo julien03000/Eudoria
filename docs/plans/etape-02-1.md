@@ -556,3 +556,14 @@ première personne : les deux mains devant soi. **Test au casque : à faire avec
   mesure remplace la vue du joueur).
 - Scénarios : S0 = 0 avatar, S1 = 1, S2 = 5, S3 = 10, S4 = 20, S5 = 10 en LOD le plus bas ; qualité **Haute**,
   **2 passages**, plein écran 1920 × 1080 ; mesures faites **en l'absence du porteur**.
+
+**Phase M — résultats** : `docs/perf/2026-11-30-2.1-avatars-16go.md` (chiffres seulement, pas de conclusion : à
+faire avec le porteur). Images/s médianes au pire en Haute : S0 132 · S1 108 · S2 (5 avatars) 59 · S3 (10) 46 ·
+S4 (20) 40 · S5 (10, LOD bas) 50. Incident : le 1er lancement de S5 a fini, mais l'outil n'a pas pu lire le profil CSV
+encore verrouillé par le jeu (« fichier en cours d'utilisation ») ; S5 relancé une fois, mesure complète (`S5b`).
+
+**État en fin de session autonome (2026-11-30)** : P1 à P6 faits (P5 sans casque), version empaquetée prête pour le
+point de contrôle P, phase M faite à 16 Go. Rien n'a été téléchargé, installé ni acheté ; aucune connexion à un compte.
+Fichiers du prototype modifiés (hors dépôt, copies d'origine dans `%TEMP%` de la session) : visage
+`SKM_MH_Female_FaceMesh` (3 morphoses), objet `CO_MH_Female` (morphoses temps réel), `Config/DefaultEngine.ini`
+(carte de départ), `Config/DefaultGame.ini` (liste de cuisson), `Config/DefaultEditorPerProjectUserSettings.ini`.

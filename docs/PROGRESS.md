@@ -2,8 +2,8 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3 à P6 faits, version empaquetée prête pour le point de contrôle P)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 à P6 faits (P5 sans casque) ; point de contrôle P à faire par le porteur**
+**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3 à P6 faits, version empaquetée prête, phase M faite → point de contrôle P)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 à P6 faits (P5 sans casque) ; phase M faite (16 Go) ; point de contrôle P à faire par le porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## 🟢 Bilan de l'étape 1 — Identité numérique (validée le 2026-11-28)
@@ -438,7 +438,13 @@
 - **Session autonome du 2026-11-30 (porteur absent)** — détail : plan § 13.10 : P3 (personnalisation Mutable +
   mélange de visages dans le jeu + bascule Tab vers la première personne + chronomètre) et P4 (sauvegarde texte
   rechargée à l'identique), P6 (`UAnimInstance` C++ + post-traitement RigLogic d'Epic) et P5 (IK, cibles simulées)
-  **faits et testés dans une version empaquetée**.
+  **faits et testés dans une version empaquetée**. **Phase M faite** (en l'absence du porteur, chiffres sans
+  conclusion) : `docs/perf/2026-11-30-2.1-avatars-16go.md` — images/s au pire en Haute : 0 avatar 132, 1 → 108,
+  5 → 59, 10 → 46, 20 → 40, 10 en LOD bas → 50.
+- **Problèmes connus** : 1re génération Mutable en échec au tout premier lancement depuis l'éditeur (relance auto 1 s
+  après, sans souci en version empaquetée) ; trou dans le sweat de l'exemple d'Epic ; peau toujours celle d'Ada ;
+  cheveux longs sur visage mélangé, expressions en mouvement : non testés ; S5 relancé une fois (profil CSV verrouillé) ;
+  conditions de la phase M légèrement différentes de la 1.7 (voir le fichier de résultats).
 
 #### 🎮 Point de contrôle P — comment tester la version empaquetée
 Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
@@ -461,8 +467,12 @@ Le temps de chaque génération s'affiche sous le menu et s'écrit dans `…\Sav
 À regarder : le mélange de visages (Ada de base + Vivian / Kelvin / Lorenzo), la bascule, la vue de son corps, le
 trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage mélangé restent ceux de l'exemple.
 
-1. **Porteur** : point de contrôle P avec la version ci-dessus ; test au casque (P5) ensemble.
-2. **Claude** : phase M si non faite (voir plan § 13.10), puis bilan de la 2.1 et ADR-0009 avec le porteur.
+**Prochaine étape exacte**
+1. **Porteur** : point de contrôle P avec la version ci-dessus (personnalisation, mélange de visages, Tab, première
+   personne, F5/F9, I) ; lire les chiffres de la phase M.
+2. **Ensemble** : test au casque Meta Quest 3 (P5, IK) ; tirer les conclusions de la phase M ; trancher la règle des
+   Animation Blueprints (plan § 8.2 : P6 va dans le sens de R1) ; compléter puis accepter l'ADR-0009 (conditions C1–C6).
+3. **Claude, ensuite** : bilan de la 2.1 et proposition de découpage du reste de l'étape 2.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag
