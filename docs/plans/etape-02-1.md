@@ -607,3 +607,24 @@ purement « cou »** (148 au LOD0) au lieu du centre du visage. Résultat : somm
 vers la tête (déplacement max. 4 à 16 mm dans la zone de transition), sur les 4 LOD. **Plus de trou dans le sweat**
 (Kelvin et Lorenzo à 100 % compris), visages toujours distincts ; première personne : cou bouché, ombre complète.
 Limite : le cou reste celui d'Ada pour tous les mélanges (forme du cou non personnalisée).
+
+**Point 2 — coupe afro — cause trouvée, contournée (2026-11-30)**
+| Essai (jeu lancé depuis l'éditeur, autotest `-P3HairShots`) | Afro |
+|---|---|
+| Normal (Ada 100 %, sans mélange) | ❌ mèches projetées en lignes droites loin de la tête |
+| Simulation physique des cheveux coupée (`r.HairStrands.Simulation 0`) | ✅ correcte |
+| Simulation réinitialisée après chaque génération Mutable | ❌ |
+| Sans l'animation C++ de P6 (`-P6Off`) | ❌ (mèches qui tombent à la verticale) |
+| Simulation coupée composant par composant (`SetEnableSimulation(false)`) | ❌ (un composant Niagara de cheveux, créé par Mutable, continue) |
+| `r.HairStrands.Simulation=0` dans `Config/DefaultEngine.ini` du prototype | ✅ correcte, Ada **et** Kelvin 100 % |
+- **Cause** : la **simulation physique de la coiffure afro générée par Mutable** (passerelle cheveux-Mutable
+  `HairStrandsMutable`, expérimentale) : les racines des mèches ne restent pas attachées au crâne. **Ni le visage
+  mélangé, ni P6** n'y sont pour quelque chose ; les tresses (courtes) n'ont pas de simulation, donc pas de défaut.
+- Bug connu de la 5.8 : **non vérifié** (aucune recherche sur internet pendant cette session). Essai sur l'acteur
+  MetaHuman d'origine de la carte Showcase d'Epic : **non concluant** (il s'affiche sans coiffure, tête penchée).
+- **Contournement dans le prototype** : physique des cheveux coupée (les cheveux ne bougent pas avec le vent ni les
+  mouvements). À reprendre plus tard (nouvelle version du moteur, ou cheveux « cards » simulés autrement) →
+  **à ajouter comme condition dans l'ADR-0009** (décision du porteur).
+- **Conséquence** : la **phase M du 2026-11-30 est faussée** (environ la moitié des avatars avaient une afro qui
+  explosait) → à **refaire** avec la version empaquetée finale, plus une mesure sans cheveux « strands »
+  (`r.HairStrands.Strands 0`) pour isoler leur coût.
