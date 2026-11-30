@@ -677,3 +677,22 @@ priorité 2 pour inclure ses tests).
 la priorité 3. `E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe`. **Autotests réussis** : `-P3SelfTest`
 (P4 identique, bascule, marche / course, retour au menu) et `-P3FaceShots` (total 1,000). Procédure de retest :
 `docs/PROGRESS.md`, « Point de contrôle P ».
+
+## 14. Proposition de découpage du reste de l'étape 2 (2026-11-30, à valider par le porteur — rien n'est commencé)
+
+Hypothèse : l'ADR-0009 est accepté (MetaHuman + Mutable, mélange de visages sur une bibliothèque, compromis E en
+repli) et la règle R1 (ADR-0010) aussi. Chaque sous-étape suit les règles habituelles (plan validé avant code,
+tests, ADR si une techno change).
+
+| Sous-étape | Contenu | Livrable vérifiable | Dépend de |
+|---|---|---|---|
+| **2.2 — Format de l'avatar et noyau** | Contrat OpenAPI (avant le code) : description de l'avatar en texte (version du format, identifiant et version de l'objet Mutable, parts du mélange de visages, options par nom) ; stockage PostgreSQL rattaché au compte ; **validation côté serveur** (options connues, parts ≥ 0 et total = 100 %, taille max.) ; lecture / écriture par le client authentifié | Tests du noyau ; un avatar enregistré puis relu à l'identique (comme P4, mais via le noyau) | ADR-0009 |
+| **2.3 — Contenu avatar dans Eudoria** | Choix de l'emplacement du contenu MetaHuman / Mutable (LFS ou hors dépôt avec recette, comme les Megascans de la 1.7) ; objet Mutable « Eudoria » (bibliothèque de visages de départ, tenues, coiffures, peau) construit par **scripts Python** ; morphoses d'identité recalculées sans le cou ; extension de `NoBlueprintLogic` (R1, liste blanche) | Scripts rejouables ; test R1 vert ; taille LFS mesurée | 2.2 (format), ADR-0010 |
+| **2.4 — Avatar dans le client (C++)** | Acteur avatar (Mutable), classes d'animation C++ (repos / marche / course, regard, visage avec post-traitement d'Epic), chargement de l'avatar du compte au démarrage | Version empaquetée : je me connecte, mon avatar s'affiche | 2.2, 2.3 |
+| **2.5 — Éditeur d'avatar** | Écran de personnalisation (Widget Blueprints pour la mise en page seulement, ADR-0003), aperçu, mélange de visages à 100 %, sauvegarde par le noyau ; **dépend du chantier « Identité visuelle et ergonomie »** (retour 5 du point de contrôle P) | Validation de l'étape 2 : je personnalise, je me reconnecte depuis un autre poste, je retrouve exactement le même avatar | 2.4, identité visuelle |
+| **2.6 — Première personne et corps** | Vue à la première personne de l'ADR-0008 dans Eudoria (tête masquée, ombre, cou animé), marche / course ; **test au casque** (IK simulé puis réel) | Captures + essai du porteur au Quest 3 | 2.4 |
+| **2.7 — Performances et LOD** | Leviers retenus de la phase M (selon les mesures de la session du 2026-11-30), réglages par plateforme (PC, VR, mobile), mesure de validation du critère E3 | Rapport `docs/perf/` ; E3 atteint ou décision du porteur | 2.4 |
+
+**Points à trancher par le porteur avant 2.2** : acceptation de l'ADR-0009 et de l'ADR-0010 ; physique des cheveux
+(coupée dans le prototype, condition à ajouter) ; défaut du LOD le plus bas du visage (C4) ; où vivent les assets
+MetaHuman (LFS ou hors dépôt) ; ordre 2.5 / 2.6.
