@@ -59,8 +59,18 @@ d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (
   règle R1 dans l'**ADR-0010** (Proposé).
 
 ### Coûts mesurés (phase M, 16 Go, qualité Haute) — chiffres, sans conclusion
-Mesures en cours (session autonome n° 2) : `docs/perf/2026-11-30-2.1-leviers-16go.md`. La phase M du
-2026-11-30 (matin) est **faussée** (coiffure afro qui explosait) et ne doit pas servir.
+Détail : `docs/perf/2026-11-30-2.1-leviers-16go.md` (la phase M du matin, `…-avatars-16go.md`, est **faussée** par la
+coiffure afro qui explosait et ne doit pas servir). Physique des cheveux coupée (C7). Images/s médianes, plus bas
+segment (1 % les plus lents), parcours de la 1.7 :
+| Scénario | Images/s | 1 % les plus lentes | GPU / fil de rendu (ms) |
+|---|---|---|---|
+| 0 avatar | 126 | 82 | 5,8 / 7,7 |
+| 10 avatars, sans levier (2 passages) | 66 | 50 | 9,7 / 14,1 |
+| 10 avatars, biais de LOD 1 + animation moins fréquente au loin (2 passages) | 75 | 49 | 8,7 / 13,0 |
+| 10 avatars, + cheveux en cartes (1 passage) | 82 | 50 | 7,4 / 11,5 |
+| 10 avatars, sans aucun poil (1 passage) | 92 | 69 | 7,1 / 10,7 |
+Part des poils dans le coût de 10 avatars : ~2,5 ms GPU et ~3 ms de fil de rendu ; ce qui limite est le fil de
+rendu du processeur. Temps de génération Mutable : 54 à 110 ms par option (version empaquetée).
 
 ### Où vivront les assets (proposition, à trancher)
 Contenu MetaHuman / Mutable d'Epic **hors dépôt** avec recette et scripts de mise en place (comme les Megascans de
