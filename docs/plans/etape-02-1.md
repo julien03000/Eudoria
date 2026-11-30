@@ -628,3 +628,21 @@ Limite : le cou reste celui d'Ada pour tous les mélanges (forme du cou non pers
 - **Conséquence** : la **phase M du 2026-11-30 est faussée** (environ la moitié des avatars avaient une afro qui
   explosait) → à **refaire** avec la version empaquetée finale, plus une mesure sans cheveux « strands »
   (`r.HairStrands.Strands 0`) pour isoler leur coût.
+
+### 13.12 Session autonome n° 2 (2026-11-30, porteur absent ~4 h)
+**RAM** : 4,90 Go libres avant, 4,66 Go après (`wsl --shutdown`, `dotnet build-server shutdown`, Chrome fermé) ;
+**Roblox refuse la fermeture normale** (laissé ouvert) ; antivirus Avast (`aswidsagent`, 2,5 Go), Spotify et Riot non
+touchés (hors liste).
+
+**Point 4 — marche, course, mains — fait** : les animations de la 1.7 (mannequin UE5 : repos, marche et course dans
+les 4 directions) sont jouées sur le squelette MetaHuman du corps **sans reciblage**, en déclarant le squelette du
+mannequin « compatible » avec `metahuman_base_skel` (prototype). La classe C++ du corps (P6) mélange repos → marche →
+course selon la vitesse (marche 180 cm/s, course 450 cm/s avec **Maj**), choisit la direction selon la vitesse
+(avant / arrière / gauche / droite), joue les animations **sur place** (os racine bloqué : elles contiennent du
+« root motion »). La rotation artificielle des bras est supprimée : **la pose de repos donne des mains naturelles**.
+Tête qui suit le regard et IK (touche I, désactivé par défaut) inchangés. Captures (autotest) : marche et course vues
+de l'extérieur, repos mains détendues, première personne en marchant (jambe, main, ombre qui marche).
+« mode toggled twice … NO » : **défaut de l'autotest** (il forçait le mode sans passer par la bascule), pas du jeu ;
+autotest corrigé → « back to customization after the run: yes ».
+Limites : pas de transition entre directions (changement net), pieds qui peuvent glisser légèrement (vitesses de
+référence estimées), pas de saut.
