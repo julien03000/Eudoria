@@ -446,7 +446,7 @@
   cheveux longs sur visage mélangé, expressions en mouvement : non testés ; S5 relancé une fois (profil CSV verrouillé) ;
   conditions de la phase M légèrement différentes de la 1.7 (voir le fichier de résultats).
 
-#### 🎮 Point de contrôle P — comment retester la version empaquetée (version n° 4, corrections 1 à 4)
+#### 🎮 Point de contrôle P — comment retester la version empaquetée (version n° 5 : corrections 1 à 4, cheveux simulés, mode VR)
 Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 ```powershell
 & "E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe" -windowed -resx=1600 -resy=900
@@ -467,8 +467,34 @@ Lancer (fenêtre 1600 × 900 ; enlever `-windowed …` pour le plein écran) :
 Le temps de chaque génération s'affiche sous le menu et s'écrit dans `…\Saved\P3\generation_times.csv`.
 **À regarder** : (1) le mélange à 100 % (pousser une ligne au maximum) ; (2) la coupe afro ; (3) le cou et le sweat
 avec Kelvin ou Lorenzo à 100 % ; (4) la marche et la course à la première personne (regarder ses pieds) et la pose
-des mains au repos (Tab pour voir de l'extérieur). **Changement à connaître** : la physique des cheveux est coupée
-(contournement du point 2, cheveux immobiles).
+des mains au repos (Tab pour voir de l'extérieur). **Changement à connaître** : la physique des cheveux est **rétablie** (cause de l'afro trouvée :
+solveur « Cosserat Rods », remplacé par « Angular Springs »).
+
+#### 🥽 Test au casque (Meta Quest 3 par câble) — à faire ensemble (version empaquetée n° 5, rien à installer)
+**Avant** : Meta Horizon Link est déjà installé et c'est le **runtime OpenXR actif** du PC (vérifié dans le registre).
+1. Brancher le Quest 3 au PC avec le **câble USB-C** (Link) ; lancer **Meta Horizon Link** sur le PC.
+2. Dans le casque : Paramètres rapides → **Quest Link** → Lancer. Attendre l'environnement Link.
+3. Sur le PC (PowerShell) :
+```powershell
+& "E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe" -vr
+```
+4. Se tenir debout au milieu de l'espace de jeu, regarder devant soi, appuyer sur **B** (recentrer).
+
+| Commande (manettes Touch) | Effet |
+|---|---|
+| Stick gauche | marcher dans la direction du regard (Maj au clavier : courir) |
+| **Stick droit gauche / droite** | **rotation par crans de 45°** (aussi flèches ← → du clavier) |
+| **B** (ou touche C) | **recentrer la vue** |
+| Y (ou Tab) | personnalisation ↔ première personne |
+| X (ou I) | IK des cibles simulées (test P5, désactivé par défaut) |
+| Échap puis Alt+F4 (PC) | quitter |
+
+**À juger** : en baissant les yeux, son corps (tête invisible, cou, mains), les **mains qui suivent les manettes**
+(position seulement, pas encore la rotation des poignets), la tête et le cou qui suivent le casque, l'ombre, le
+confort (rotation par crans, marche au stick). **Limites connues** : les yeux de l'avatar sont placés à la hauteur du
+casque, donc les pieds peuvent flotter ou s'enfoncer si ta taille diffère de celle de l'avatar ; pas de jambes animées
+par le casque (seulement repos / marche). Sans casque branché, `-vr` affiche « aucun casque connecté » dans le journal
+et le jeu continue à l'écran (vérifié).
 
 - **Point de contrôle P (2026-11-30, porteur)** — détail : plan § 13.11. À corriger : (1) mélange de visages qui
   dépasse 100 % ; (2) coupe afro cassée + part des cheveux strands dans le coût ; (3) cou qui réapparaît quand le
