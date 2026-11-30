@@ -599,3 +599,11 @@ intermédiaires cohérents. (Testé en jeu lancé depuis l'éditeur ; nouvelle v
 **Correction d'un diagnostic de la session autonome** : le « trou dans le sweat » n'est **pas** un défaut de l'exemple
 d'Epic. Il n'apparaît qu'avec Kelvin et Lorenzo (cou plus large) : c'est la **peau du cou morphosé qui traverse le
 haut** → relève du point 3 (condition C1).
+
+**Point 3 — cou (condition C1) — fait (2026-11-30)** : les 3 morphoses d'identité sont **recalculées sans le cou**
+(`Scripts/p3_morphs_v2.py`) : pour chaque sommet, la morphose est multipliée par (1 − poids de peau sur les os du cou,
+du dos et des clavicules : `neck_01/02`, `spine_*`, `clavicle_*`…), et le visage cible est **recalé sur les sommets
+purement « cou »** (148 au LOD0) au lieu du centre du visage. Résultat : sommets du cou immobiles, transition douce
+vers la tête (déplacement max. 4 à 16 mm dans la zone de transition), sur les 4 LOD. **Plus de trou dans le sweat**
+(Kelvin et Lorenzo à 100 % compris), visages toujours distincts ; première personne : cou bouché, ombre complète.
+Limite : le cou reste celui d'Ada pour tous les mélanges (forme du cou non personnalisée).
