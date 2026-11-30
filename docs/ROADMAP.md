@@ -238,3 +238,6 @@ Chantiers qui ne sont pas une étape à eux seuls ; on les ouvre quand leurs pr�
   - **Prérequis :** identité visuelle définie.
   - **À reconsidérer au plus tard avec l'éditeur d'avatar (étape 2) :** Widget Blueprints pour la mise en page, comme
     prévu par l'ADR-0003 (aujourd'hui, les écrans sont construits en C++ : décision 1 du plan 1.5).
+  - **Retour du porteur au point de contrôle P de la 2.1 (2026-11-30) :** dans le prototype d'avatar, **commandes peu
+    claires et interface peu belle** (menu de personnalisation dessiné en texte, touches clavier) : l'éditeur d'avatar
+    définitif devra en tenir compte.

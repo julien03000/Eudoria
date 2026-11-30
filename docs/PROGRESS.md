@@ -2,7 +2,7 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-29 (2.1 : session autonome — P3 à P6 faits, version empaquetée prête, phase M faite → point de contrôle P)
+**Dernière mise à jour :** 2026-11-29 (2.1 : point de contrôle P fait par le porteur → 4 corrections du prototype en cours)
 **Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **phase P : P1 à P6 faits (P5 sans casque) ; phase M faite (16 Go) ; point de contrôle P à faire par le porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
@@ -467,12 +467,16 @@ Le temps de chaque génération s'affiche sous le menu et s'écrit dans `…\Sav
 À regarder : le mélange de visages (Ada de base + Vivian / Kelvin / Lorenzo), la bascule, la vue de son corps, le
 trou dans le sweat (défaut de l'exemple d'Epic, connu). Les cheveux du visage mélangé restent ceux de l'exemple.
 
+- **Point de contrôle P (2026-11-30, porteur)** — détail : plan § 13.11. À corriger : (1) mélange de visages qui
+  dépasse 100 % ; (2) coupe afro cassée + part des cheveux strands dans le coût ; (3) cou qui réapparaît quand le
+  visage change (condition C1 de l'ADR-0009) ; (4) jambes immobiles à la première personne (reprendre la marche et la
+  course de la 1.7) et mains peu naturelles sans IK. Pour plus tard : (5) commandes et interface → ROADMAP, chantier
+  « Identité visuelle et ergonomie ».
+
 **Prochaine étape exacte**
-1. **Porteur** : point de contrôle P avec la version ci-dessus (personnalisation, mélange de visages, Tab, première
-   personne, F5/F9, I) ; lire les chiffres de la phase M.
-2. **Ensemble** : test au casque Meta Quest 3 (P5, IK) ; tirer les conclusions de la phase M ; trancher la règle des
-   Animation Blueprints (plan § 8.2 : P6 va dans le sens de R1) ; compléter puis accepter l'ADR-0009 (conditions C1–C6).
-3. **Claude, ensuite** : bilan de la 2.1 et proposition de découpage du reste de l'étape 2.
+1. **Claude** : corrections dans l'ordre 1 → 3 → 2 → 4 (plan § 13.11), nouvelle version empaquetée, captures.
+2. **Porteur** : nouvel essai de la version corrigée ; test au casque (P5) ensemble.
+3. **Ensemble** : conclusions de la phase M, règle des Animation Blueprints (plan § 8.2), ADR-0009.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

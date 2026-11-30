@@ -567,3 +567,23 @@ point de contrôle P, phase M faite à 16 Go. Rien n'a été téléchargé, inst
 Fichiers du prototype modifiés (hors dépôt, copies d'origine dans `%TEMP%` de la session) : visage
 `SKM_MH_Female_FaceMesh` (3 morphoses), objet `CO_MH_Female` (morphoses temps réel), `Config/DefaultEngine.ini`
 (carte de départ), `Config/DefaultGame.ini` (liste de cuisson), `Config/DefaultEditorPerProjectUserSettings.ini`.
+
+### 13.11 Point de contrôle P — retours du porteur (2026-11-30)
+Le porteur a testé la version empaquetée. **À corriger dans le prototype** :
+1. **Mélange de visages** : les curseurs s'additionnaient sans limite (tout à 100 % = tête énorme, comme à 300 %).
+   Le mélange doit **toujours totaliser 100 %** : part d'Ada = 100 % moins la somme des autres ; monter un curseur
+   réduit les autres. Puis captures de **mélanges à 3 visages** pour vérifier.
+2. **Coupe afro complètement cassée à l'écran** : trouver la cause (coiffure « strands » expérimentale dans Mutable,
+   bug connu 5.8, visage mélangé ou défaut de l'exemple) ; mesurer **la part des cheveux strands dans le coût des
+   avatars** (phase M).
+3. **Cou** : le problème réapparaît quand on modifie le visage → traiter la **condition C1 de l'ADR-0009**.
+4. **Première personne** : les jambes ne bougent pas. Réutiliser les **animations de marche et de course de la 1.7**
+   (squelettes compatibles, reciblage si besoin) pour juger la vue de son corps en marchant. **Mains dans une pose
+   naturelle** quand l'IK est désactivé (aujourd'hui collées au corps de façon étrange) ; l'IK des cibles simulées
+   reste un test, sur la touche I, **désactivé par défaut** (c'est déjà le cas).
+
+**Pour plus tard (noté, non traité)** : 5. commandes peu claires et interface peu belle → chantier transverse
+« Identité visuelle et ergonomie » de la ROADMAP.
+
+**Ordre de travail proposé** : 1 (mélange à 100 %) → 3 (cou, lié à la morphose du visage) → 2 (diagnostic de la coupe
+afro + coût des strands, nouvelle mesure) → 4 (marche et course, le plus long : reciblage d'animations).
