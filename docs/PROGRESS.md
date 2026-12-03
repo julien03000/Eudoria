@@ -6,6 +6,24 @@
 **Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : plan ✅ validé, **en cours**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
+## ⏸️ Session du 2026-12-03 en pause (à la demande du porteur) — point de reprise
+**Fait** : décisions enregistrées ; vue VR corrigée, version n° 6 empaquetée (**à revérifier au casque**, procédure
+« Test au casque ») ; 2.2 : contrat 1.5.0, module Avatars, migration, catalogue généré, routes, 468 tests réussis
+(0 avertissement) ; plan 2.3 proposé (`docs/plans/etape-02-3.md`, décisions D1–D9).
+
+**Tests de mutation de la 2.2** : 31 sur 36 détectés ; témoin sans mutation réussi. **Reste à faire, dans l'ordre :**
+1. Deux mutations **non détectées** : n° 7 (visage de base mélangé avec lui-même : ajouter un test avec un catalogue où la
+   base figure aussi parmi les visages) ; n° 29 (`GET /me/avatar` sans autorisation : la route répond quand même 401 par
+   un second contrôle ; à confirmer, puis décider s'il faut un test).
+2. Trois mutations **qui ne compilent pas** (n° 12, 16, 24) : à réécrire puis rejouer, elles ne prouvent rien.
+3. Test « modèle à jour avec les migrations » pour le module Avatars (il existe pour Identité).
+4. Lancement réel (migration de la base locale, noyau, PUT puis GET) : **pas encore fait** ; mesures de taille et de temps.
+5. Bilan dans le plan 2.2 (écarts et résultats), statut « réalisée, en attente de validation du porteur ».
+6. Fin de session : résumé ici, commit, push, fermetures, extinction.
+
+**À signaler au porteur** : la mesure de durée de la 1.4 (2026-11-30) a laissé **environ 200 comptes de test** dans la
+base locale (`new…`, `warm…`, `known-…`), jamais signalés jusqu'ici ; rien n'a été supprimé.
+
 ## ✅ Décisions du porteur (2026-12-03)
 - **ADR-0009** (avatars) et **ADR-0010** (règle R1) : **acceptés** ; conditions ouvertes suivies en 2.3 à 2.7.
 - **Assets MetaHuman** : hors du dépôt, avec recette et script ; nos assets en LFS.
