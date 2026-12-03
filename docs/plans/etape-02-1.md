@@ -705,6 +705,13 @@ S3 sans aucun poil 92. **La limite est le fil de rendu du processeur**, pas le G
 Perte visuelle des leviers « cartes » et « biais de LOD » : `Saved\P3\P3_leviers_visuel.jpg` (cartes : très visible
 de près, invisible de loin ; biais de LOD 1–2 : minime).
 
+### 13.14 Session autonome n° 4 (2026-12-03) — vue vers le bas en VR
+Défaut reproduit avec un casque simulé (`-P8DownShots -P8FakeVR -P8OldVR`), puis corrigé ; cause et solution dans
+l'ADR-0008. Mesure « caméra devant la base du cou » à 0 / -30 / -60 / -85° : **avant** 6,2 / 5,6 / 5,8 / 6,2 cm ;
+**après** 13,2 / 16,6 / 16,5 / 16,8 cm (PC : 13,9 / 16,8 / 17,1 / 16,8 cm), version empaquetée n° 6. La vue PC n'est pas
+dégradée (mêmes captures, plan de coupe à 3 cm), autotest complet réussi. **Pas testé au casque.** Limite mesurée : si la
+tête tournait sur place, sans bouger (cas irréaliste), le corps remonterait de 16 cm à -85°.
+
 ### 13.13 Session autonome n° 3 (2026-11-30, soir, ~3 h)
 **Résumé de la session** : mode VR prêt (non testé au casque) ; **physique des cheveux réglée** (cause : solveur
 « Cosserat Rods » de l'afro de l'exemple) ; mesures « place publique » (25–30 avatars de 3 à 40 m : 53–56 i/s) et coût

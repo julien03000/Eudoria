@@ -47,5 +47,18 @@ L'identité et l'avatar sont au cœur de la vision : le joueur doit se sentir **
 - **Étape 4 (déplacements)** : les déplacements, la caméra et les animations sont conçus pour la première personne
   sur PC et en VR ; la synchronisation réseau (serveur qui fait autorité) porte aussi la pose de la tête et, en VR,
   des mains. La question du **confort en VR** est ouverte (voir ROADMAP, étape 4).
+- **Vue vers le bas en VR : cause et solution (essai au casque du porteur du 2026-12-03, prototype n° 6) — à reprendre
+  en 2.6.** *Défaut* : en regardant vers le bas, la caméra était dans le corps (intérieur du cou et du torse visible).
+  *Causes* : (1) le corps était placé à une **distance fixe** derrière le casque ; la caméra se trouvait à **6 cm** devant
+  la base du cou alors que les yeux de l'avatar en sont à **13–17 cm** selon l'inclinaison ; (2) le plan de coupe proche
+  d'Unreal vaut **10 cm** par défaut : la surface trop proche était coupée et laissait voir l'intérieur ; (3) tout près
+  de la verticale, l'angle de cap du casque n'a plus de sens et pouvait faire tourner le corps.
+  *Solution* : le corps est « suspendu » au casque **par la chaîne du cou de l'avatar** (`neck_01`, `neck_02`, `head`,
+  yeux : mêmes tiers de rotation que l'animation), longueurs mesurées sur l'avatar et lissées ; cou plié de **60° au
+  plus** (au-delà, une personne penche le buste, ce que l'avatar ne fait pas encore) ; cap du corps tiré du regard **et**
+  du haut de la tête ; plan de coupe proche à **3 cm**. Résultat : même vue qu'à l'écran du PC, vérifiée à 0°, -30°, -60°,
+  -85° et en marchant, avec un casque **simulé** ; **à confirmer au casque**.
+  *À faire en 2.6* : pencher le buste au-delà de 60° ; adapter l'avatar à la taille du joueur (les pieds peuvent flotter
+  de quelques centimètres).
 - **Hors de cette décision** : une vue à la troisième personne optionnelle (photo, éditeur d'avatar, spectateur)
   pourra être proposée plus tard par un nouvel ADR ; elle n'est pas prévue.

@@ -517,7 +517,7 @@ avec Kelvin ou Lorenzo à 100 % ; (4) la marche et la course à la première per
 des mains au repos (Tab pour voir de l'extérieur). **Changement à connaître** : la physique des cheveux est **rétablie** (cause de l'afro trouvée :
 solveur « Cosserat Rods », remplacé par « Angular Springs »).
 
-#### 🥽 Test au casque (Meta Quest 3 par câble) — à faire ensemble (version empaquetée n° 5, rien à installer)
+#### 🥽 Test au casque (Meta Quest 3 par câble) — à revérifier (version empaquetée n° 6, rien à installer)
 **Avant** : Meta Horizon Link est déjà installé et c'est le **runtime OpenXR actif** du PC (vérifié dans le registre).
 1. Brancher le Quest 3 au PC avec le **câble USB-C** (Link) ; lancer **Meta Horizon Link** sur le PC.
 2. Dans le casque : Paramètres rapides → **Quest Link** → Lancer. Attendre l'environnement Link.
@@ -536,7 +536,14 @@ solveur « Cosserat Rods », remplacé par « Angular Springs »).
 | X (ou I) | IK des cibles simulées (test P5, désactivé par défaut) |
 | Échap puis Alt+F4 (PC) | quitter |
 
-**À juger** : en baissant les yeux, son corps (tête invisible, cou, mains), les **mains qui suivent les manettes**
+**À revérifier en premier (correction du 2026-12-03)** : debout, après **B**, baisser la tête lentement : tout droit,
+à mi-chemin, vers les pieds, puis menton contre la poitrine. On doit voir le sweat, les bras et les pieds, **jamais
+l'intérieur** du cou ou du torse. Recommencer en tournant la tête à gauche et à droite, en se penchant, en marchant au
+stick, puis accroupi. Si l'intérieur réapparaît : noter la position de la tête (angle, penché ou non).
+Comparaison avant / après en images : `E:\Dev\Proto\AvatarEval\Saved\P3\vr_avant_apres.jpg` (ligne 1 : avant ; lignes 2
+et 3 : après, casque simulé ; ligne 4 : écran du PC).
+
+**À juger aussi** : en baissant les yeux, son corps (tête invisible, cou, mains), les **mains qui suivent les manettes**
 (position seulement, pas encore la rotation des poignets), la tête et le cou qui suivent le casque, l'ombre, le
 confort (rotation par crans, marche au stick). **Limites connues** : les yeux de l'avatar sont placés à la hauteur du
 casque, donc les pieds peuvent flotter ou s'enfoncer si ta taille diffère de celle de l'avatar ; pas de jambes animées
