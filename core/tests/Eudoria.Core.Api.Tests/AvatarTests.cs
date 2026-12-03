@@ -5,6 +5,8 @@ using System.Text.Json.Nodes;
 using Eudoria.Core.Api.Tests.Infrastructure;
 using Eudoria.Core.Avatars.Catalogs;
 using Eudoria.Core.Avatars.Persistence;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -284,6 +286,32 @@ public sealed class AvatarTests(PostgresFixture database)
             using HttpResponseMessage response = await routes[other]("192.0.2.1");
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         }
+    }
+
+    /// <summary>The handlers also answer 401 without an account: this one checks the first barrier on its own.</summary>
+    [Fact]
+    public async Task EveryAvatarRoute_RequiresAuthorization()
+    {
+        await using CoreApiFactory factory = new(database.ConnectionString);
+
+        RouteEndpoint[] routes =
+        [
+            .. factory.Services.GetRequiredService<EndpointDataSource>().Endpoints.OfType<RouteEndpoint>()
+                .Where(route => route.RoutePattern.RawText!.Contains("avatar", StringComparison.Ordinal)),
+        ];
+
+        Assert.Equal(3, routes.Length);
+        Assert.All(routes, route => Assert.NotNull(route.Metadata.GetMetadata<IAuthorizeData>()));
+    }
+
+    [Fact]
+    public async Task Model_HasNoChangeWithoutAMigration()
+    {
+        await using AvatarsDbContext avatars = database.CreateAvatarsDbContext();
+
+        Assert.False(avatars.Database.HasPendingModelChanges(),
+            "The Avatars model changed without a migration: run 'dotnet ef migrations add <Name> --project core/src/Eudoria.Core.Avatars --output-dir Persistence/Migrations'.");
+        Assert.Empty(await avatars.Database.GetPendingMigrationsAsync(Cancellation));
     }
 
     // ---------- Helpers (also used by the contract tests) ----------

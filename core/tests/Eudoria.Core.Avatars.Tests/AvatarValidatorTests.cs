@@ -85,6 +85,19 @@ public sealed class AvatarValidatorTests
     }
 
     [Fact]
+    public void ABaseThatIsAlsoAFace_MayBeMixedIntoAnotherBase_ButNotIntoItself()
+    {
+        AvatarCatalogDefinition shared = AvatarCatalogDefinition.Load(Encoding.UTF8.GetBytes(
+            Encoding.UTF8.GetString(Catalog.Json)
+                .Replace("\"bases\": [\"ada\"]", "\"bases\": [\"ada\", \"kelvin\"]", StringComparison.Ordinal)));
+
+        Assert.NotNull(Validate(WithMix("\"kelvin\":0.1"), shared).Avatar);
+        AssertErrors(
+            Validate(WithMix("\"kelvin\":0.1").Replace("\"base\":\"ada\"", "\"base\":\"kelvin\"", StringComparison.Ordinal), shared),
+            ("face.mix", "face_unknown"));
+    }
+
+    [Fact]
     public void EveryFaceOfTheCatalog_MayBeUsed() =>
         Assert.NotNull(Validate(WithMix("\"kelvin\":0.1,\"lorenzo\":0.1,\"vivian\":0.1")).Avatar);
 
