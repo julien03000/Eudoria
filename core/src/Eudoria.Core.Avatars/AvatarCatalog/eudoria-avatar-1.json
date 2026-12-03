@@ -1,0 +1,21 @@
+{
+  "id": "eudoria-avatar-1",
+  "formatVersion": 1,
+  "face": {
+    "bases": ["ada"],
+    "faces": ["kelvin", "lorenzo", "vivian"],
+    "maxMix": 3
+  },
+  "options": {
+    "hair": ["afro", "cornrows"],
+    "shirt": ["off", "on"],
+    "shoes": ["off", "on"],
+    "trousers": ["off", "on"]
+  },
+  "defaultAvatar": {
+    "formatVersion": 1,
+    "catalog": "eudoria-avatar-1",
+    "face": { "base": "ada", "mix": {} },
+    "options": { "hair": "cornrows", "shirt": "on", "shoes": "on", "trousers": "on" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "eudoria-avatar-1",
+  "formatVersion": 1,
+  "customizableObject": "/Game/Showcase/COs/MetaHuman/CO_MH_Female.CO_MH_Female",
+  "face": {
+    "bases": [ { "id": "ada", "mutable": "Ada" } ],
+    "faces": [
+      { "id": "kelvin", "mutable": "ID_Kelvin" },
+      { "id": "lorenzo", "mutable": "ID_Lorenzo" },
+      { "id": "vivian", "mutable": "ID_Vivian" }
+    ],
+    "maxMix": 3
+  },
+  "options": [
+    { "id": "hair", "mutable": "Hair", "values": [ { "id": "afro", "mutable": "Afro" }, { "id": "cornrows", "mutable": "CornRows" } ], "default": "cornrows" },
+    { "id": "shirt", "mutable": "Shirt", "values": [ { "id": "off", "mutable": "OFF" }, { "id": "on", "mutable": "ON" } ], "default": "on" },
+    { "id": "shoes", "mutable": "Shoes", "values": [ { "id": "off", "mutable": "OFF" }, { "id": "on", "mutable": "ON" } ], "default": "on" },
+    { "id": "trousers", "mutable": "Trousers", "values": [ { "id": "off", "mutable": "OFF" }, { "id": "on", "mutable": "ON" } ], "default": "on" }
+  ],
+  "defaultBase": "ada"
+}
