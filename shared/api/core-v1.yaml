@@ -1,7 +1,7 @@
 openapi: 3.1.1
 info:
   title: EUDORIA Core — Public API
-  version: 1.4.0
+  version: 1.5.0
   description: |
     Public API of the EUDORIA core (clients). Contract-first: this file is written
     before the code and the core is tested against it (ADR-0001).
@@ -34,6 +34,23 @@ tags:
       when the current time is more than 15 seconds past exp, or iat more than 15 seconds in the
       future; single use: the world remembers every accepted jti until exp + 15 s and refuses it
       again. The ticket is never written to a log, and never put in a connection URL.
+  - name: avatars
+    description: |
+      The avatar of an account (sub-step 2.2, ADR-0009): a small text that describes it, never
+      images or meshes. The core checks it against a catalog (the list of faces and options that
+      exist) and stores it in one canonical form, so that it is always read back identically.
+
+      Rules of an avatar, checked by the core:
+      - formatVersion is 1; catalog is the current catalog;
+      - face.base is one of the catalog's bases; face.mix gives the share of other faces of the
+        catalog (not the base). Each share is between 0 and 1, rounded to 3 decimals; shares of 0
+        are dropped; at most maxMix faces remain; their total is at most 1 (tolerance 0.0005 for
+        floating-point clients). The base gets the rest: 1 - total;
+      - options gives one allowed value for every option of the catalog, and nothing else.
+
+      Canonical form: the properties in the order of the schema, the keys of face.mix and options
+      sorted, shares without trailing zeros. If rounding makes the total exceed 1, the excess is
+      taken from the largest share (the first one in key order when equal).
   - name: auth
     description: |
       Sessions: login, token renewal, logout. The access token is a JWT signed with ES256,
@@ -326,6 +343,150 @@ paths:
             WWW-Authenticate:
               schema:
                 type: string
+  /me/avatar:
+    get:
+      tags: [avatars]
+      operationId: getMyAvatar
+      summary: Returns the caller's avatar, or the default avatar if none was ever saved.
+      description: |
+        An avatar saved with an older catalog is returned as it was saved; compare its catalog
+        with currentCatalog.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The caller's avatar. updatedAt is absent for the default avatar.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyAvatar'
+              example:
+                avatar:
+                  formatVersion: 1
+                  catalog: eudoria-avatar-1
+                  face: { base: ada, mix: { kelvin: 0.3, vivian: 0.3 } }
+                  options: { hair: afro, shirt: 'on', shoes: 'on', trousers: 'on' }
+                currentCatalog: eudoria-avatar-1
+                updatedAt: '2026-12-03T22:30:00+00:00'
+        '401':
+          description: Missing, expired, malformed, forged or revoked access token. No body.
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+    put:
+      tags: [avatars]
+      operationId: replaceMyAvatar
+      summary: Replaces the caller's avatar.
+      description: |
+        The whole avatar is replaced (one avatar per account, no history). The body is at most
+        4 KiB. The answer contains the avatar as stored (canonical form).
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Avatar'
+            example:
+              formatVersion: 1
+              catalog: eudoria-avatar-1
+              face: { base: ada, mix: { vivian: 0.3, kelvin: 0.3 } }
+              options: { hair: afro, shirt: 'on', shoes: 'on', trousers: 'on' }
+      responses:
+        '200':
+          description: The avatar as stored.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyAvatar'
+              example:
+                avatar:
+                  formatVersion: 1
+                  catalog: eudoria-avatar-1
+                  face: { base: ada, mix: { kelvin: 0.3, vivian: 0.3 } }
+                  options: { hair: afro, shirt: 'on', shoes: 'on', trousers: 'on' }
+                currentCatalog: eudoria-avatar-1
+                updatedAt: '2026-12-03T22:30:00+00:00'
+        '400':
+          description: The body is unreadable, or the avatar breaks a rule. Every broken rule is listed.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: about:blank
+                title: Bad Request
+                status: 400
+                errors:
+                  - field: face.mix
+                    code: face_total_exceeded
+        '409':
+          description: The avatar was made with a catalog that is no longer the current one.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: about:blank
+                title: Conflict
+                status: 409
+                errors:
+                  - field: catalog
+                    code: catalog_obsolete
+        '401':
+          description: Missing, expired, malformed, forged or revoked access token. No body.
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /avatar-catalogs/{catalogId}:
+    get:
+      tags: [avatars]
+      operationId: getAvatarCatalog
+      summary: Returns a catalog (faces, options, default avatar), to build an avatar editor.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: catalogId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: eudoria-avatar-1
+      responses:
+        '200':
+          description: The catalog. A published catalog never changes; a new one gets a new identifier.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AvatarCatalog'
+        '404':
+          description: No such catalog.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: about:blank
+                title: Not Found
+                status: 404
+                errors:
+                  - field: catalogId
+                    code: catalog_unknown
+        '401':
+          description: Missing, expired, malformed, forged or revoked access token. No body.
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
   /me/password:
     post:
       tags: [accounts]
@@ -719,6 +880,83 @@ components:
         createdAt:
           type: string
           format: date-time
+    Avatar:
+      type: object
+      description: An avatar (rules in the "avatars" tag). Identifiers are stable and in lower case.
+      additionalProperties: false
+      required: [formatVersion, catalog, face, options]
+      properties:
+        formatVersion:
+          type: integer
+          description: Version of this format; 1.
+        catalog:
+          type: string
+        face:
+          type: object
+          additionalProperties: false
+          required: [base, mix]
+          properties:
+            base:
+              type: string
+            mix:
+              type: object
+              description: Share of each mixed face (0 to 1).
+              additionalProperties:
+                type: number
+                minimum: 0
+                maximum: 1
+        options:
+          type: object
+          additionalProperties:
+            type: string
+    MyAvatar:
+      type: object
+      additionalProperties: false
+      required: [avatar, currentCatalog]
+      properties:
+        avatar:
+          $ref: '#/components/schemas/Avatar'
+        currentCatalog:
+          type: string
+          description: The catalog a new avatar must be made with.
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last save; absent for the default avatar (never saved).
+    AvatarCatalog:
+      type: object
+      additionalProperties: false
+      required: [id, formatVersion, face, options, defaultAvatar]
+      properties:
+        id:
+          type: string
+        formatVersion:
+          type: integer
+        face:
+          type: object
+          additionalProperties: false
+          required: [bases, faces, maxMix]
+          properties:
+            bases:
+              type: array
+              items:
+                type: string
+            faces:
+              type: array
+              description: Faces that may appear in face.mix.
+              items:
+                type: string
+            maxMix:
+              type: integer
+        options:
+          type: object
+          description: The allowed values of each option.
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        defaultAvatar:
+          $ref: '#/components/schemas/Avatar'
     Problem:
       type: object
       description: RFC 9457 problem details, with one machine-readable code per error.
@@ -742,7 +980,8 @@ components:
       properties:
         field:
           type: string
-          enum: [body, request, email, pseudo, password, credentials, refreshToken, currentPassword, newPassword, worldId]
+          enum: [body, request, email, pseudo, password, credentials, refreshToken, currentPassword, newPassword, worldId,
+                 formatVersion, catalog, catalogId, face.base, face.mix, options]
           description: |
             'body' when the request as a whole is unreadable (not JSON, unknown or duplicate property,
             wrong type, too large); 'request' for the limits (too_many_attempts, server_busy);
@@ -770,6 +1009,17 @@ components:
             - server_busy
             - world_id_invalid
             - world_unknown
+            - format_version_unsupported
+            - catalog_unknown
+            - catalog_obsolete
+            - face_base_unknown
+            - face_unknown
+            - face_share_invalid
+            - face_too_many
+            - face_total_exceeded
+            - option_unknown
+            - option_value_unknown
+            - option_missing
     HealthStatus:
       type: object
       additionalProperties: false
