@@ -9,6 +9,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Eudoria.Core.Avatars\Eudoria.Core.Avatars.csproj" />
     <ProjectReference Include="..\Eudoria.Core.Identity\Eudoria.Core.Identity.csproj" />
   </ItemGroup>
 

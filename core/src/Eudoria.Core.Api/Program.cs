@@ -1,11 +1,13 @@
 using Eudoria.Core.Api.Database;
 using Eudoria.Core.Api.Health;
+using Eudoria.Core.Avatars;
 using Eudoria.Core.Identity;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddCoreDatabase();
 builder.Services.AddIdentityModule();
+builder.Services.AddAvatarsModule();
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseHealthCheck>("database", tags: [HealthEndpoints.ReadinessTag]);
 
@@ -22,6 +24,7 @@ app.UseAuthorization();
 RouteGroupBuilder v1 = app.MapGroup("/v1");
 v1.MapHealthEndpoints();
 v1.MapIdentityEndpoints();
+v1.MapAvatarsEndpoints();
 
 app.Run();
 
