@@ -2,27 +2,26 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-12-03 (session autonome n° 4)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : plan ✅ validé, **en cours**
+**Dernière mise à jour :** 2026-12-04 (session autonome n° 4)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : plan ✅ validé, **réalisée, en attente de validation du porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
-## ⏸️ Session du 2026-12-03 en pause (à la demande du porteur) — point de reprise
-**Fait** : décisions enregistrées ; vue VR corrigée, version n° 6 empaquetée (**à revérifier au casque**, procédure
-« Test au casque ») ; 2.2 : contrat 1.5.0, module Avatars, migration, catalogue généré, routes, 468 tests réussis
-(0 avertissement) ; plan 2.3 proposé (`docs/plans/etape-02-3.md`, décisions D1–D9).
+## 🏁 Session autonome n° 4 (2026-12-03 → 04) — résumé
+**Fait** : décisions enregistrées ; vue VR corrigée (version n° 6) ; **sous-étape 2.2 réalisée** (471 tests réussis,
+37 mutations sur 37 détectées, lancement réel réussi ; bilan : `docs/plans/etape-02-2.md` § 10) ; plan 2.3 proposé.
 
-**Tests de mutation de la 2.2** : 31 sur 36 détectés ; témoin sans mutation réussi. **Reste à faire, dans l'ordre :**
-1. Deux mutations **non détectées** : n° 7 (visage de base mélangé avec lui-même : ajouter un test avec un catalogue où la
-   base figure aussi parmi les visages) ; n° 29 (`GET /me/avatar` sans autorisation : la route répond quand même 401 par
-   un second contrôle ; à confirmer, puis décider s'il faut un test).
-2. Trois mutations **qui ne compilent pas** (n° 12, 16, 24) : à réécrire puis rejouer, elles ne prouvent rien.
-3. Test « modèle à jour avec les migrations » pour le module Avatars (il existe pour Identité).
-4. Lancement réel (migration de la base locale, noyau, PUT puis GET) : **pas encore fait** ; mesures de taille et de temps.
-5. Bilan dans le plan 2.2 (écarts et résultats), statut « réalisée, en attente de validation du porteur ».
-6. Fin de session : résumé ici, commit, push, fermetures, extinction.
+**À tester en premier (porteur)** : la version n° 6 **au casque** (procédure « Test au casque ») ; la correction n'a été
+vérifiée qu'en mode VR simulé.
 
-**À signaler au porteur** : la mesure de durée de la 1.4 (2026-11-30) a laissé **environ 200 comptes de test** dans la
-base locale (`new…`, `warm…`, `known-…`), jamais signalés jusqu'ici ; rien n'a été supprimé.
+**À décider (porteur)** :
+1. Valider la 2.2.
+2. Plan 2.3 (`docs/plans/etape-02-3.md`) : décisions D1 à D9 ; D4 demande une connexion à ton compte Epic.
+3. Comptes de test de la base locale : environ 200 laissés par la mesure de la 1.4 du 2026-11-30 (`new…`, `warm…`,
+   `known-…`), jamais signalés avant cette session, et un de la 2.2 (`real22…`). Rien n'a été supprimé.
+4. Projet commun pour le code partagé entre modules du noyau (bilan 2.2, point 8) : pas urgent.
+5. Toujours en attente : mesures de durée de la 1.4 (D6) ; critère E3 et leviers (D3).
+
+**Prochaine étape exacte** : test au casque et décisions ci-dessus ; ensuite seulement, sous-étape 2.3 (pas commencée).
 
 ## ✅ Décisions du porteur (2026-12-03)
 - **ADR-0009** (avatars) et **ADR-0010** (règle R1) : **acceptés** ; conditions ouvertes suivies en 2.3 à 2.7.
@@ -575,8 +574,8 @@ et le jeu continue à l'écran (vérifié).
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Claude (session du 2026-12-03)** : corriger la vue en VR du prototype (version n° 6), puis sous-étape 2.2.
-2. **Porteur** : revérifier au casque, puis valider la 2.2.
+1. **Porteur** : revérifier au casque (version n° 6), valider la 2.2, décider D1 à D9 du plan 2.3.
+2. **Claude** : sous-étape 2.3, une fois son plan validé.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

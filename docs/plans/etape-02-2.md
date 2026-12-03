@@ -1,6 +1,7 @@
 # Plan — Sous-étape 2.2 : format de l'avatar et noyau
 
-- **Statut :** **Validé par le porteur le 2026-12-03, avec les recommandations Q1 à Q6** (proposé le 2026-11-30).
+- **Statut :** **réalisée le 2026-12-04, en attente de validation du porteur** (plan validé le 2026-12-03, avec les
+  recommandations Q1 à Q6 ; bilan au § 10).
 - **Branche :** `etape-02-avatars` (sous-étape de l'étape 2).
 - **Liée à :** ADR-0001 (noyau, contrats OpenAPI écrits avant le code), ADR-0002 (PostgreSQL, migrations), ADR-0009 ;
   plan 2.1 § 14 (découpage proposé) ; prototype P4 (configuration en texte rechargée à l'identique).
@@ -96,3 +97,42 @@ Erreurs au format existant du contrat (`{"field", "code"}`) ; limitation de déb
 6. `docs(architecture): describe the avatar module` (+ `PROGRESS.md`)
 
 « OK » du porteur reçu le 2026-12-03.
+
+## 10. Bilan : écarts et résultats (2026-12-04)
+
+### Ce qui marche, vérifié
+| Vérification | Résultat |
+|---|---|
+| Tests du noyau | **471 sur 471** réussis, **0 avertissement**, format du code vérifié |
+| Tests de mutation (on abîme le code exprès) | **37 sur 37** détectés ; le code intact passe les mêmes tests |
+| Migration de la base locale | appliquée (schéma `avatars`) |
+| Lancement réel (noyau + base, HTTPS) | avatar par défaut, enregistrement, relecture **identique octet pour octet** depuis une autre session |
+| Refus réels | total > 100 %, option inconnue, catalogue inconnu, texte illisible, texte trop gros → **400** ; l'avatar enregistré reste intact |
+| Sans jeton / catalogue inexistant / trop d'envois | **401** / **404** / **429** |
+| Taille d'un avatar stocké | **276 octets** (352 avec la ligne complète) ; réponse : 289 octets ; catalogue : 507 octets |
+| Temps sur ce poste | `PUT` : médiane **10,3 ms**, max 15,0 ms (25 envois) ; `GET` : médiane **9,0 ms**, max 14,9 ms (50 lectures) |
+
+Ces temps sont mesurés en local, un appel à la fois, avec **un seul** avatar en base : ils ne disent rien de la tenue en charge.
+
+Sur les 36 mutations d'origine, 31 étaient détectées. Deux passaient inaperçues (n° 7 et n° 29) : **deux tests ajoutés**.
+Trois ne compilaient pas (n° 12, 16, 24) : réécrites, puis détectées. Une 37e a été ajoutée, pour le test qui vérifie que la
+base suit le code.
+
+### Écarts et précisions par rapport au plan
+1. **Catalogue** : généré par `tools/avatars/build-avatar-catalog.ps1` depuis un fichier source tenu à la main, **pas encore
+   depuis l'objet Mutable** (la liste des options n'était pas lisible en chargeant l'objet sans l'éditeur). Reporté à la 2.3.
+2. `GET /me/avatar` : `updatedAt` absent tant que rien n'est enregistré ; le catalogue en vigueur s'appelle `currentCatalog`.
+3. `GET /avatar-catalogs/{id}` demande un jeton d'accès ; catalogue inexistant → 404.
+4. `PUT` : catalogue inconnu → 400 ; catalogue dépassé → 409. Toutes les options du catalogue sont obligatoires, et toutes
+   les règles non respectées sont listées d'un coup.
+5. **Arrondi** : tolérance de 0,0005 sur le total ; l'excédent dû à l'arrondi est retiré à la plus grande part ; les parts
+   nulles sont retirées.
+6. **`jsonb`** ne garde pas l'ordre des clés : l'identité octet pour octet vient de la réécriture canonique à la lecture.
+7. Pas de lien (clé étrangère) vers la table des comptes : le module ne dépend pas des tables d'Identité.
+8. **Code partagé avec Identité** : `ClientAddress.cs` est compilé dans les deux modules, et deux petits types d'erreur sont
+   recopiés. Un projet commun serait plus propre, mais c'est un choix d'architecture : **à décider par le porteur**.
+9. Le découpage des commits diffère un peu du § 9 ; une première série (`3271531`, `18c5d65`) regroupe routes et tests.
+
+### Reste ouvert
+- Comptes de test laissés en base locale : celui de ce lancement (`real22…@example.test`) et environ 200 de la mesure
+  de la 1.4. Rien n'a été supprimé : **décision du porteur**.
