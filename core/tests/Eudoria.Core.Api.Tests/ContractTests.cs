@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json.Nodes;
 using Eudoria.Core.Api.Tests.Infrastructure;
+using Eudoria.Core.Avatars.Documents;
 using Eudoria.Core.Identity.Accounts;
 using Eudoria.Core.Identity.Passwords;
 using Microsoft.AspNetCore.Routing;
@@ -29,6 +30,9 @@ public sealed class ContractTests(PostgresFixture database)
     private static readonly Dictionary<string, string> OneRefresh = new() { ["Identity:Throttling:Refresh:PermitLimit"] = "1" };
     private static readonly Dictionary<string, string> OneAccountRequest = new() { ["Identity:Throttling:Account:PermitLimit"] = "1" };
     private static readonly Dictionary<string, string> OneEntryTicket = new() { ["Identity:Throttling:EntryTicket:PermitLimit"] = "1" };
+    private static readonly Dictionary<string, string> OneAvatarRead = new() { ["Avatars:Throttling:Read:PermitLimit"] = "1" };
+    private static readonly Dictionary<string, string> OneAvatarWrite = new() { ["Avatars:Throttling:Write:PermitLimit"] = "1" };
+    private static readonly Dictionary<string, string> OneCatalogRead = new() { ["Avatars:Throttling:Catalog:PermitLimit"] = "1" };
     private static readonly Dictionary<string, string> OneKeysDownload = new() { ["Identity:Throttling:TicketKeys:PermitLimit"] = "1" };
 
     // One hashing slot, a short wait: a request gets 503 while a scenario holds the slot.
@@ -103,6 +107,39 @@ public sealed class ContractTests(PostgresFixture database)
         new("GET", "/me", HttpStatusCode.OK, DatabaseReachable: true, async (client, services) =>
             new(Body: null, BearerToken: await AccessTokenAsync(client))),
         new("GET", "/me", HttpStatusCode.Unauthorized, DatabaseReachable: true),
+        new("GET", "/me/avatar", HttpStatusCode.OK, DatabaseReachable: true, async (client, services) =>
+            new(Body: null, BearerToken: await AccessTokenAsync(client))),
+        new("GET", "/me/avatar", HttpStatusCode.Unauthorized, DatabaseReachable: true),
+        new("GET", "/me/avatar", HttpStatusCode.TooManyRequests, DatabaseReachable: true, async (client, services) =>
+        {
+            using HttpResponseMessage first = await client.GetAsync(new Uri("/v1/me/avatar", UriKind.Relative), TestContext.Current.CancellationToken);
+            return new(Body: null);
+        }, OneAvatarRead),
+        new("PUT", "/me/avatar", HttpStatusCode.OK, DatabaseReachable: true, async (client, services) =>
+            new(AvatarTests.AvatarJson(), await AccessTokenAsync(client))),
+        new("PUT", "/me/avatar", HttpStatusCode.BadRequest, DatabaseReachable: true, async (client, services) =>
+            new(AvatarTests.AvatarJson(mix: "\"kelvin\":0.8,\"vivian\":0.7"), await AccessTokenAsync(client))),
+        new("PUT", "/me/avatar", HttpStatusCode.Unauthorized, DatabaseReachable: true, Json(() => AvatarTests.AvatarJson())),
+        new("PUT", "/me/avatar", HttpStatusCode.Conflict, DatabaseReachable: true, async (client, services) =>
+            new(AvatarTests.AvatarJson(catalog: AvatarTests.ObsoleteCatalog), await AccessTokenAsync(client)),
+            ConfigureServices: AvatarTests.WithObsoleteCatalog),
+        new("PUT", "/me/avatar", HttpStatusCode.TooManyRequests, DatabaseReachable: true, async (client, services) =>
+        {
+            string accessToken = await AccessTokenAsync(client);
+            using HttpResponseMessage first = await AvatarTests.PutAsync(client, accessToken, AvatarTests.AvatarJson());
+            return new(AvatarTests.AvatarJson(), accessToken);
+        }, OneAvatarWrite),
+        new("GET", "/avatar-catalogs/{catalogId}", HttpStatusCode.OK, DatabaseReachable: true, async (client, services) =>
+            new(Body: null, BearerToken: await AccessTokenAsync(client)), RequestPath: "/avatar-catalogs/eudoria-avatar-1"),
+        new("GET", "/avatar-catalogs/{catalogId}", HttpStatusCode.Unauthorized, DatabaseReachable: true,
+            RequestPath: "/avatar-catalogs/eudoria-avatar-1"),
+        new("GET", "/avatar-catalogs/{catalogId}", HttpStatusCode.NotFound, DatabaseReachable: true, async (client, services) =>
+            new(Body: null, BearerToken: await AccessTokenAsync(client)), RequestPath: "/avatar-catalogs/no-such-catalog"),
+        new("GET", "/avatar-catalogs/{catalogId}", HttpStatusCode.TooManyRequests, DatabaseReachable: true, async (client, services) =>
+        {
+            using HttpResponseMessage first = await client.GetAsync(new Uri("/v1/avatar-catalogs/eudoria-avatar-1", UriKind.Relative), TestContext.Current.CancellationToken);
+            return new(Body: null);
+        }, OneCatalogRead, RequestPath: "/avatar-catalogs/eudoria-avatar-1"),
         new("POST", "/me/password", HttpStatusCode.OK, DatabaseReachable: true, async (client, services) =>
             new(AccountSecurityTests.ChangePasswordJson(SessionTests.Password, AccountSecurityTests.NewPassword), await AccessTokenAsync(client))),
         new("POST", "/me/password", HttpStatusCode.BadRequest, DatabaseReachable: true, async (client, services) =>
@@ -209,7 +246,8 @@ public sealed class ContractTests(PostgresFixture database)
                 .Responses[((int)scenario.Status).ToString(System.Globalization.CultureInfo.InvariantCulture)];
 
             await using CoreApiFactory factory = new(
-                scenario.DatabaseReachable ? database.ConnectionString : CoreApiFactory.UnreachableDatabase, settings: scenario.Settings);
+                scenario.DatabaseReachable ? database.ConnectionString : CoreApiFactory.UnreachableDatabase,
+                configureServices: scenario.ConfigureServices, settings: scenario.Settings);
             using HttpClient client = factory.CreateClient();
             ScenarioRequest request = scenario.Prepare is null ? new(Body: null) : await scenario.Prepare(client, factory.Services);
 
@@ -270,7 +308,8 @@ public sealed class ContractTests(PostgresFixture database)
         Assert.Equal(AccountRules.PasswordMaxLength, fields["password"].MaxLength);
 
         IEnumerable<string> documentedCodes = contract.Components.Schemas["FieldError"].Properties!["code"].Enum!.Select(code => code!.GetValue<string>());
-        IEnumerable<string> codeConstants = typeof(AccountRules.ErrorCodes).GetFields().Select(field => (string)field.GetRawConstantValue()!);
+        IEnumerable<string> codeConstants = new[] { typeof(AccountRules.ErrorCodes), typeof(AvatarRules.ErrorCodes) }
+            .SelectMany(codes => codes.GetFields()).Select(field => (string)field.GetRawConstantValue()!).Distinct();
         Assert.Equal(documentedCodes.Order(StringComparer.Ordinal), codeConstants.Order(StringComparer.Ordinal));
     }
 
@@ -332,11 +371,13 @@ public sealed class ContractTests(PostgresFixture database)
     /// (register, log in...) or use its services. Null: no body and no token.</param>
     /// <param name="Settings">Core settings for this scenario (e.g. low limits), or null.</param>
     /// <param name="RequestPath">Concrete path sent (path parameters filled in) when <paramref name="Path"/> is a template.</param>
+    /// <param name="ConfigureServices">Services replaced for this scenario, or null.</param>
     private sealed record ContractScenario(
         string Method, string Path, HttpStatusCode Status, bool DatabaseReachable,
         Func<HttpClient, IServiceProvider, Task<ScenarioRequest>>? Prepare = null,
         IReadOnlyDictionary<string, string>? Settings = null,
-        string? RequestPath = null);
+        string? RequestPath = null,
+        Action<IServiceCollection>? ConfigureServices = null);
 
     /// <param name="Body">JSON request body, or null.</param>
     /// <param name="BearerToken">Access token sent in the Authorization header, or null.</param>

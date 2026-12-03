@@ -54,5 +54,33 @@ public sealed class SchemaValidatorTests
         Assert.Contains(SchemaValidator.Validate(JsonValue.Create(true), new OpenApiSchema { Type = JsonSchemaType.Boolean }),
             error => error.Contains("not supported", StringComparison.Ordinal));
 
+    [Theory]
+    [InlineData("0", null)]
+    [InlineData("0.5", null)]
+    [InlineData("1", null)]
+    [InlineData("-0.001", "less than 0")]
+    [InlineData("1.001", "more than 1")]
+    [InlineData("\"0.5\"", "expected a number")]
+    [InlineData("null", "expected a number")]
+    public void AMapOfNumbers_IsCheckedValueByValue(string value, string? expectedError)
+    {
+        OpenApiSchema map = new()
+        {
+            Type = JsonSchemaType.Object,
+            AdditionalProperties = new OpenApiSchema { Type = JsonSchemaType.Number, Minimum = "0", Maximum = "1" },
+        };
+
+        IReadOnlyList<string> errors = SchemaValidator.Validate(JsonNode.Parse($$"""{"a":{{value}}}"""), map);
+
+        if (expectedError is null)
+        {
+            Assert.Empty(errors);
+        }
+        else
+        {
+            Assert.Contains($"$.a: {expectedError}", Assert.Single(errors), StringComparison.Ordinal);
+        }
+    }
+
     private static IReadOnlyList<string> Validate(string json) => SchemaValidator.Validate(JsonNode.Parse(json), Schema);
 }

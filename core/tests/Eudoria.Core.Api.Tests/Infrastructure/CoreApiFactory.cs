@@ -44,6 +44,11 @@ public sealed class CoreApiFactory(
             builder.UseSetting($"Identity:Throttling:{route}:PermitLimit", "100000");
         }
 
+        foreach (string route in new[] { "Read", "Write", "Catalog" })
+        {
+            builder.UseSetting($"Avatars:Throttling:{route}:PermitLimit", "100000");
+        }
+
         foreach ((string key, string value) in settings ?? new Dictionary<string, string>())
         {
             builder.UseSetting(key, value);
