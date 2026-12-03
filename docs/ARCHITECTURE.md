@@ -167,15 +167,18 @@ Le détail interne de chaque dossier sera défini à l'étape qui le crée.
 - Hébergement des serveurs (Linux), déploiement, observabilité → avant toute mise en ligne publique.
 - Mécanisme de distribution du contenu des mondes (paquets par monde) → étape 6.
 
-## 8. Le noyau aujourd'hui (étape 1.6 A)
+## 8. Le noyau aujourd'hui (étape 2.2)
 
 ```
 global.json                      # SDK .NET 11 épinglé ; lanceur de tests Microsoft.Testing.Platform
 .editorconfig                    # style de code (lu par Visual Studio et `dotnet format`) ; migrations = code généré
 .config/dotnet-tools.json        # outil local dotnet-ef (version épinglée)
 .env.example                     # modèle des réglages locaux (.env, jamais commité)
-shared/api/core-v1.yaml          # contrat OpenAPI public v1 (1.4.0) — écrit AVANT le code
+shared/api/core-v1.yaml          # contrat OpenAPI public v1 (1.5.0) — écrit AVANT le code
 shared/test-vectors/entry-tickets/ # tickets signés + clés PUBLIQUES + verdict attendu : même verdict exigé de chaque vérificateur
+tools/avatars/
+├── avatar-catalog-source.json   # source du catalogue d'avatars : identifiants stables et noms Mutable
+└── build-avatar-catalog.ps1     # fabrique le catalogue du noyau à partir de cette source (-Check : vérifie seulement)
 tools/dev/
 ├── docker-compose.yml           # PostgreSQL 18.7, publié sur 127.0.0.1 uniquement
 ├── DotEnv.ps1                   # lecture de .env + chaîne de connexion et deux clés de signature en mémoire (partagés)
@@ -212,7 +215,14 @@ core/
 │   ├── Profile/                 # GET /v1/me (route protégée)
 │   ├── AccountSecurity/         # POST /v1/me/password, POST /v1/me/sessions/revoke-all (routes protégées)
 │   └── Persistence/             # EF Core : IdentityDbContext (schéma « identity »), configurations, Migrations/
+├── src/Eudoria.Core.Avatars/    # module Avatars (2.2) — seule partie publique : AvatarsModule
+│   ├── AvatarCatalog/           # catalogues publiés (fichiers générés, embarqués dans le programme)
+│   ├── Catalogs/                # lecture et contrôle des catalogues au démarrage ; catalogue en cours
+│   ├── Documents/               # lecture stricte d'un avatar, règles, forme canonique
+│   ├── Http/                    # GET/PUT /v1/me/avatar, GET /v1/avatar-catalogs/{id}, erreurs, limites de débit
+│   └── Persistence/             # EF Core : AvatarsDbContext (schéma « avatars »), Migrations/
 └── tests/
+    ├── Eudoria.Core.Avatars.Tests/   # unitaires : chaque règle d'un avatar, forme canonique, catalogues refusés
     ├── Eudoria.Core.Identity.Tests/  # unitaires : règles, NFKC, Argon2id, clé, JWT, jeton de renouvellement, liste de mots
     │                                 # de passe courants, compteurs d'échecs (horloge manuelle), clé client IPv6 /64
     ├── Eudoria.ThirdParty.WorldVerifier/       # TIERS SIMULÉ : vérifie un ticket comme le fera un serveur de monde,
@@ -226,6 +236,7 @@ core/
         ├── AccountSecurityTests.cs   # changement de mot de passe, « tout déconnecter », course avec un renouvellement
         ├── EntryTicketTests.cs       # tickets : émission, refus, clés publiées, séparation des jetons, et le tiers
         │                             # qui vérifie un vrai ticket (même UUID que /me)
+        ├── AvatarTests.cs            # avatar relu à l'identique, isolement entre comptes, 400/401/409/429, concurrence
         ├── ContractTests.cs          # le noyau respecte core-v1.yaml, dans les deux sens
         ├── SchemaValidatorTests.cs   # le validateur maison rejette bien ce qu'il prétend vérifier
         └── Infrastructure/           # noyau en mémoire (clé jetable, réglages et adresse client par test), PostgreSQL
@@ -271,6 +282,8 @@ core/
   changement de mot de passe et « tout déconnecter » 30/min. Adresse = IPv4, ou **préfixe /64** en IPv6 (un particulier
   dispose souvent d'un bloc /64 entier). (3) Au plus **4 hachages Argon2id simultanés** ; au-delà de 10 s d'attente,
   503 `server_busy`. Tous les seuils sont dans `appsettings.json` (`Identity:Throttling`).
+  Module Avatars : mêmes limites par adresse, réglées à part (`Avatars:Throttling` : lecture 60/min, écriture 30/min,
+  catalogue 60/min).
 - **Jeton d'accès :** JWT signé **ES256** (ECDSA P-256), 15 min, en-tête `alg`/`kid`/`typ` (`typ` =
   **`eudoria-access+jwt`** depuis la 1.6), revendications `sub` (UUID du compte), `iss` et `aud` = `eudoria-core`,
   `iat`, `exp`, `jti` — rien d'autre. Vérifié sans base de données : ES256 seul, **type `eudoria-access+jwt` seul**
@@ -308,6 +321,17 @@ core/
   `password_unchanged`) ; 401 `invalid_credentials` si l'actuel est faux, compté comme une connexion (par compte + adresse).
 - **Profil :** `GET /v1/me` (jeton d'accès obligatoire) → `id`, `pseudo`, `createdAt` (pas l'e-mail) ; sinon 401 avec
   `WWW-Authenticate: Bearer`.
+- **Avatar (`avatars.avatar`, 2.2) :** un avatar par compte, décrit par un petit texte JSON : `account_id` (clé ;
+  **pas** de clé étrangère, un module ne touche pas aux tables d'un autre), `format_version`, `catalog`, `document`
+  (jsonb), `updated_at`. Le compte vient **uniquement** du jeton d'accès vérifié. `PUT /v1/me/avatar` lit le texte
+  strictement (4 Kio au plus, champ inconnu ou répété refusé), le contrôle contre le **catalogue en cours**, le met
+  sous **forme canonique** (clés triées, parts arrondies à 3 décimales, total ≤ 1) puis l'enregistre en une requête
+  (`INSERT … ON CONFLICT DO UPDATE` : le dernier enregistrement gagne). PostgreSQL réordonne les clés d'un jsonb : la
+  forme canonique est réécrite à la lecture, donc **relu à l'identique, octet pour octet**. `GET /v1/me/avatar` rend
+  l'avatar, ou celui par défaut du catalogue (rien n'est écrit tant que le joueur n'a rien changé).
+- **Catalogue d'avatars :** liste des visages et options permis, fichier embarqué **généré par script**. Contrôlé au
+  démarrage : le noyau **refuse de démarrer** avec un catalogue incorrect. Un catalogue publié ne change plus ; un
+  nouveau reçoit un nouvel identifiant, et l'ancien est alors refusé en écriture (409) mais reste lisible.
 - **Configuration :** la chaîne de connexion vient de `ConnectionStrings:Core` (variable d'environnement
   `ConnectionStrings__Core`), la clé des jetons d'accès de `Identity:Tokens:SigningKey` et celle des tickets de
   `Identity:EntryTickets:SigningKey` (variables `Identity__Tokens__SigningKey` et `Identity__EntryTickets__SigningKey`,
