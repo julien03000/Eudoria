@@ -89,6 +89,12 @@ Validée le 2026-11-24 (ADR « Accepté » dans `docs/decisions/`) :
 - **Caméra et corps du joueur** (validé le 2026-11-27, décision du porteur) : **première personne sur PC comme en VR** ;
   le joueur voit son propre corps (tête masquée pour lui seul, ombre comprise) ; caméra attachée à la tête ; IK du corps
   entier en VR. La scène de test de la 1.7 reste à la troisième personne (mesure du rendu) — ADR-0008.
+- **Avatars** (validé le 2026-12-03) : **MetaHuman + Mutable**, générés dans le jeu ; visage = mélange de visages d'une
+  bibliothèque (parts totalisant 100 %), repli : visage choisi sans mélange (compromis E). Assets MetaHuman d'Epic
+  **hors du dépôt** (recette et script de mise en place, comme les Megascans) ; nos propres assets en LFS — ADR-0009.
+- **Animation Blueprints** (validé le 2026-12-03) : règle **R1** — logique d'animation en C++ ; un graphe ne fait
+  qu'assembler des poses ; assets d'Epic acceptés tels quels sur liste blanche (empreinte SHA-1) ; pas de Control Rig
+  écrit par nous — ADR-0010.
 
 ## Environnement
 - **Règle d'installation : tout sur E:.** Le disque C: n'a qu'environ 50 Go libres ; seuls les composants

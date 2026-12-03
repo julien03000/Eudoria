@@ -1,6 +1,6 @@
 # ADR-0010 — Animation Blueprints et Control Rig : règle R1 (précision de l'ADR-0003)
 
-- **Statut :** Proposé (rédigé le 2026-11-30 pendant une session autonome ; **décision du porteur à venir**)
+- **Statut :** **Accepté par le porteur le 2026-12-03 (option R1)** ; rédigé le 2026-11-30
 - **Date :** 2026-11-30
 - **Précise :** ADR-0003, règle de travail n° 2 (« pas de logique dans les graphes Blueprint ») et son point ouvert
   « Animation des avatars ».
@@ -30,7 +30,7 @@ Ce que le prototype de la 2.1 a montré (projet jetable `AvatarEval`, hors dép�
 
 ## Options
 
-- **R1 — « Graphe d'assemblage seulement » (recommandée)** : voir la décision proposée ci-dessous.
+- **R1 — « Graphe d'assemblage seulement » (retenue)** : voir la décision ci-dessous.
 - **R2 — Tout en C++, aucun graphe** : prouvé possible pour le corps (prototype), mais l'Animation Blueprint de
   post-traitement d'Epic reste indispensable pour le visage MetaHuman ; R2 obligerait à réécrire RigLogic côté
   visage ou à l'accepter quand même en exception (ce qui revient à R1). Coût de développement élevé pour un porteur
@@ -38,7 +38,7 @@ Ce que le prototype de la 2.1 a montré (projet jetable `AvatarEval`, hors dép�
 - **R3 — Graphes libres pour l'animation** : simple, mais la logique n'est plus relisible en texte ni testable, et
   contredit l'esprit de l'ADR-0003.
 
-## Décision proposée : R1
+## Décision : R1
 
 1. **Toute la logique d'animation est en C++** : une classe dérivée d'`UAnimInstance` (et de son proxy) calcule les
    variables (vitesse, direction, cibles d'IK, poids, regard…). Aucune logique dans un graphe d'événements.
@@ -54,7 +54,7 @@ Ce que le prototype de la 2.1 a montré (projet jetable `AvatarEval`, hors dép�
 4. **Control Rig écrits par nous** : interdits pour l'instant (pas de besoin identifié) ; à rediscuter par un nouvel
    ADR si l'IK du corps entier en VR (ADR-0008) l'exige.
 
-## Vérification automatique (extension proposée de `NoBlueprintLogic`)
+## Vérification automatique (extension de `NoBlueprintLogic`, à faire en 2.3)
 
 - **Liste blanche** dans un fichier texte versionné (ex. `unreal/Config/EudoriaBlueprintWhitelist.ini`) : chemin de
   chaque asset d'Epic accepté + **empreinte SHA-1 du fichier `.uasset`** au moment de l'import. Le test échoue si un

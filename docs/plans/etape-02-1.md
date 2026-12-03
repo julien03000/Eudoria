@@ -678,7 +678,7 @@ la priorité 3. `E:\Dev\Proto\AvatarEvalBuild\Windows\MutableSample.exe`. **Auto
 (P4 identique, bascule, marche / course, retour au menu) et `-P3FaceShots` (total 1,000). Procédure de retest :
 `docs/PROGRESS.md`, « Point de contrôle P ».
 
-## 14. Proposition de découpage du reste de l'étape 2 (2026-11-30, à valider par le porteur — rien n'est commencé)
+## 14. Proposition de découpage du reste de l'étape 2 (2026-11-30 ; **validé dans son principe par le porteur le 2026-12-03** ; ordre 2.5 / 2.6 décidé plus tard)
 
 Hypothèse : l'ADR-0009 est accepté (MetaHuman + Mutable, mélange de visages sur une bibliothèque, compromis E en
 repli) et la règle R1 (ADR-0010) aussi. Chaque sous-étape suit les règles habituelles (plan validé avant code,

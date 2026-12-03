@@ -2,11 +2,19 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-11-30 (2.1 : sessions autonomes n° 2 et 3 — évaluation terminée, décisions du porteur attendues)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **en attente : test au casque, décisions sur les ADR-0009 et ADR-0010**
+**Dernière mise à jour :** 2026-12-03 (session autonome n° 4)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : plan ✅ validé, **en cours**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
-## 🔶 Bilan de la sous-étape 2.1 — évaluation des avatars (2026-11-30) : à regarder et décider en premier
+## ✅ Décisions du porteur (2026-12-03)
+- **ADR-0009** (avatars) et **ADR-0010** (règle R1) : **acceptés** ; conditions ouvertes suivies en 2.3 à 2.7.
+- **Assets MetaHuman** : hors du dépôt, avec recette et script ; nos assets en LFS.
+- **Plan 2.2 validé** (Q1 à Q6 selon les recommandations) ; découpage 2.2–2.7 validé dans son principe ; ordre 2.5 / 2.6
+  plus tard.
+- **En attente** : mesures de durée de la 1.4 (D6) ; critère E3 et leviers (D3).
+- **Test au casque fait (2026-12-03)** : tout fonctionne, sauf la caméra **dans le corps** en regardant vers le bas.
+
+## 🔶 Bilan de la sous-étape 2.1 — évaluation des avatars (2026-11-30 ; décisions prises le 2026-12-03 ci-dessus)
 
 **En une phrase** : MetaHuman + Mutable fonctionne **dans le jeu** (personnalisation, mélange de visages à 100 %,
 première personne, marche / course, sauvegarde en texte), en version empaquetée ; avec 10 avatars, le critère E3
@@ -64,7 +72,7 @@ Lorenzo à 100 %, marche / course à la première personne (regarder ses pieds),
 
 | Sujet | Reporté à | Origine |
 |---|---|---|
-| Animation Blueprints / Control Rig : préciser la règle « aucune logique Blueprint » (condition de l'étape 2) | Étape 2 | ADR-0003, ADR-0008 |
+| ~~Animation Blueprints / Control Rig : préciser la règle~~ — **clos** (règle R1, ADR-0010, 2026-12-03) | Clos | ADR-0003, ADR-0008 |
 | Évaluation de MetaHuman : vue de son propre corps à la 1re personne, coût, IK du corps entier en VR, licence, taille LFS | Étape 2 | ROADMAP, ADR-0008 |
 | ~~Nom d'affichage libre distinct du pseudo~~ — **abandonné** (décision du porteur, 2026-11-28 : le nom affiché est le pseudo) | Clos | 1.2 |
 | Identité visuelle et ergonomie des écrans (contraste) ; Widget Blueprints pour la mise en page à reconsidérer | Chantier transverse, au plus tard étape 2 | 1.5 |
@@ -542,11 +550,8 @@ et le jeu continue à l'écran (vérifié).
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Porteur** : lire le bilan de la 2.1 (en tête de ce fichier), essayer la version empaquetée n° 5, puis décider
-   D1 à D7.
-2. **Ensemble** : test au casque Meta Quest 3 (procédure « Test au casque » ci-dessus).
-3. **Claude, après tes décisions** : ADR-0009 / ADR-0010 passés à « Accepté » (ou corrigés), CLAUDE.md (stack) et
-   ROADMAP mis à jour, puis plan de la 2.2 finalisé et attente de ton « OK ».
+1. **Claude (session du 2026-12-03)** : corriger la vue en VR du prototype (version n° 6), puis sous-étape 2.2.
+2. **Porteur** : revérifier au casque, puis valider la 2.2.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

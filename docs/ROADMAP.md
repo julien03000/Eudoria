@@ -141,6 +141,10 @@ les Animation Blueprints et Control Rig sont l'outil standard pour un avatar ré
 visage). La règle « aucune logique Blueprint » devra être précisée pour eux (ex. logique dans une classe C++
 `AnimInstance`, graphe d'animation autorisé), avec une **décision du porteur à l'étape 2**. (En 1.7, la scène de test
 anime le personnage en C++, sans graphe ni IK.)
+**Décisions du porteur (2026-12-03) :** ADR-0009 (MetaHuman + Mutable, mélange de visages) et ADR-0010 (règle R1 des
+Animation Blueprints) **acceptés** ; assets MetaHuman hors du dépôt (recette et script), nos assets en LFS.
+Découpage validé dans son principe (plan 2.1 § 14) : 2.2 format et noyau, 2.3 contenu, 2.4 client, 2.5 éditeur,
+2.6 première personne, 2.7 performances ; ordre 2.5 / 2.6 à décider plus tard.
 **Livrable :** éditeur d'avatar dans le client Unreal (apparence de base, couleurs, quelques vêtements) ; les paramètres de l'avatar sont stockés par le noyau et rattachés au compte.
 **Validation :** l'ADR avatar est validé ; je personnalise mon avatar, je me reconnecte depuis un autre poste, je retrouve exactement le même avatar.
 **Nom affiché (décision définitive du porteur, 2026-11-28) :** le nom affiché dans EUDORIA est le **pseudo** (unique,

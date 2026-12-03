@@ -79,7 +79,8 @@ encore cette installation. Il faut vérifier que le moteur apparaît bien dans l
 2. **Blueprints réduits au minimum.** Un Blueprint n'est autorisé que comme **classe enfant d'une classe C++**,
    pour assigner des assets (maillages, matériaux, sons) et régler des valeurs exposées par le C++.
    Pas de logique dans les graphes Blueprint. Même règle pour les widgets d'interface : le C++ définit le
-   comportement, le Widget Blueprint ne fait que la mise en page.
+   comportement, le Widget Blueprint ne fait que la mise en page. **Animation Blueprints et Control Rig : règle R1,
+   ADR-0010.**
 3. **Automatisation de l'éditeur par scripts Python** quand c'est possible : création et configuration d'assets,
    import, création des Blueprints enfants, vérifications de conformité (nommage, absence de logique Blueprint).
    Les scripts vivent dans le dépôt, en texte. Ce qui ne peut pas être scripté est décrit pas à pas pour toi.
@@ -153,4 +154,6 @@ seront mesurés à la fin de l'étape 4 (ROADMAP).
   à l'étape 2** (évaluation de MetaHuman). D'ici là, la scène de test de la 1.7 anime le personnage en C++
   (mode « nœud unique », sans graphe ni IK). **Renforcé par l'ADR-0008** (première personne, corps visible, IK du corps
   entier en VR) : cette précision devient une condition de l'étape 2.
+  **Clos le 2026-12-03 : règle R1 acceptée (ADR-0010)** — logique d'animation en C++, graphe réservé à l'assemblage
+  des poses, assets d'Epic sur liste blanche.
 - Seconde campagne de mesures identique prévue après le passage à 32 Go de RAM (`docs/perf/README.md`).

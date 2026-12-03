@@ -1,7 +1,6 @@
 # Plan — Sous-étape 2.2 : format de l'avatar et noyau
 
-- **Statut :** Proposé (rédigé le 2026-11-30 pendant une session autonome) — **en attente des décisions du porteur
-  sur l'ADR-0009 (avatars) et l'ADR-0010 (règle R1)**. Rien n'est commencé.
+- **Statut :** **Validé par le porteur le 2026-12-03, avec les recommandations Q1 à Q6** (proposé le 2026-11-30).
 - **Branche :** `etape-02-avatars` (sous-étape de l'étape 2).
 - **Liée à :** ADR-0001 (noyau, contrats OpenAPI écrits avant le code), ADR-0002 (PostgreSQL, migrations), ADR-0009 ;
   plan 2.1 § 14 (découpage proposé) ; prototype P4 (configuration en texte rechargée à l'identique).
@@ -23,7 +22,7 @@ client (2.4), éditeur d'avatar (2.5), première personne (2.6), performances (2
 - Les options et leurs valeurs possibles dépendent de l'objet Mutable : le noyau doit connaître ce **catalogue** pour
   valider (sinon un client modifié pourrait enregistrer n'importe quoi).
 
-## 3. Questions à trancher (porteur)
+## 3. Questions tranchées (porteur, 2026-12-03 : toutes les propositions sont retenues)
 
 | # | Question | Ma proposition |
 |---|---|---|
@@ -96,4 +95,4 @@ Erreurs au format existant du contrat (`{"field", "code"}`) ; limitation de déb
 5. `test(avatars): add unit, integration and contract tests`
 6. `docs(architecture): describe the avatar module` (+ `PROGRESS.md`)
 
-Rien ne commence avant ton « OK » sur ce plan et tes décisions sur les ADR-0009, ADR-0010 et les questions Q1–Q6.
+« OK » du porteur reçu le 2026-12-03.

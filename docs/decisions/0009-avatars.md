@@ -1,13 +1,10 @@
 # ADR-0009 — Avatars
 
-- **Statut :** Proposé — complété le 2026-11-30 (session autonome n° 2) avec tous les résultats de la 2.1 ; **à
-  accepter (ou non) par le porteur**
+- **Statut :** **Accepté par le porteur le 2026-12-03** (proposé et complété le 2026-11-30). Les conditions encore ouvertes
+  (LOD le plus bas qui redevient Ada, leviers de performance, RAM à 16 Go) sont **suivies en 2.3 à 2.7**
 - **Date :** 2026-11-29 (création du brouillon), 2026-11-30 (complété)
 - **Liée à :** ADR-0003 (client Unreal, règle des Animation Blueprints), ADR-0008 (première personne) ;
   plan `docs/plans/etape-02-1.md` ; recherche `docs/research/2026-11-avatars.md` ; ROADMAP étape 2
-
-> Ce brouillon consigne les décisions **déjà prises** par le porteur pendant la 2.1. Les sections marquées
-> « à compléter » le seront à la fin de l'évaluation (phases P et M), avant la demande d'acceptation.
 
 ## Contexte
 
@@ -16,7 +13,7 @@ le créer et le personnaliser **dans le jeu**. La phase R a montré que le méla
 Creator n'est disponible que dans l'éditeur (code et licence « Engine Tools ») ; une voie non officielle (morphose
 d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (plan § 13.7 et § 13.8).
 
-## Décisions déjà prises
+## Décisions
 
 ### 1. Visage : mélange dans le jeu, construit sur une bibliothèque de visages (porteur, 2026-11-29)
 - Le visage du joueur est **un mélange de visages** préparés par nous (bibliothèque, au départ les **29 visages
@@ -28,7 +25,7 @@ d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (
   100 %, neutre, sourire, clignement, bouche, face et profil : forme progressive, expressions correctes avec le rig du
   visage de départ, cheveux / sourcils / cils sans flottement.
 
-#### Conditions à vérifier avant l'acceptation finale de cet ADR — état au 2026-11-30
+#### Conditions — état à l'acceptation (2026-12-03)
 | # | Condition | État | Preuve (plan `etape-02-1.md`) |
 |---|---|---|---|
 | C1 | **Raccord du cou** | ✅ morphoses recalculées **sans le cou** (poids de peau des os du cou, recalage sur le cou) : plus de col déchiré ni de trou, même Kelvin / Lorenzo à 100 % ; à la 1re personne, copie « cou seul » visible par soi, **animée** (classe C++ du visage). Limite : le cou reste celui d'Ada | § 13.9, 13.11 (point 3) |
@@ -56,7 +53,7 @@ d'identité appliquée au visage dans le jeu) a été essayée au prototype P1 (
 - **Temps de génération Mutable** (version empaquetée) : 0,6–0,9 s pour la première, **54 à 110 ms par option**,
   visage instantané (morphose temps réel).
 - **Animation** : tout en C++ sauf l'Animation Blueprint de post-traitement d'Epic pour le visage → proposition de
-  règle R1 dans l'**ADR-0010** (Proposé).
+  règle R1 dans l'**ADR-0010** (Accepté).
 
 ### Coûts mesurés (phase M, 16 Go, qualité Haute) — chiffres, sans conclusion
 Détail : `docs/perf/2026-11-30-2.1-leviers-16go.md` (la phase M du matin, `…-avatars-16go.md`, est **faussée** par la
@@ -76,7 +73,15 @@ segment (1 % les plus lents), parcours de la 1.7 :
 Part des poils dans le coût de 10 avatars : ~2,5 ms GPU et ~3 ms de fil de rendu ; ce qui limite est le fil de
 rendu du processeur. Temps de génération Mutable : 54 à 110 ms par option (version empaquetée).
 
-### Où vivront les assets (proposition, à trancher)
+### Conditions ouvertes, suivies après l'acceptation
+| Condition | Suivie en |
+|---|---|
+| C4 : au LOD le plus bas, le visage redevient Ada | 2.3 (contenu), 2.7 (LOD) |
+| C5 : leviers de performance à choisir (critère E3) | 2.7 |
+| RAM libre à 16 Go (1,0 Go au minimum mesuré, seuil 2 Go) | 2.3 à 2.7 |
+| C6 : technique non officielle | à chaque montée de version |
+
+### Où vivent les assets (décision du porteur, 2026-12-03)
 Contenu MetaHuman / Mutable d'Epic **hors dépôt** avec recette et scripts de mise en place (comme les Megascans de
 la 1.7) : plusieurs Go, non modifiés (hors morphoses), réinstallables ; **nos** assets (morphoses d'identité, objet
 Mutable « Eudoria », réglages) dans le dépôt via Git LFS. Taille LFS à mesurer à la sous-étape 2.3.
@@ -97,4 +102,4 @@ Le nom affiché au-dessus de l'avatar est le **pseudo** du compte ; pas de nom d
 3. **Redevance** sur les revenus des contenus vendus ou échangés par les joueurs (étapes 9 et 10).
 
 ## Conséquences sur l'ADR-0003
-La règle « aucune logique Blueprint » est précisée pour l'animation par l'**ADR-0010** (règle R1, Proposé).
+La règle « aucune logique Blueprint » est précisée pour l'animation par l'**ADR-0010** (règle R1, Accepté le 2026-12-03).
