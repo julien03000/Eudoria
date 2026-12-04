@@ -1,6 +1,6 @@
 # Plan — Sous-étape 2.3 : le contenu avatar dans Eudoria
 
-- **Statut :** Proposé (rédigé le 2026-12-03, session autonome n° 4). **Rien n'est commencé.**
+- **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; **en cours** : étape 1 (point de contrôle 1).
 - **Branche :** `etape-02-avatars`.
 - **Liée à :** ADR-0003 (C++, scripts Python), ADR-0005 (Git LFS), ADR-0009 (avatars), ADR-0010 (règle R1) ;
   plan 2.1 § 13–14 ; plan 2.2 (format et catalogue).
@@ -39,6 +39,23 @@ performances (2.7).
 | D7 | **Condition C4** (au plus bas niveau de détail, le visage redevient Ada) | chercher la cause, limité à une demi-journée / interdire ce niveau | **Chercher, puis interdire ce niveau** si on ne trouve pas, en mesurant le coût |
 | D8 | **Plugins à activer dans Eudoria** : Mutable, HairStrands, HairStrandsMutable (expérimental), MutableClothing, RigLogic, MetaHuman SDK | liste à valider | Activer **seulement** ceux dont la liste des dépendances prouve le besoin ; je te donne la liste avant |
 | D9 | **Nouveau catalogue** : remplacer `eudoria-avatar-1` ou publier `eudoria-avatar-2` ? | remplacer / nouveau | **Nouveau** : la règle « un catalogue publié ne change plus » reste simple, et cela teste le vrai passage de l'un à l'autre |
+
+## 3 bis. Décisions du porteur (2026-12-04)
+
+| # | Décision |
+|---|---|
+| D1 / D2 | **Notre copie `CO_Eudoria`, dans le dépôt privé (LFS)**, **après avoir revérifié dans la licence Fab** que c'est permis ; **en cas de doute : arrêt et question au porteur** |
+| D3 | Recommandation : retouches des fichiers d'Epic **refaites par script** à chaque mise en place |
+| D4 | **29 visages** s'ils restent **hors du dépôt** ; **8** s'ils doivent aller dans le dépôt. Vérifier aussi que leurs **données dérivées** (morphoses dans `CO_Eudoria`, etc.) ne font pas exploser la taille du dépôt, et **mesurer la mémoire dans le jeu avec 29 visages** ; si c'est trop lourd, proposer un nombre au porteur |
+| D5 | **Les deux corps (féminin et masculin) dès la 2.3** |
+| D6 | **Oui** : teinte de peau et couleur des cheveux, **si l'essai court réussit** (contrat 1.6.0) |
+| D7 | Recommandation : chercher la cause de C4 (une demi-journée au plus), puis interdire ce niveau de détail si on ne trouve pas, en mesurant le coût |
+| D8 | Recommandation : n'activer **que** les plugins dont la liste des dépendances prouve le besoin ; liste présentée au point de contrôle 1 |
+| D9 | **Nouveau catalogue `eudoria-avatar-2`**, avec la **conversion des avatars existants** (de `-1` vers `-2`) |
+
+Conséquences sur les étapes ci-dessous : l'étape 1 vérifie aussi la licence Fab (D2) ; l'étape 4 couvre les deux corps
+(D5) ; l'étape 5 publie `eudoria-avatar-2` et la conversion côté noyau (D9) ; la mesure de mémoire avec 29 visages est
+faite dès que les visages sont en place (D4). **Le porteur sera prévenu avant toute connexion à son compte Epic.**
 
 ## 4. Étapes proposées
 

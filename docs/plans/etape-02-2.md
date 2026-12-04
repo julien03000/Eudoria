@@ -1,6 +1,6 @@
 # Plan — Sous-étape 2.2 : format de l'avatar et noyau
 
-- **Statut :** **réalisée le 2026-12-04, en attente de validation du porteur** (plan validé le 2026-12-03, avec les
+- **Statut :** ✅ **réalisée le 2026-12-04, validée par le porteur le 2026-12-04** (plan validé le 2026-12-03, avec les
   recommandations Q1 à Q6 ; bilan au § 10).
 - **Branche :** `etape-02-avatars` (sous-étape de l'étape 2).
 - **Liée à :** ADR-0001 (noyau, contrats OpenAPI écrits avant le code), ADR-0002 (PostgreSQL, migrations), ADR-0009 ;
@@ -134,5 +134,5 @@ base suit le code.
 9. Le découpage des commits diffère un peu du § 9 ; une première série (`3271531`, `18c5d65`) regroupe routes et tests.
 
 ### Reste ouvert
-- Comptes de test laissés en base locale : celui de ce lancement (`real22…@example.test`) et environ 200 de la mesure
-  de la 1.4. Rien n'a été supprimé : **décision du porteur**.
+- Comptes de test laissés en base locale : celui de ce lancement (`real22…@example.test`) et les 202 de la mesure de la
+  1.4 du 2026-11-30 ont été **supprimés le 2026-12-04** à la demande du porteur (203 comptes, 2 sessions, 1 avatar).

@@ -2,11 +2,25 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-12-04 (session autonome n° 4)
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : plan ✅ validé, **réalisée, en attente de validation du porteur**
+**Dernière mise à jour :** 2026-12-04
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** (étape 1, point de contrôle 1)
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
-## 🏁 Session autonome n° 4 (2026-12-03 → 04) — résumé
+## ✅ Décisions du porteur (2026-12-04)
+- **Test au casque de la version n° 6** : la caméra n'est plus dans le corps ✅. Reste : le personnage **flotte au-dessus
+  du sol** (yeux calés sur la hauteur du casque) → ajouté à la **2.6** (ADR-0008, ROADMAP) : adapter le corps à la taille
+  du joueur et/ou garder les pieds au sol (IK du bassin et des pieds).
+- **Sous-étape 2.2 validée.**
+- **Comptes de test supprimés de la base locale** (2026-12-04) : **203 comptes** (mesure de la 1.4 du 2026-11-30 :
+  180 `new…`, 20 `warm…`, 2 `known-…` ; 2.2 : 1 `real22…`), avec leurs **2 sessions** et **1 avatar**. Il reste
+  **356 autres comptes de test** plus anciens (2026-11-24 → 28 : `n-…` 180, `t-…` 120, `w-…` 10, `lim-…` 7, `ue-…` 25,
+  et quelques autres) **et le compte personnel du porteur** (gardé) : **question posée au porteur**.
+- **Mesures de durée de la 1.4 : critère jugé tenu**, sujet clos (plan 1.4, § 15).
+- **Plan 2.3 validé** : D1/D2 copie `CO_Eudoria` dans le dépôt (LFS) après vérification de la licence Fab ; D3, D7, D8
+  recommandations ; D4 29 visages hors du dépôt (8 s'ils doivent y entrer), mémoire à mesurer ; D5 deux corps ; D6
+  peau et cheveux si l'essai réussit ; D9 catalogue `eudoria-avatar-2` avec conversion. Détail : plan 2.3 § 3 bis.
+
+### Session autonome n° 4 (2026-12-03 → 04) — résumé (historique)
 **Fait** : décisions enregistrées ; vue VR corrigée (version n° 6) ; **sous-étape 2.2 réalisée** (471 tests réussis,
 37 mutations sur 37 détectées, lancement réel réussi ; bilan : `docs/plans/etape-02-2.md` § 10) ; plan 2.3 proposé.
 
@@ -28,7 +42,7 @@ vérifiée qu'en mode VR simulé.
 - **Assets MetaHuman** : hors du dépôt, avec recette et script ; nos assets en LFS.
 - **Plan 2.2 validé** (Q1 à Q6 selon les recommandations) ; découpage 2.2–2.7 validé dans son principe ; ordre 2.5 / 2.6
   plus tard.
-- **En attente** : mesures de durée de la 1.4 (D6) ; critère E3 et leviers (D3).
+- **En attente** : critère E3 et leviers (D3) ; *(mesures de durée de la 1.4 : tranchées le 2026-12-04)*.
 - **Test au casque fait (2026-12-03)** : tout fonctionne, sauf la caméra **dans le corps** en regardant vers le bas.
 
 ## 🔶 Bilan de la sous-étape 2.1 — évaluation des avatars (2026-11-30 ; décisions prises le 2026-12-03 ci-dessus)
@@ -101,7 +115,6 @@ Lorenzo à 100 %, marche / course à la première personne (regarder ses pieds),
 | Délai de grâce du renouvellement (réseau instable, mobile/VR) | Avec les clients mobile/VR | 1.3 |
 | Nettoyage des jetons de renouvellement expirés ; course déconnexion / renouvellement (théorique) | À planifier | 1.3 |
 | Double authentification, vérification d'e-mail, mot de passe oublié, suppression RGPD, « Have I Been Pwned » | Avant toute ouverture publique | ROADMAP étape 1 |
-| Mesures de durée de la 1.4 : **refaites le 2026-11-30 au repos** (écarts sans direction constante, mais > 1 ms dans 3 séries sur 6) — **à juger par le porteur** | Décision du porteur | 1.4 |
 | Seconde sauvegarde indépendante du dépôt (disque externe, ADR-0006) | À faire par le porteur | Phase 0 |
 | Docker Desktop se fige parfois (2026-11-26, 2026-11-28 ; relancé sans perte) : envisager de couper le mode « économie de ressources » | Décision du porteur | 1.6, fin d'étape 1 |
 | Nettoyages possibles : cache Fab `E:\Dev\FabCache` (8,4 Go), ancien enregistrement Fab `….item.bak`, `E:\Dev\Perf` (essais) | Décision du porteur | 1.7 |
@@ -403,8 +416,8 @@ Lorenzo à 100 %, marche / course à la première personne (regarder ses pieds),
 ## ⚠️ Problèmes connus / points d'attention
 - **Mesures de durée de la 1.4 refaites le 2026-11-30 (session autonome n° 3)** — détail : `docs/plans/etape-01-4.md`,
   § 15 « Mesures refaites au repos ». Écarts des médianes (≈ 100 ms par requête) : inscription −4,9 / +2,7 / 0,0 ms,
-  connexion −0,3 / +2,3 / −0,9 ms → **aucune direction constante**, mais le critère « < 1 ms » n'est pas tenu dans
-  3 séries sur 6 (bruit de quelques ms). À juger par le porteur. Historique ci-dessous.
+  connexion −0,3 / +2,3 / −0,9 ms → **aucune direction constante**. **Critère jugé tenu par le porteur le 2026-12-04**
+  (égalité prouvée par le test des requêtes SQL identiques ; écarts = bruit) : **sujet clos**. Historique ci-dessous.
 - *(historique)* **Tâche non bloquante (décision du porteur, 2026-11-24) : refaire plus tard, PC au repos, les mesures de durée de la 1.4**
   (aucun jeu ni gros programme ouvert ; ne bloque pas la 1.5). Mesures : inscription « nouvel e-mail » / « e-mail utilisé »,
   connexion « e-mail inconnu » / « mauvais mot de passe ») : pendant la mesure, un jeu tournait (0,6 Go de RAM libre),
@@ -574,8 +587,8 @@ et le jeu continue à l'écran (vérifié).
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Porteur** : revérifier au casque (version n° 6), valider la 2.2, décider D1 à D9 du plan 2.3.
-2. **Claude** : sous-étape 2.3, une fois son plan validé.
+1. **Claude** : sous-étape 2.3, étape 1 (licence Fab, liste des fichiers et des plugins) jusqu'au **point de contrôle 1**.
+2. **Porteur** : valider le point de contrôle 1 ; décider du sort des 356 comptes de test restants.
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

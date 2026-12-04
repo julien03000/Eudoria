@@ -58,7 +58,10 @@ L'identité et l'avatar sont au cœur de la vision : le joueur doit se sentir **
   plus** (au-delà, une personne penche le buste, ce que l'avatar ne fait pas encore) ; cap du corps tiré du regard **et**
   du haut de la tête ; plan de coupe proche à **3 cm**. Résultat : même vue qu'à l'écran du PC, vérifiée à 0°, -30°, -60°,
   -85° et en marchant, avec un casque **simulé** ; **à confirmer au casque**.
-  *À faire en 2.6* : pencher le buste au-delà de 60° ; adapter l'avatar à la taille du joueur (les pieds peuvent flotter
-  de quelques centimètres).
+  **Confirmé au casque par le porteur le 2026-12-04** : la caméra n'est plus dans le corps.
+  *Défaut restant (essai au casque du 2026-12-04)* : le personnage **flotte au-dessus du sol**, car les yeux de l'avatar
+  sont calés sur la hauteur réelle du casque, qui ne correspond pas à la taille de l'avatar.
+  *À faire en 2.6 (demande du porteur, 2026-12-04)* : **adapter le corps à la taille du joueur et/ou garder les pieds au
+  sol** (IK du bassin et des pieds) ; pencher le buste au-delà de 60°.
 - **Hors de cette décision** : une vue à la troisième personne optionnelle (photo, éditeur d'avatar, spectateur)
   pourra être proposée plus tard par un nouvel ADR ; elle n'est pas prévue.

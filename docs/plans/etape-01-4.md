@@ -386,3 +386,7 @@ Codes : inscription 202 dans les deux cas (180/180), connexion 401 dans les deux
 direction constante ; le critère « écart des médianes < 1 ms » n'est **pas** tenu dans 3 séries sur 6 (écarts de
 2 à 5 ms, du même ordre que le bruit d'une requête qui calcule un hachage Argon2id de ~100 ms). L'égalité des
 chemins reste **prouvée par le test** des requêtes SQL identiques. Décision (critère jugé tenu ou non) : porteur.
+
+**Décision du porteur (2026-12-04) : critère jugé tenu.** L'égalité des deux chemins est prouvée par le test des
+requêtes SQL identiques ; les écarts mesurés sont du bruit. **Sujet clos.** Les comptes créés par ces mesures ont été
+supprimés de la base locale le 2026-12-04 (203 comptes de la mesure du 2026-11-30, avec la 2.2).
