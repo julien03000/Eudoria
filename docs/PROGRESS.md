@@ -3,7 +3,7 @@
 > À mettre à jour à la fin de chaque session.
 
 **Dernière mise à jour :** 2026-12-04
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : point de contrôle 1 ✅ validé ; plugins activés (+0,25 Go pour l'éditeur) ; script de mise en place écrit et testé ; **en attente de la copie intacte de l'exemple Mutable (porteur)**
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : point de contrôle 1 ✅ validé ; plugins activés (+0,25 Go pour l'éditeur) ; contenu d'Epic en place (copie intacte vérifiée) ; règle R1, retouches sans les visages et `CO_Eudoria` faits ; **point de contrôle 2 : en attente du porteur** (essai couleurs D6, connexion Epic pour les visages)
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## ✅ Décisions du porteur (2026-12-04)
@@ -45,7 +45,7 @@ vérifiée qu'en mode VR simulé.
 4. Projet commun pour le code partagé entre modules du noyau (bilan 2.2, point 8) : pas urgent.
 5. Toujours en attente : mesures de durée de la 1.4 (D6) ; critère E3 et leviers (D3).
 
-**Prochaine étape exacte** (mise à jour le 2026-12-04) : sous-étape 2.3 **en cours** — point de contrôle 1 validé ; voir
+**Prochaine étape exacte** (mise à jour le 2026-12-04, soir) : sous-étape 2.3 **en cours** — **point de contrôle 2** (plan 2.3 § 9.11) ; voir
 « Prochaine étape exacte » en fin de fichier.
 
 ## ✅ Décisions du porteur (2026-12-03)
@@ -597,11 +597,23 @@ et le jeu continue à l'écran (vérifié).
   course de la 1.7) et mains peu naturelles sans IK. Pour plus tard : (5) commandes et interface → ROADMAP, chantier
   « Identité visuelle et ergonomie ».
 
-**Prochaine étape exacte**
-1. **Porteur** : créer la copie **intacte** de l'exemple « Mutable Sample » dans `E:\Dev\Sources\MutableSample` (lanceur
-   Epic, ~8 Go ; recette : `docs/avatars/assets.md` § 1) et prévenir Claude.
-2. **Claude** : `setup-avatars.ps1 -WriteManifest` puis copie des 356 paquets ; retouches par script (étape 3 du plan 2.3) ;
-   **prévenir le porteur avant la fabrication des visages** (connexion à son compte Epic dans l'éditeur).
+**Fait le 2026-12-04 (soir)** — détail : plan 2.3 § 9.10 :
+- copie intacte de l'exemple **vérifiée** (356 paquets présents, aucun fichier modifié après la création), empreintes
+  écrites, contenu d'Epic copié dans le projet (2ᵉ passage : rien ne change ; `-Check` OK) ;
+- **règle R1** (ADR-0010) : liste blanche des 3 assets d'Epic avec empreintes, règles des Animation Blueprints et des
+  Control Rig, tests du test ; **49 tests Unreal, 0 échec** ;
+- **retouches par script** (sans les visages) : solveur de l'afro, squelette du corps compatible avec le mannequin ;
+  retouche rendue **stable à l'octet près** (maillage d'aperçu fixé), vérifiée par `setup-avatars.ps1 -Check` ;
+- **`CO_Eudoria`** dans le dépôt (premier asset en Git LFS, 75 Ko), morphoses temps réel activées, compilé, 12 paramètres.
+- Problème connu : RAM libre descendue à **0,17 Go** pendant des lancements de l'éditeur, avec un client de jeu
+  (League of Legends, ~3 Go) ouvert pendant la session ; aucune opération n'a échoué.
+
+**Prochaine étape exacte** — point de contrôle 2 de la 2.3 (plan § 9.11) :
+1. **Porteur** : trancher l'**essai couleurs (D6)** — (a) paramètres ajoutés à la main dans `CO_Eudoria`, ou
+   (b, recommandé) couleurs appliquées par le jeu en C++ ; dire quand il peut **se connecter à son compte Epic** dans
+   l'éditeur.
+2. **Claude**, avec la connexion du porteur : fabrication des **29 visages** et du **corps masculin** (MetaHuman Creator),
+   puis morphoses sans le cou (retouches), catalogue généré depuis `CO_Eudoria` (étape 5), test des solveurs (étape 7).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

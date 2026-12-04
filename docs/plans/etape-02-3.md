@@ -1,8 +1,9 @@
 # Plan — Sous-étape 2.3 : le contenu avatar dans Eudoria
 
 - **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; étape 1 faite, **point de contrôle 1 validé le
-  2026-12-04** (§ 9.7) ; plugins activés et script de mise en place écrit (§ 9.8, 9.9) ; **en attente de la copie
-  intacte de l'exemple** (porteur).
+  2026-12-04** (§ 9.7) ; plugins activés et script de mise en place écrit (§ 9.8, 9.9) ; copie intacte vérifiée,
+  contenu d'Epic en place, **règle R1** (étape 6), **retouches sans les visages** (étape 3) et **`CO_Eudoria`** (étape 4)
+  faits (§ 9.10) ; **point de contrôle 2 : en attente du porteur** (§ 9.11 : essai couleurs D6, connexion Epic).
 - **Branche :** `etape-02-avatars`.
 - **Liée à :** ADR-0003 (C++, scripts Python), ADR-0005 (Git LFS), ADR-0009 (avatars), ADR-0010 (règle R1) ;
   plan 2.1 § 13–14 ; plan 2.2 (format et catalogue).
@@ -251,3 +252,79 @@ Compilation d'`EudoriaEditor` : réussie, 141 s (6 actions en parallèle au plus
   masculin (MetaHuman Creator, service en ligne d'Epic). Elle vient **après** la copie et les retouches ; le porteur
   sera prévenu avant.
 
+
+### 9.10 Avancement après la copie intacte (2026-12-04)
+**Copie intacte vérifiée** (`E:\Dev\Sources\MutableSample`, créée par le porteur depuis le lanceur) : 2 097 fichiers, ni
+`Saved/` ni `Intermediate/` (l'éditeur ne l'a jamais ouverte) ; tous les fichiers de `Content/` datés de la création
+(20:58:42 → 21:00:36) ; seuls `MutableSample.uproject` et `Config/DefaultGame.ini` écrits ensuite (21:00:56, par le
+lanceur), hors de la liste ; les **356 paquets** présents. Contrôle croisé avec le prototype : exactement **5 fichiers
+différents**, tous des retouches connues de la 2.1. → empreintes écrites (`-WriteManifest`, 356 fichiers, 626,5 Mo),
+copie (356 copiés), 2ᵉ passage (0 copié), `-Check` OK.
+
+**Règle R1 (étape 6, ADR-0010)** — commit `test(editor): enforce rule R1…` :
+- liste blanche `unreal/Config/EudoriaBlueprintWhitelist.txt` (texte, et non `.ini` comme l'exemple de l'ADR : ce n'est
+  pas un réglage d'Unreal) : les **3 assets d'Epic** que l'avatar utilise (`ABP_Body_PostProcess`,
+  `ABP_Face_PostProcess`, `CR_MetaHuman_HeadMovement_IK_Proc`) avec l'empreinte SHA-1 de l'exemple intact ; un asset
+  listé modifié ou disparu fait échouer le test (avec l'indication de relancer `setup-avatars.ps1`) ;
+- nos Animation Blueprints : parent C++ de nos modules, graphe d'événements vide, liste fermée de nœuds de pose,
+  transitions = une lecture de variable C++ et une comparaison au plus ; tout autre Control Rig refusé, **y compris le
+  nouveau type de Control Rig de la 5.8** (qui n'est plus un Blueprint : `ControlRigEditorAsset`) ;
+- tests du test : `Eudoria.Editor.AnimBlueprintRuleR1` (un Animation Blueprint temporaire conforme passe ; 6 fautes
+  injectées une à une sont toutes signalées : « Print String » dans le graphe d'événements, appel de fonction dans le
+  graphe d'animation, 2ᵉ lecture de variable, 2ᵉ comparaison, calcul dans une transition, nœud de pose dans une machine
+  à états ; un parent du moteur est refusé) et `Eudoria.Editor.BlueprintWhitelist` (fichier mal formé, asset disparu,
+  empreinte changée ; sur les vrais assets d'Epic : refusés sans la liste, acceptés avec, refusés avec une mauvaise
+  empreinte). Nouvelle dépendance du module d'éditeur : le module `AnimGraph` du moteur.
+- **49 tests Unreal, 0 échec** (les 7 tests d'intégration sautés : noyau non lancé, leur code n'a pas changé).
+
+**Retouches sans les visages (étape 3)** — `unreal/Scripts/retouch_avatar_content.py`, lancé par `setup-avatars.ps1` :
+- état mesuré : sur les **6 coiffures**, seule l'afro a un groupe en « Cosserat Rods » (avec simulation) : passée en
+  « Angular Springs » ; les 5 autres l'étaient déjà (règle C7 : toutes les coiffures en « Angular Springs ») ;
+- squelette du corps compatible avec celui du mannequin (animations de la 1.7) ;
+- **découverte** : en enregistrant le squelette, le moteur y note un « maillage d'aperçu » choisi **au hasard**
+  (2 versions différentes du fichier sur 4 lancements) ; corrigé en fixant cet aperçu au corps (fonction C++
+  `UEudoriaAvatarEditorLibrary`, ce réglage étant inaccessible en Python) ; ensuite **3 lancements sur 3 identiques à
+  l'octet près** depuis l'original ;
+- d'où un **2ᵉ fichier d'empreintes**, `tools/avatars/retouched-content.sha1.json` (les 2 fichiers retouchés) :
+  `setup-avatars.ps1` copie l'original, retouche quand il le faut, puis vérifie ; `-Check` vérifie l'état retouché ;
+  `-WriteRetouchManifest` réenregistre après un changement du script. Test du script : **24 cas sur 24** (fausse
+  retouche, sans Unreal), **5 mutations sur 5** détectées ;
+- **pas reprises** : les morphoses sans le cou (il faut les visages, donc la connexion Epic) ; la compatibilité du
+  squelette du visage avec les animations d'exemple du plugin MetaHumanCharacter (outil d'évaluation de la 2.1 ;
+  ce plugin est réservé à l'éditeur, Q-A) — à revoir quand on animera le visage.
+
+**`CO_Eudoria` (étape 4, sans les visages)** — `unreal/Scripts/make_customizable_object.py` :
+- copie de l'objet Mutable d'Epic dans `/Game/Avatars/CO_Eudoria` (**premier asset d'Eudoria dans le dépôt**, Git LFS,
+  verrouillable, **75 Ko**) ; morphoses temps réel activées (réglage de l'objet ; l'objet d'Epic reçoit la tête par un
+  **paramètre** « Head », il n'a pas de nœud de maillage de visage : même configuration que celle validée en 2.1) ;
+- 2ᵉ lancement : rien d'enregistré, fichier identique ; compilation Mutable réussie en **< 2 s** ;
+- **12 paramètres** : `Body`, `Head` (maillages), `Hair` (`CornRows`, `Afro`), `Shirt`, `Trousers`, `Shoes` (`ON`/`OFF`)
+  et, pour chaque vêtement, son maillage et son maillage de découpe. **Aucun paramètre de couleur** (ni peau, ni
+  cheveux) : voir § 9.11.
+
+**RAM libre au plus bas** (une opération lourde à la fois) :
+
+| Opération | Durée | RAM libre au plus bas |
+|---|---|---|
+| Compilation d'`EudoriaEditor` (5 fois) | 44 – 213 s | 1,33 – 3,67 Go |
+| Tests Unreal (éditeur seul / tous) | 25 – 63 s | 3,35 / 0,24 – 3,21 Go |
+| Éditeur sans fenêtre : sonde, retouches (×6), `CO_Eudoria` (×3) | 20 – 46 s chacun | **0,17** – 3,56 Go |
+
+Les valeurs sous 1 Go (0,17 ; 0,24 ; 0,46) ont été mesurées alors qu'un **client de jeu** (League of Legends + Riot,
+~3 Go) avait été ouvert pendant la session ; chaque opération était déjà unitaire (un seul lancement de l'éditeur, pas
+de lot plus petit possible) ; aucune n'a échoué.
+
+### 9.11 Point de contrôle 2 — questions au porteur
+1. **Essai couleurs (D6)** : l'objet d'Epic n'a **aucun paramètre de couleur**. Deux méthodes possibles :
+   (a) **ajouter des paramètres de couleur dans `CO_Eudoria`** (nœuds Mutable) : les graphes Mutable ne sont **pas**
+   modifiables par script (classes privées d'Epic) → modification **à la main dans l'éditeur**, ce qui contredit
+   l'esprit « tout par script » (D3) mais reste un réglage d'asset, sans logique ;
+   (b) **couleurs appliquées par le jeu** sur les matériaux générés (peau, cheveux) en C++, sans toucher à
+   `CO_Eudoria` : 100 % texte et testable, mais code de jeu (l'acteur avatar, sous-étape suivante).
+   **Recommandation : (b)**, essai court au moment de l'acteur avatar ; à trancher par le porteur.
+2. **Connexion au compte Epic** : la suite de la 2.3 (fabrication des **29 visages** et du **corps masculin** avec
+   MetaHuman Creator, puis les morphoses sans le cou) demande la **connexion du porteur** dans l'éditeur. C'est la
+   prochaine étape ; le porteur dit quand il est disponible.
+3. **Ce qui peut avancer sans connexion** : l'étape 5 (catalogue généré depuis `CO_Eudoria`) et l'étape 7 (test Unreal
+   « chaque coiffure en Angular Springs »). Le catalogue dépend des options finales de l'objet (corps masculin), donc
+   mieux après les visages.

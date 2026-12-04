@@ -180,7 +180,9 @@ tools/avatars/
 ├── avatar-catalog-source.json   # source du catalogue d'avatars : identifiants stables et noms Mutable
 ├── build-avatar-catalog.ps1     # fabrique le catalogue du noyau à partir de cette source (-Check : vérifie seulement)
 ├── required-content.txt         # 2.3 : les 356 paquets d'Epic nécessaires à l'avatar (hors du dépôt), liste générée
-└── test-setup-avatars.ps1       # 2.3 : test de tools/dev/setup-avatars.ps1 sur un faux exemple
+├── required-content.sha1.json   # 2.3 : empreintes SHA-1 de l'exemple intact
+├── retouched-content.sha1.json  # 2.3 : empreintes des fichiers d'Epic une fois retouchés par script
+└── test-setup-avatars.ps1       # 2.3 : test de tools/dev/setup-avatars.ps1 sur un faux exemple et une fausse retouche
 tools/dev/
 ├── docker-compose.yml           # PostgreSQL 18.7, publié sur 127.0.0.1 uniquement
 ├── DotEnv.ps1                   # lecture de .env + chaîne de connexion et deux clés de signature en mémoire (partagés)
@@ -359,7 +361,9 @@ unreal/
 ├── Config/
 │   ├── DefaultEngine.ini                # carte de démarrage, mode de jeu du front-end, DX12 / SM6
 │   ├── DefaultGame.ini                  # adresse du noyau (CoreBaseUrl, ENTRE GUILLEMETS : "//" = commentaire sinon)
-│   └── DefaultInput.ini                 # réglages d'entrée par défaut (écrits par l'éditeur)
+│   ├── DefaultInput.ini                 # réglages d'entrée par défaut (écrits par l'éditeur)
+│   └── EudoriaBlueprintWhitelist.txt    # règle R1 : assets d'animation d'Epic acceptés tels quels (empreinte SHA-1)
+├── Content/Avatars/CO_Eudoria           # 2.3 : NOTRE objet Mutable (Git LFS), copie de celui de l'exemple d'Epic
 ├── Source/
 │   ├── Eudoria.Target.cs / EudoriaEditor.Target.cs
 │   └── Eudoria/                         # module principal : le front-end du client
@@ -371,7 +375,8 @@ unreal/
 │           ├── EudoriaRegisterScreen    # « Créer un compte » (+ connexion automatique, message neutre)
 │           └── EudoriaWelcomeScreen     # « Bienvenue, <pseudo> » (GET /v1/me), « Se déconnecter »
 │   └── EudoriaEditor/                   # module ÉDITEUR SEUL (jamais livré) : vérifications de l'éditeur
-│       └── EudoriaBlueprintRules        # « aucune logique dans les Blueprints » (ADR-0003) + ses tests
+│       ├── EudoriaBlueprintRules        # « aucune logique dans les Blueprints » (ADR-0003) et règle R1 (ADR-0010) + tests
+│       └── EudoriaAvatarEditorLibrary   # réglages d'assets inaccessibles en Python (aperçu de squelette, morphoses temps réel)
 └── Plugins/EudoriaCore/                 # plugin socle (Runtime), ne dépend d'aucun monde
     └── Source/EudoriaCore/
         ├── EudoriaCoreSettings          # CoreBaseUrl, délai par requête (10 s)
@@ -431,7 +436,10 @@ unreal/
   (fichiers de l'exemple « Mutable Sample », mêmes chemins) sont **ignorés par git** (ADR-0009).
   `tools/dev/setup-avatars.ps1` les copie depuis une copie **intacte** de l'exemple (`E:\Dev\Sources\MutableSample`),
   d'après `tools/avatars/required-content.txt` (générée par `unreal/Scripts/list_avatar_dependencies.py`), et vérifie
-  l'empreinte SHA-1 de chaque fichier (`tools/avatars/required-content.sha1.json`). Recette : `docs/avatars/assets.md`.
+  l'empreinte SHA-1 de chaque fichier (`tools/avatars/required-content.sha1.json`), puis lance les **retouches**
+  (`unreal/Scripts/retouch_avatar_content.py`, éditeur sans fenêtre) et vérifie leur résultat
+  (`tools/avatars/retouched-content.sha1.json`). Recette : `docs/avatars/assets.md`. Notre objet Mutable `CO_Eudoria`
+  (dans le dépôt) est créé et compilé par `unreal/Scripts/make_customizable_object.py`.
 - **Scène de test de rendu (1.7)** — module `Eudoria`, dossier `RenderTest/` :
   - `EudoriaLocomotion` (fonctions pures : état sol / saut / chute / réception, position dans l'espace de mélange),
     `UEudoriaRenderTestInput` (touches construites en C++, aucune ressource d'entrée), `UEudoriaRenderTestSettings`
