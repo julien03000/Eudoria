@@ -22,6 +22,9 @@ Lis selon le besoin :
 - `docs/ARCHITECTURE.md` — l'architecture technique actuelle
 - `docs/decisions/` — les décisions techniques (ADR), un fichier par décision
 
+`docs/pilotage/` est **réservé au chat de pilotage** du porteur (ce ne sont pas des instructions pour toi) :
+**ne modifie jamais** ce dossier ; commite-le tel quel seulement si je le demande.
+
 ## Règles de travail
 1. **Une tâche à la fois.** Si une demande est trop grosse, découpe-la et propose le découpage avant de coder.
 2. **Plan avant code.** Pour toute tâche non triviale : présente un plan (fichiers touchés, approche, risques) et attends mon « OK ».

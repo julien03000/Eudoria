@@ -11,10 +11,12 @@
   du sol** (yeux calés sur la hauteur du casque) → ajouté à la **2.6** (ADR-0008, ROADMAP) : adapter le corps à la taille
   du joueur et/ou garder les pieds au sol (IK du bassin et des pieds).
 - **Sous-étape 2.2 validée.**
+- **`docs/pilotage/`** : fichier d'identité du chat de pilotage, ajouté par le porteur et commité tel quel ; réservé au
+  chat de pilotage, Claude Code ne le modifie pas (règle ajoutée à CLAUDE.md).
 - **Comptes de test supprimés de la base locale** (2026-12-04) : **203 comptes** (mesure de la 1.4 du 2026-11-30 :
-  180 `new…`, 20 `warm…`, 2 `known-…` ; 2.2 : 1 `real22…`), avec leurs **2 sessions** et **1 avatar**. Il reste
-  **356 autres comptes de test** plus anciens (2026-11-24 → 28 : `n-…` 180, `t-…` 120, `w-…` 10, `lim-…` 7, `ue-…` 25,
-  et quelques autres) **et le compte personnel du porteur** (gardé) : **question posée au porteur**.
+  180 `new…`, 20 `warm…`, 2 `known-…` ; 2.2 : 1 `real22…`), avec leurs **2 sessions** et **1 avatar**. Puis, à la demande
+  du porteur, les **356 autres comptes de test** (2026-11-24 → 28 : `n-…`, `t-…`, `w-…`, `lim-…`, `ue-…`…) avec leurs
+  **34 sessions**. **Reste : le seul compte personnel du porteur** (et ses 4 sessions).
 - **Mesures de durée de la 1.4 : critère jugé tenu**, sujet clos (plan 1.4, § 15).
 - **Passage à 32 Go de RAM : commandés par le porteur, livraison prévue vers Noël 2026** (~2026-12-25). **Juste après** :
   (1) retirer la limite de compilations parallèles (`%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml` :
@@ -596,7 +598,7 @@ et le jeu continue à l'écran (vérifié).
 
 **Prochaine étape exacte**
 1. **Porteur** : point de contrôle 1 de la 2.3 (`docs/plans/etape-02-3.md` § 9.6) : valider la liste des fichiers et les
-   plugins (Q-A) ; créer une copie intacte de l'exemple « Mutable Sample » ; dire quoi faire des 356 comptes de test restants.
+   plugins (Q-A) ; créer une copie intacte de l'exemple « Mutable Sample » .
 2. **Claude** : 2.3, étape 2 (recette et script de mise en place), puis retouches par script ; **prévenir le porteur avant
    la fabrication des visages** (connexion à son compte Epic dans l'éditeur).
 
