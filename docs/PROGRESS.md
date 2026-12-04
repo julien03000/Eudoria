@@ -3,7 +3,7 @@
 > À mettre à jour à la fin de chaque session.
 
 **Dernière mise à jour :** 2026-12-04
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** (étape 1, point de contrôle 1)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : étape 1 faite, **point de contrôle 1 en attente du porteur**
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## ✅ Décisions du porteur (2026-12-04)
@@ -595,8 +595,10 @@ et le jeu continue à l'écran (vérifié).
   « Identité visuelle et ergonomie ».
 
 **Prochaine étape exacte**
-1. **Claude** : sous-étape 2.3, étape 1 (licence Fab, liste des fichiers et des plugins) jusqu'au **point de contrôle 1**.
-2. **Porteur** : valider le point de contrôle 1 ; décider du sort des 356 comptes de test restants.
+1. **Porteur** : point de contrôle 1 de la 2.3 (`docs/plans/etape-02-3.md` § 9.6) : valider la liste des fichiers et les
+   plugins (Q-A) ; créer une copie intacte de l'exemple « Mutable Sample » ; dire quoi faire des 356 comptes de test restants.
+2. **Claude** : 2.3, étape 2 (recette et script de mise en place), puis retouches par script ; **prévenir le porteur avant
+   la fabrication des visages** (connexion à son compte Epic dans l'éditeur).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

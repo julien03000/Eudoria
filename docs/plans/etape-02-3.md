@@ -1,6 +1,7 @@
 # Plan — Sous-étape 2.3 : le contenu avatar dans Eudoria
 
-- **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; **en cours** : étape 1 (point de contrôle 1).
+- **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; étape 1 faite : **point de contrôle 1
+  en attente du porteur** (§ 9).
 - **Branche :** `etape-02-avatars`.
 - **Liée à :** ADR-0003 (C++, scripts Python), ADR-0005 (Git LFS), ADR-0009 (avatars), ADR-0010 (règle R1) ;
   plan 2.1 § 13–14 ; plan 2.2 (format et catalogue).
@@ -131,3 +132,76 @@ avant. Les fichiers MetaHuman restent hors du dépôt (ADR-0009). Une ligne dans
 5. `feat(avatars): generate the avatar catalog from the customizable object`
 6. `test(editor): enforce rule R1 on animation blueprints`
 7. `docs(avatars): sub-step 2.3 report`
+
+## 9. Point de contrôle 1 (2026-12-04) : licence, fichiers, plugins
+
+### 9.1 Licence (D2)
+Vérifiée : **permis** (§ 3 ter). Notre copie `CO_Eudoria` ira dans le dépôt **privé** (LFS) ; le dépôt doit rester privé
+(ligne ajoutée à l'ADR-0006).
+
+### 9.2 Fichiers d'Epic nécessaires (hors du dépôt, ADR-0009)
+Liste exacte : `tools/avatars/required-content.txt`, produite par `unreal/Scripts/list_avatar_dependencies.py`
+(commandlet Python de l'éditeur, sans fenêtre ; **relancé : même liste**).
+
+| Partie | Fichiers (paquets) | Taille |
+|---|---|---|
+| `MetaHumans/Common` (matériaux, textures partagées, rigs) | 152 | 140 Mo |
+| `MetaHumans/Clothing` : dépendances dures | 79 | 222 Mo |
+| `MetaHumans/Clothing` : 3 tenues que l'objet Mutable cite « en souple » (sweat, baskets, cargo) | 39 | 102 Mo |
+| `MetaHumans/Head` (visage, coiffures afro et nattes) | 71 | 135 Mo |
+| `MetaHumans/Body` + `Clipping_Meshes` | 13 | 31 Mo |
+| Objet Mutable + instance (`Showcase/COs/MetaHuman`) | 2 | 0,1 Mo |
+| **Total** | **356** | **629 Mo** |
+
+Les 3 tenues « en souple » sont gardées par prudence : l'étape 4 dira si `CO_Eudoria` s'en sert, sinon elles sortiront
+de la liste. **Laissés de côté** (autres références « en souple ») : aides visuelles de l'éditeur (gizmos de Control Rig),
+modèles de MetaHuman Creator, mannequins d'Epic (déjà dans Eudoria depuis la 1.7). Plan initial : ~1,3 Go estimés → **629 Mo**.
+
+### 9.3 Taille du dépôt et données dérivées (D4)
+- **Dans le dépôt (LFS)** : `CO_Eudoria` et son instance, **~80 Ko** aujourd'hui (l'objet d'Epic fait 75 Ko).
+- **Morphoses des visages** (une par visage, données dérivées) : ajoutées au maillage du visage **d'Epic**, donc **hors du
+  dépôt**, recalculées par script (D3). Elles ne touchent pas le dépôt.
+- **Visages fabriqués** (étape intermédiaire, depuis les préréglages d'Epic) : ~**400 Mo chacun** dans le prototype
+  (qualité « cinéma ») → **~12 Go pour 29**, hors du dépôt (E: : 748 Go libres). On pourra n'en garder que le maillage.
+- Données compilées de Mutable : `Saved/` et cache dérivé, **hors du dépôt**.
+- **Mémoire dans le jeu avec 29 visages** : à mesurer à l'étape 4, quand les 29 morphoses existeront (comme prévu en D4).
+
+### 9.4 Plugins (D8) — liste prouvée par les dépendances
+| Plugin | État | Pourquoi | Proposition |
+|---|---|---|---|
+| **Mutable** (+ SkeletalMerging, DataValidation) | bêta | l'objet Mutable | activer |
+| **HairStrands** (+ Niagara, GeometryCache, DeformerGraph, Dataflow, ComputeFramework) | stable | coiffures (grooms) | activer |
+| **HairStrandsMutable** | **expérimental** | coiffures dans Mutable | activer (risque noté au § 6) |
+| **RigLogic** | stable | visage MetaHuman (DNA) | activer |
+| **FullBodyIK** (module PBIK) | dossier « Experimental » | un Control Rig de MetaHuman | activer |
+| ControlRig, RigVM | stables | Control Rigs de MetaHuman | **déjà actifs** par défaut |
+| **MetaHumanCharacter** (MetaHuman Creator) | bêta, **éditeur** | **fabriquer les 29 visages et le corps masculin** depuis les préréglages d'Epic (nos scripts) | **éditeur seulement** (question Q-A) |
+| **GeometryScripting** | stable, éditeur | calcul des morphoses (nos scripts) | **éditeur seulement** (Q-A) |
+| MutableClothing, MetaHumanCoreTech, DNACalib, AlembicHairImporter, SkeletalMeshModelingTools, ModelingToolsEditorMode | — | **aucune dépendance** ne les demande (actifs dans le prototype seulement) | **ne pas activer** |
+| OpenXR | — | VR, sous-étape 2.6 | plus tard |
+
+**Q-A — où fabriquer les visages ?** (a) **dans l'éditeur d'Eudoria**, avec MetaHumanCharacter et GeometryScripting
+réservés à l'éditeur (`TargetAllowList: Editor`, jamais dans le client, comme la règle des outils de l'étape 10) ;
+(b) dans un projet « atelier » à part, hors du dépôt. **Recommandation : (a)** — un seul projet, recette plus simple et
+rejouable ; prix : MetaHumanCharacter amène beaucoup de plugins dans l'éditeur (LiveLink, ARKit…), donc plus de RAM à
+l'ouverture (à mesurer).
+
+### 9.5 Points nouveaux
+1. **Source intacte** : les fichiers d'Epic du prototype ont été **retouchés** (morphoses, solveur, objet Mutable) et les
+   copies d'origine n'ont pas été gardées durablement. La recette doit partir d'une copie **intacte** de l'exemple :
+   **action du porteur** — créer un nouveau projet « Mutable Sample » depuis Fab (lanceur Epic, ~8 Go), par exemple dans
+   `E:\Dev\Sources\MutableSample`. Rien n'est téléchargé par Claude.
+2. **Deux corps (D5)** : l'exemple n'a qu'un **corps féminin**, et ses **vêtements sont ajustés à ce corps**. Le corps
+   masculin viendra d'un préréglage masculin d'Epic (Bruce, Kelvin, Lorenzo… parmi les 29) fabriqué par MetaHuman Creator ;
+   les vêtements devront être **réajustés** au corps masculin (Mutable sait déformer un maillage vers un autre corps :
+   à essayer). C'est **le plus gros morceau de la 2.3** ; il aura son propre point de contrôle.
+3. **Compte Epic** : la fabrication des visages et du corps (rig automatique, textures) passe par un **service en ligne
+   d'Epic** → **connexion du porteur dans l'éditeur**, au moment de fabriquer les visages (étape 3/4). Le porteur sera
+   prévenu juste avant.
+4. **RAM** : la liste a été produite avec un éditeur sans fenêtre : **2,1 Go** au plus pour l'éditeur, **1,7 Go** de RAM
+   libre au minimum (Chrome, Oculus, Discord ouverts ; Docker arrêté).
+
+### 9.6 Questions au porteur
+1. Valider la liste des fichiers (356 fichiers, 629 Mo, hors du dépôt).
+2. Valider les plugins (§ 9.4) et **Q-A**.
+3. Créer la copie intacte de l'exemple « Mutable Sample » (et dire où).
