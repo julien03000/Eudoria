@@ -178,7 +178,9 @@ shared/api/core-v1.yaml          # contrat OpenAPI public v1 (1.5.0) — écrit 
 shared/test-vectors/entry-tickets/ # tickets signés + clés PUBLIQUES + verdict attendu : même verdict exigé de chaque vérificateur
 tools/avatars/
 ├── avatar-catalog-source.json   # source du catalogue d'avatars : identifiants stables et noms Mutable
-└── build-avatar-catalog.ps1     # fabrique le catalogue du noyau à partir de cette source (-Check : vérifie seulement)
+├── build-avatar-catalog.ps1     # fabrique le catalogue du noyau à partir de cette source (-Check : vérifie seulement)
+├── required-content.txt         # 2.3 : les 356 paquets d'Epic nécessaires à l'avatar (hors du dépôt), liste générée
+└── test-setup-avatars.ps1       # 2.3 : test de tools/dev/setup-avatars.ps1 sur un faux exemple
 tools/dev/
 ├── docker-compose.yml           # PostgreSQL 18.7, publié sur 127.0.0.1 uniquement
 ├── DotEnv.ps1                   # lecture de .env + chaîne de connexion et deux clés de signature en mémoire (partagés)
@@ -351,6 +353,8 @@ la carte de démarrage est la carte vide du moteur (`/Engine/Maps/Entry`).
 ```
 unreal/
 ├── Eudoria.uproject                     # UE 5.8 (moteur du lanceur) ; plugins : EudoriaCore, Python (éditeur seul) ;
+│                                        # avatar (2.3) : Mutable, HairStrands, HairStrandsMutable, RigLogic, FullBodyIK ;
+│                                        # éditeur seul : MetaHumanCharacter, GeometryScripting ;
 │                                        # AndroidFileServer DÉSACTIVÉ jusqu'à la fin de l'étape 4 (jeton écrit dans les .ini)
 ├── Config/
 │   ├── DefaultEngine.ini                # carte de démarrage, mode de jeu du front-end, DX12 / SM6
@@ -423,6 +427,11 @@ unreal/
   fermé, passage à blanc par défaut) : `unreal/Scripts/remove_fab_quality_tier.py` (supprime un niveau de qualité
   inutilisé, par l'éditeur, seulement si rien d'autre ne le référence) et `unreal/Scripts/enable_fab_nanite.py`
   (Nanite sur les maillages, réglage « utilisé avec Nanite » sur leurs matériaux).
+- **Contenu d'Epic de l'avatar (2.3, hors du dépôt) :** `unreal/Content/MetaHumans/` et `unreal/Content/Showcase/`
+  (fichiers de l'exemple « Mutable Sample », mêmes chemins) sont **ignorés par git** (ADR-0009).
+  `tools/dev/setup-avatars.ps1` les copie depuis une copie **intacte** de l'exemple (`E:\Dev\Sources\MutableSample`),
+  d'après `tools/avatars/required-content.txt` (générée par `unreal/Scripts/list_avatar_dependencies.py`), et vérifie
+  l'empreinte SHA-1 de chaque fichier (`tools/avatars/required-content.sha1.json`). Recette : `docs/avatars/assets.md`.
 - **Scène de test de rendu (1.7)** — module `Eudoria`, dossier `RenderTest/` :
   - `EudoriaLocomotion` (fonctions pures : état sol / saut / chute / réception, position dans l'espace de mélange),
     `UEudoriaRenderTestInput` (touches construites en C++, aucune ressource d'entrée), `UEudoriaRenderTestSettings`

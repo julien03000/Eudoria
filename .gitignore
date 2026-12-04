@@ -69,6 +69,10 @@ Packaged/
 /unreal/Content/Characters/
 /unreal/Content/Fab/
 /unreal/Content/RenderTest/
+# Epic avatar content (sub-step 2.3, ADR-0009): MetaHuman and Mutable sample files stay out of the
+# repository; tools/dev/setup-avatars.ps1 puts them back. Our own avatar assets live elsewhere (LFS).
+/unreal/Content/MetaHumans/
+/unreal/Content/Showcase/
 # Crash reports & profiling captures
 *.dmp
 *.utrace

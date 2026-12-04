@@ -1,7 +1,8 @@
 # Plan — Sous-étape 2.3 : le contenu avatar dans Eudoria
 
 - **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; étape 1 faite, **point de contrôle 1 validé le
-  2026-12-04** (§ 9.7) ; en cours : étapes qui ne dépendent pas de la copie intacte de l'exemple.
+  2026-12-04** (§ 9.7) ; plugins activés et script de mise en place écrit (§ 9.8, 9.9) ; **en attente de la copie
+  intacte de l'exemple** (porteur).
 - **Branche :** `etape-02-avatars`.
 - **Liée à :** ADR-0003 (C++, scripts Python), ADR-0005 (Git LFS), ADR-0009 (avatars), ADR-0010 (règle R1) ;
   plan 2.1 § 13–14 ; plan 2.2 (format et catalogue).
@@ -216,3 +217,37 @@ l'ouverture (à mesurer).
    fait. En attendant : avancer sur ce qui n'en dépend pas, sinon s'arrêter proprement.
 4. **Prévenir le porteur avant toute étape qui demande sa connexion au compte Epic** ; s'arrêter au prochain point de
    contrôle.
+
+### 9.8 Plugins activés : RAM de l'éditeur à l'ouverture (2026-12-04)
+Mesure : éditeur d'Eudoria ouvert avec fenêtre (carte vide `/Engine/Maps/Entry`), relevé **30 s après la fin du
+démarrage** (registre des assets écrit), puis fermeture normale ; 3 ouvertures avant et 3 après ; Chrome, Oculus,
+Discord ouverts ; Docker arrêté. « Utilisée » = mémoire physique du processus ; « réservée » = mémoire privée.
+
+| | Démarrage du moteur | Utilisée | Réservée | Pic utilisée | Pic réservée | RAM libre au plus bas |
+|---|---|---|---|---|---|---|
+| **Avant** (3 ouvertures) | 14,7 – 20,5 s | 3,02 – 3,09 Go | 4,25 – 4,36 Go | 3,33 – 3,34 Go | 4,43 – 4,55 Go | 1,20 – 1,38 Go |
+| **Après** (3 ouvertures) | 15,1 – 24,6 s | 3,24 – 3,42 Go | 4,70 – 4,75 Go | 3,54 – 3,69 Go | 5,11 – 5,37 Go | 0,67 – 1,06 Go |
+| **Écart** | ≈ +1 s | **≈ +0,25 Go** | **≈ +0,4 Go** | ≈ +0,25 Go | ≈ +0,75 Go | ≈ −0,4 Go |
+
+Une première mesure « avant » (3,03 Go utilisés, 4,02 Go réservés) a été prise avec un autre critère de fin ; une
+deuxième s'est terminée par un **arrêt brutal** de l'éditeur (fin forcée de la tâche de mesure ; aucun fichier ouvert ni
+modifié) : toutes deux écartées. **Contenu d'Epic pas encore copié** : la RAM réelle de l'éditeur avec l'objet Mutable
+et les visages sera mesurée aux étapes suivantes.
+
+Avec les plugins, **2 avertissements nouveaux**, tous deux du moteur : style d'interface `MetaHumanAuthenticationMenu`
+introuvable (MetaHuman Creator) et `LogTextureGraph: serialize Var v-1: NOT FOUND`. Les 20 « erreurs »
+`LogAutomationTest: Condition failed` du journal sont présentes avant comme après (auto-tests du moteur au démarrage).
+Compilation d'`EudoriaEditor` : réussie, 141 s (6 actions en parallèle au plus) ; **47 tests Unreal sur 47 réussis**
+(noyau et base lancés pour les 7 tests d'intégration).
+
+### 9.9 Avancement en attendant la copie intacte de l'exemple (2026-12-04)
+- **Fait** : plugins activés (§ 9.8) ; **script de mise en place** `tools/dev/setup-avatars.ps1` (copie, empreintes
+  SHA-1, `-Check`, `-WriteManifest`) et sa recette `docs/avatars/assets.md` ; **test** `tools/avatars/test-setup-avatars.ps1`
+  sur un faux exemple : **12 cas sur 12** (dossier vide, relance sans changement, fichier retiré ou modifié signalé puis
+  remis, source différente refusée, source incomplète refusée) ; tests de mutation du script : **5 sur 5** détectées.
+- **Dépend de la copie intacte** (porteur) : écrire les empreintes (`-WriteManifest`), copier les 356 paquets, puis la
+  suite (retouches par script, `CO_Eudoria`, visages).
+- **Prochaine étape qui demandera la connexion du porteur à son compte Epic** : la fabrication des 29 visages et du corps
+  masculin (MetaHuman Creator, service en ligne d'Epic). Elle vient **après** la copie et les retouches ; le porteur
+  sera prévenu avant.
+
