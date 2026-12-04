@@ -1,0 +1,14 @@
+{
+    "script":  "unreal/Scripts/retouch_avatar_content.py",
+    "recordedOn":  "2026-12-04",
+    "files":  {
+                  "MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.uasset":  {
+                                                                                                       "size":  82881,
+                                                                                                       "sha1":  "955203cdf0ed538297c702bd366aff616b421ecf"
+                                                                                                   },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly.uasset":  {
+                                                                                       "size":  44831973,
+                                                                                       "sha1":  "3df50276fbdf942108b2bec4e529c714ef1bdd56"
+                                                                                   }
+              }
+}
