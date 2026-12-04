@@ -28,4 +28,14 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Eudoria|Avatar")
 	static bool SetSkeletonPreviewMesh(USkeleton* Skeleton, USkeletalMesh* Mesh);
+
+	/**
+	 * Turns on the real-time morph targets of a customizable object (Mutable): the object's flag, and "use all real-time
+	 * morphs" on every skeletal mesh node whose mesh path contains MeshNameContains, if any (Epic's object has none: the
+	 * head is a mesh parameter). Needed to blend faces in game (ADR-0009). Node classes are private to Mutable's editor
+	 * module, hence reflection.
+	 * Returns how many settings were changed (0 = already on), or -1 if the object's flag was not found (see Report).
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Eudoria|Avatar")
+	static int32 EnableRealTimeMorphs(UObject* CustomizableObject, const FString& MeshNameContains, FString& Report);
 };
