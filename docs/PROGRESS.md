@@ -16,6 +16,14 @@
   **356 autres comptes de test** plus anciens (2026-11-24 → 28 : `n-…` 180, `t-…` 120, `w-…` 10, `lim-…` 7, `ue-…` 25,
   et quelques autres) **et le compte personnel du porteur** (gardé) : **question posée au porteur**.
 - **Mesures de durée de la 1.4 : critère jugé tenu**, sujet clos (plan 1.4, § 15).
+- **Passage à 32 Go de RAM : commandés par le porteur, livraison prévue vers Noël 2026** (~2026-12-25). **Juste après** :
+  (1) retirer la limite de compilations parallèles (`%APPDATA%\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml` :
+  `MaxParallelActions`, `MemoryPerActionBytes`) ; (2) relever la mémoire de WSL (`%USERPROFILE%\.wslconfig`, 4 → 32 Go
+  ou moins selon l'usage) ; (3) **campagne 2** de mesures de rendu (Lumen logiciel **et** matériel, `docs/perf/README.md`) ;
+  (4) **refaire les mesures des avatars** (critère E3, RAM libre, leviers D3).
+- **D4 précisé (2026-12-04)** : on garde **les 29 visages**, même si c'est plus lent ou plus lourd avec 16 Go. D'ici aux
+  32 Go, si la mémoire coince (éditeur, compilation de Mutable) : **ne pas réduire le nombre de visages**, travailler
+  **par lots** (quelques visages à la fois, éditeur fermé entre deux lots) et **noter les mesures de RAM**.
 - **Plan 2.3 validé** : D1/D2 copie `CO_Eudoria` dans le dépôt (LFS) après vérification de la licence Fab ; D3, D7, D8
   recommandations ; D4 29 visages hors du dépôt (8 s'ils doivent y entrer), mémoire à mesurer ; D5 deux corps ; D6
   peau et cheveux si l'essai réussit ; D9 catalogue `eudoria-avatar-2` avec conversion. Détail : plan 2.3 § 3 bis.
@@ -107,7 +115,7 @@ Lorenzo à 100 %, marche / course à la première personne (regarder ses pieds),
 | Évaluation de MetaHuman : vue de son propre corps à la 1re personne, coût, IK du corps entier en VR, licence, taille LFS | Étape 2 | ROADMAP, ADR-0008 |
 | ~~Nom d'affichage libre distinct du pseudo~~ — **abandonné** (décision du porteur, 2026-11-28 : le nom affiché est le pseudo) | Clos | 1.2 |
 | Identité visuelle et ergonomie des écrans (contraste) ; Widget Blueprints pour la mise en page à reconsidérer | Chantier transverse, au plus tard étape 2 | 1.5 |
-| Passage à **32 Go de RAM**, puis **campagne 2** de mesures (Lumen logiciel **et matériel**, même scène) | Avant l'étape 3 | 1.7 |
+| Passage à **32 Go de RAM** (**livraison prévue vers Noël 2026**), puis : limite de compilations parallèles retirée, mémoire de WSL relevée, **campagne 2** de mesures (Lumen logiciel **et matériel**, même scène), mesures des avatars refaites | Vers le 2026-12-25 | 1.7, 2.1 |
 | Compilation d'Unreal depuis les sources (serveurs dédiés) ; brancher le vérificateur de tickets dans `PreLogin` | Étape 3 | ADR-0004, 1.6 |
 | Confort en VR : téléportation ou déplacement continu, rotation par crans ; pose de la tête/des mains en réseau | Étape 4 | ADR-0008 |
 | Réactiver `AndroidFileServer` (jeton hors dépôt) ; test d'export Quest/Android | Fin d'étape 4 | 1.5, ADR-0003 |
@@ -600,4 +608,5 @@ et le jeu continue à l'écran (vérifié).
    Animation Blueprints / Control Rig (ADR-0003, ADR-0008).
 2. **Claude, au démarrage de l'étape 2** : créer la branche `etape-02-avatars` depuis `main`, puis proposer le
    découpage de l'étape et le plan de la première sous-étape (évaluation de MetaHuman), avant tout code.
-3. *Avant l'étape 3* : passage à 32 Go, puis campagne 2 de mesures avec Lumen matériel (`docs/perf/README.md`).
+3. *Vers Noël 2026* : passage à 32 Go (RAM commandée), puis : retirer `MaxParallelActions` / `MemoryPerActionBytes`, relever
+   la mémoire de WSL, campagne 2 de mesures (Lumen logiciel et matériel, `docs/perf/README.md`), refaire les mesures des avatars.

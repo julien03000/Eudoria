@@ -46,7 +46,7 @@ performances (2.7).
 |---|---|
 | D1 / D2 | **Notre copie `CO_Eudoria`, dans le dépôt privé (LFS)**, **après avoir revérifié dans la licence Fab** que c'est permis ; **en cas de doute : arrêt et question au porteur** |
 | D3 | Recommandation : retouches des fichiers d'Epic **refaites par script** à chaque mise en place |
-| D4 | **29 visages** s'ils restent **hors du dépôt** ; **8** s'ils doivent aller dans le dépôt. Vérifier aussi que leurs **données dérivées** (morphoses dans `CO_Eudoria`, etc.) ne font pas exploser la taille du dépôt, et **mesurer la mémoire dans le jeu avec 29 visages** ; si c'est trop lourd, proposer un nombre au porteur |
+| D4 | **29 visages** (précision du porteur, 2026-12-04 : **on garde les 29 même si c'est plus lent ou plus lourd** avec 16 Go ; si la mémoire coince, travail **par lots**, éditeur fermé entre deux lots, mesures de RAM notées ; 32 Go attendus vers Noël). Initialement : 29 s'ils restent **hors du dépôt**, 8 s'ils devaient aller dans le dépôt. Vérifier aussi que leurs **données dérivées** (morphoses dans `CO_Eudoria`, etc.) ne font pas exploser la taille du dépôt, et **mesurer la mémoire dans le jeu avec 29 visages** ; si c'est trop lourd, proposer un nombre au porteur |
 | D5 | **Les deux corps (féminin et masculin) dès la 2.3** |
 | D6 | **Oui** : teinte de peau et couleur des cheveux, **si l'essai court réussit** (contrat 1.6.0) |
 | D7 | Recommandation : chercher la cause de C4 (une demi-journée au plus), puis interdire ce niveau de détail si on ne trouve pas, en mesurant le coût |
@@ -56,6 +56,26 @@ performances (2.7).
 Conséquences sur les étapes ci-dessous : l'étape 1 vérifie aussi la licence Fab (D2) ; l'étape 4 couvre les deux corps
 (D5) ; l'étape 5 publie `eudoria-avatar-2` et la conversion côté noyau (D9) ; la mesure de mémoire avec 29 visages est
 faite dès que les visages sont en place (D4). **Le porteur sera prévenu avant toute connexion à son compte Epic.**
+
+## 3 ter. Licence Fab : vérification (D2, 2026-12-04)
+
+Texte lu : **Fab End User License Agreement** (texte complet, juridiquement contraignant, sur fab.com/eula, « Last updated :
+October 1st, 2024 » pour le résumé), le 2026-12-04. Je ne suis pas juriste ; ce qui suit est une lecture, pas un avis.
+- **§ 3 a** (licence standard) : droit d'**utiliser, reproduire et modifier** le contenu **en privé**, « however you want »
+  tant que l'accord est respecté → **notre copie modifiée `CO_Eudoria` est permise.**
+- **§ 5 a** (partage du contenu seul) : interdit, **sauf** avec des collaborateurs du projet, « directly or through a
+  third-party repository » ; l'exemple donné est un **dépôt privé en ligne** → un dépôt **privé** GitHub est expressément
+  prévu, même avec des collaborateurs ; ici, seul le porteur y a accès.
+- **§ 4 c** : un jeu qui **inclut** le contenu peut être distribué aux joueurs (le contenu n'y sert qu'au jeu) ;
+  **interdit** : redistribuer le contenu **seul** (§ 5 a, résumé : « on a standalone basis »).
+- Le contenu **publié par Epic** sur Fab (comme l'exemple Mutable) relève de **ce même accord** (le § 14 parle du contenu
+  « created by Epic and originally provided to you by Epic under this Agreement »).
+- **§ 16 l** (IA) : le contenu marqué « NoAI » ne peut pas servir à entraîner une IA générative (déjà exclu : ADR-0009).
+
+**Conclusion : pas de doute → D1/D2 appliquées** (copie `CO_Eudoria` dans le dépôt **privé**, LFS). **Conditions à
+respecter** : le dépôt **reste privé** ; un futur collaborateur n'y aura accès que pour travailler sur Eudoria (§ 5 a) ;
+si le dépôt devait un jour devenir **public**, `CO_Eudoria` (et tout fichier dérivé d'un contenu Fab) devrait en sortir
+avant. Les fichiers MetaHuman restent hors du dépôt (ADR-0009). Une ligne dans l'ADR-0006 (dépôt privé) le rappellera.
 
 ## 4. Étapes proposées
 

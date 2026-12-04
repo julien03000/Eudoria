@@ -67,6 +67,9 @@ jour régulièrement. Un hébergeur n'est pas une sauvegarde à lui seul (erreur
 - Activer Git LFS dans le dépôt (`git lfs install`), envoyer `main`, tester le verrouillage.
 - Surveiller le quota LFS ; définir un budget mensuel maximum chez l'hébergeur pour éviter les surprises.
 - Ajouter une procédure de sauvegarde secondaire dans `docs/SETUP.md`.
+- **Le dépôt doit rester privé** (constat du 2026-12-04, licence Fab, plan 2.3 § 3 ter) : il contient des fichiers
+  dérivés de contenus Fab (ex. `CO_Eudoria`), qu'on n'a le droit de partager qu'avec des collaborateurs du projet.
+  Avant de rendre le dépôt public, ces fichiers devraient en sortir.
 
 ## Sources
 - GitHub : [facturation Git LFS](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-git-large-file-storage/about-billing-for-git-large-file-storage), [tarifs](https://github.com/pricing), [à propos de Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage)
