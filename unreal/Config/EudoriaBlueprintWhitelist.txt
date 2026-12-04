@@ -1,0 +1,9 @@
+# Epic animation Blueprints and Control Rigs accepted UNTOUCHED (ADR-0010, rule R1, point 3).
+# One line per asset: "<SHA-1 of the .uasset file, lowercase hex> <long package name>".
+# Checked by the Unreal test Eudoria.Editor.NoBlueprintLogic: a listed asset that changed or is missing fails the test.
+# The SHA-1 come from tools/avatars/required-content.sha1.json (untouched "Mutable Sample", recorded 2026-12-04);
+# after an engine or MetaHuman update, compare and update both files together (docs/avatars/assets.md, § 3).
+
+4bb34e23ef62917d07bc5fa98ea6815dfd4d1e43 /Game/MetaHumans/Common/Body/ABP_Body_PostProcess
+c5c1cce648275f8d3cbb8ed8569f3fca6ef17ebe /Game/MetaHumans/Common/Face/ABP_Face_PostProcess
+09cf0e581965b70e1285b35b655d5c488600513a /Game/MetaHumans/Common/Face/CR_MetaHuman_HeadMovement_IK_Proc
