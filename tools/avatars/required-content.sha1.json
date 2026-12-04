@@ -1,0 +1,1430 @@
+{
+    "source":  "Mutable Sample (Fab, Epic), untouched copy in E:\\Dev\\Sources\\MutableSample",
+    "recordedOn":  "2026-12-04",
+    "files":  {
+                  "MetaHumans/Body/Baked/T_Body_BC.uasset":  {
+                                                                 "size":  2764313,
+                                                                 "sha1":  "f816fcdc22e9144c0c77168aee5ef5092163a4ec"
+                                                             },
+                  "MetaHumans/Body/Baked/T_Body_N.uasset":  {
+                                                                "size":  5685291,
+                                                                "sha1":  "26dc2cb0f87f9092a2adb0c1140a384b1952bffc"
+                                                            },
+                  "MetaHumans/Body/Baked/T_Body_Scatter.uasset":  {
+                                                                      "size":  51697,
+                                                                      "sha1":  "1bfb6addfdc4ccef803c17fe65d18c4c6810c10e"
+                                                                  },
+                  "MetaHumans/Body/Baked/T_Body_SRMF.uasset":  {
+                                                                   "size":  7543485,
+                                                                   "sha1":  "68ce9e39ec9f5ffe2d89d57eca76591fa8bb3b3e"
+                                                               },
+                  "MetaHumans/Body/Materials/MI_Body_Baked.uasset":  {
+                                                                         "size":  15784,
+                                                                         "sha1":  "747fdeda4aad9565c1cd89040efa5921db00441a"
+                                                                     },
+                  "MetaHumans/Body/PHYS_MH_Female.uasset":  {
+                                                                "size":  220775,
+                                                                "sha1":  "6a226ab853f9c7ca7ad8422d82f01ed48e617318"
+                                                            },
+                  "MetaHumans/Body/SKM_MH_Female_BodyMesh.uasset":  {
+                                                                        "size":  11742793,
+                                                                        "sha1":  "e8e3945ef4aa88f8e43690ef0a2a8f7cb848442d"
+                                                                    },
+                  "MetaHumans/Body/SKM_MH_Female_BodyMesh_DNA.uasset":  {
+                                                                            "size":  4554536,
+                                                                            "sha1":  "48ba8af91c891cc62a71431ab91c46d66958d16e"
+                                                                        },
+                  "MetaHumans/Clipping_Meshes/MH_SK_Clipping_Boots.uasset":  {
+                                                                                 "size":  43285,
+                                                                                 "sha1":  "8b71ffa7ceff0b323ca8b6610bb184361b6ef500"
+                                                                             },
+                  "MetaHumans/Clipping_Meshes/MH_SK_Clipping_LongTrousers.uasset":  {
+                                                                                        "size":  43024,
+                                                                                        "sha1":  "bcb1207a6cd54e30c3a36f4c72c065d7780e1f29"
+                                                                                    },
+                  "MetaHumans/Clipping_Meshes/MH_SK_Clipping_Shirt.uasset":  {
+                                                                                 "size":  43084,
+                                                                                 "sha1":  "3aea4a4164f5832339e3896a284ba9850d0f57be"
+                                                                             },
+                  "MetaHumans/Clipping_Meshes/MH_SK_Clipping_Shoes.uasset":  {
+                                                                                 "size":  42812,
+                                                                                 "sha1":  "f2a9963188b2de41943c5598797a08ea59236e17"
+                                                                             },
+                  "MetaHumans/Clipping_Meshes/MH_SK_Clipping_ShortTrousers.uasset":  {
+                                                                                         "size":  43308,
+                                                                                         "sha1":  "38df8dbabf5ae185b22ef1c5e3c5bdd06e031b82"
+                                                                                     },
+                  "MetaHumans/Clothing/Boots/Clothing/clothing_AO.uasset":  {
+                                                                                "size":  37088,
+                                                                                "sha1":  "57dc8656b93218abad7b7bce196cdc50a4c0a69a"
+                                                                            },
+                  "MetaHumans/Clothing/Boots/Clothing/clothing_N.uasset":  {
+                                                                               "size":  6660,
+                                                                               "sha1":  "5bf346e84c3a47a85120a642890f994a5c57828f"
+                                                                           },
+                  "MetaHumans/Clothing/Boots/Clothing/DefaultMaps/black_masks.uasset":  {
+                                                                                            "size":  5007,
+                                                                                            "sha1":  "3bea9dfb07ff2ec4aca9809dd16d48f914ff719a"
+                                                                                        },
+                  "MetaHumans/Clothing/Boots/Clothing/DefaultMaps/Clothing_Default_Mask.uasset":  {
+                                                                                                      "size":  67346,
+                                                                                                      "sha1":  "383175c56ca1f80a1ad684ed663ed3cebf947d4f"
+                                                                                                  },
+                  "MetaHumans/Clothing/Boots/Clothing/DefaultMaps/color_spectrum.uasset":  {
+                                                                                               "size":  57769,
+                                                                                               "sha1":  "7dabeb67fd8a7b76782363fa82bdac969d3760b6"
+                                                                                           },
+                  "MetaHumans/Clothing/Boots/Clothing/DefaultMaps/WhiteSquareTexture.uasset":  {
+                                                                                                   "size":  4790,
+                                                                                                   "sha1":  "f028c6bb43d6c90c05eb434ab3ca0dff7689d0f3"
+                                                                                               },
+                  "MetaHumans/Clothing/Boots/Clothing/Macros/macro_heather_04.uasset":  {
+                                                                                            "size":  3699286,
+                                                                                            "sha1":  "fa4fcdee3bdd8a138f0756f58264a6b0a3146646"
+                                                                                        },
+                  "MetaHumans/Clothing/Boots/Clothing/Macros/macro_linen_rbess3s_4K.uasset":  {
+                                                                                                  "size":  3633953,
+                                                                                                  "sha1":  "7fe72b90661f9215681aece78bfde309cf4b2ad2"
+                                                                                              },
+                  "MetaHumans/Clothing/Boots/Clothing/Macros/macro_pilling_A.uasset":  {
+                                                                                           "size":  3303724,
+                                                                                           "sha1":  "d46bf1598f34d43c333e83514325b41fad00634e"
+                                                                                       },
+                  "MetaHumans/Clothing/Boots/Clothing/MaterialFunction/MatLayerBlend_Aniso.uasset":  {
+                                                                                                         "size":  23121,
+                                                                                                         "sha1":  "febb9ca6b637f55736fca1501a7c29bd4f60df61"
+                                                                                                     },
+                  "MetaHumans/Clothing/Boots/Clothing/MaterialFunction/MF_AvgColorReplace.uasset":  {
+                                                                                                        "size":  14150,
+                                                                                                        "sha1":  "d2ae370f729287762e08d0ae040b4df9d557e6f1"
+                                                                                                    },
+                  "MetaHumans/Clothing/Boots/Clothing/MaterialFunction/MF_PowerVariation.uasset":  {
+                                                                                                       "size":  14323,
+                                                                                                       "sha1":  "790e0e349cde5aec219fed41eaf2f2967c2fde22"
+                                                                                                   },
+                  "MetaHumans/Clothing/Boots/Clothing/MaterialFunction/MF_PrintGraphic.uasset":  {
+                                                                                                     "size":  25102,
+                                                                                                     "sha1":  "228c83a1a7a18c71d1db259aa2f7f5636bc7da8d"
+                                                                                                 },
+                  "MetaHumans/Clothing/Boots/Clothing/MaterialFunction/MF_PrintRepeats.uasset":  {
+                                                                                                     "size":  41239,
+                                                                                                     "sha1":  "d2108e5eae406dbaf262d6f4364385296f927f2c"
+                                                                                                 },
+                  "MetaHumans/Clothing/Boots/Clothing/Micros/micro_weave_denim_diffuse.uasset":  {
+                                                                                                     "size":  218512,
+                                                                                                     "sha1":  "3fc5bd7c486cd015384a1623e0290424c375824c"
+                                                                                                 },
+                  "MetaHumans/Clothing/Boots/Clothing/Micros/micro_weave_denim_N.uasset":  {
+                                                                                               "size":  2210854,
+                                                                                               "sha1":  "019afe6462e55a83166cee8f1814b3c18d993d5b"
+                                                                                           },
+                  "MetaHumans/Clothing/Boots/Clothing/upresTest/MF_NormalStrength.uasset":  {
+                                                                                                "size":  10248,
+                                                                                                "sha1":  "93fb5e8ce706e5b601054b89bdd8ba3af927a65d"
+                                                                                            },
+                  "MetaHumans/Clothing/Boots/Clothing/Wrinkles/memory_wrinkles_normal.uasset":  {
+                                                                                                    "size":  3576217,
+                                                                                                    "sha1":  "99e00783c6806e694228dab14d57d9ef921e929b"
+                                                                                                },
+                  "MetaHumans/Clothing/Boots/M_fabric_simpler.uasset":  {
+                                                                            "size":  253836,
+                                                                            "sha1":  "1d5eea7798dde337f59c9de87338e075107e2d29"
+                                                                        },
+                  "MetaHumans/Clothing/Boots/M_shs_boots.uasset":  {
+                                                                       "size":  36643,
+                                                                       "sha1":  "630c80ccb5df5ace29878ce0bb0675b984997300"
+                                                                   },
+                  "MetaHumans/Clothing/Boots/MF_Passthrough.uasset":  {
+                                                                          "size":  12376,
+                                                                          "sha1":  "3f4928d30ff9adaafb2afdd0777d6f5f1aad9117"
+                                                                      },
+                  "MetaHumans/Clothing/Boots/MH_Female_Outfits_3.uasset":  {
+                                                                               "size":  4931398,
+                                                                               "sha1":  "b79e50d38ddab9f6e0d3d6d7d9fa14819267ce95"
+                                                                           },
+                  "MetaHumans/Clothing/Boots/MI_WI_OA_Boots_M_shs_boots.uasset":  {
+                                                                                      "size":  9230,
+                                                                                      "sha1":  "f3dac2d584b73784678d19eb34d80d0512651d0b"
+                                                                                  },
+                  "MetaHumans/Clothing/Boots/shs_boots_AO.uasset":  {
+                                                                        "size":  6257094,
+                                                                        "sha1":  "8c5628ec2d4f27c3f9b9856b4499ed5d9de058b1"
+                                                                    },
+                  "MetaHumans/Clothing/Boots/shs_boots_custom_stitches.uasset":  {
+                                                                                     "size":  68409,
+                                                                                     "sha1":  "eb27bd704aa4a994453cc4a2d688955a6eda03ec"
+                                                                                 },
+                  "MetaHumans/Clothing/Boots/shs_boots_Mask.uasset":  {
+                                                                          "size":  5426019,
+                                                                          "sha1":  "3d62092bd929dd286f334c15d552e656aa82558b"
+                                                                      },
+                  "MetaHumans/Clothing/Boots/shs_boots_N.uasset":  {
+                                                                       "size":  7817732,
+                                                                       "sha1":  "a291be846c685225ba60cabc76e55ddf7a1aa05f"
+                                                                   },
+                  "MetaHumans/Clothing/CargoPants/Clothing/Micros/micro_jeans_tile_N.uasset":  {
+                                                                                                   "size":  415487,
+                                                                                                   "sha1":  "fb8df8d6bc846194cb5a6e411d3eba29d9f886bb"
+                                                                                               },
+                  "MetaHumans/Clothing/CargoPants/Clothing/Wrinkles/crease_a_tileable_N.uasset":  {
+                                                                                                      "size":  969681,
+                                                                                                      "sha1":  "d2d8212f8fd0e9ab1671c5c95db1f3546cb0d776"
+                                                                                                  },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_AO.uasset":  {
+                                                                            "size":  3940900,
+                                                                            "sha1":  "ed888a965f1f2141eb470e538e0bb495557856c6"
+                                                                        },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_D.uasset":  {
+                                                                           "size":  14078836,
+                                                                           "sha1":  "40a207bd006524649a52a8a5b95c6ea7a919fb6d"
+                                                                       },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_fuzz_M.uasset":  {
+                                                                                "size":  7957890,
+                                                                                "sha1":  "9ec9a97d608e6dc51953e9c12c2bf733862c5896"
+                                                                            },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_Mask.uasset":  {
+                                                                              "size":  17122312,
+                                                                              "sha1":  "ed23a8afa727042dec36c237bcf11fa55556e87e"
+                                                                          },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_memory_fold_N.uasset":  {
+                                                                                       "size":  2554744,
+                                                                                       "sha1":  "006475c4fc068bbef2d125fe4267365fd5531701"
+                                                                                   },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_N.uasset":  {
+                                                                           "size":  16346582,
+                                                                           "sha1":  "c286b551e772b70d0821a4f25ed9946ba7f7c94b"
+                                                                       },
+                  "MetaHumans/Clothing/Jeans/btm_jeans_nrm_roughness_mask.uasset":  {
+                                                                                        "size":  2525577,
+                                                                                        "sha1":  "17727851c0047e7ee5288e127d87e56448d1c24c"
+                                                                                    },
+                  "MetaHumans/Clothing/Jeans/LongJeans/btm_jeans_slm_AO_2.uasset":  {
+                                                                                        "size":  5465431,
+                                                                                        "sha1":  "cb87686a643274ee6ae45c1c0eddfd1c85291d5c"
+                                                                                    },
+                  "MetaHumans/Clothing/Jeans/LongJeans/btm_jeans_slm_D.uasset":  {
+                                                                                     "size":  9220967,
+                                                                                     "sha1":  "955d0ba260815b091d8fd2b1bad4b227e9f1e37a"
+                                                                                 },
+                  "MetaHumans/Clothing/Jeans/LongJeans/btm_jeans_slm_Mask_02.uasset":  {
+                                                                                           "size":  4924830,
+                                                                                           "sha1":  "161f9d604cbff8101a4ead8ca1e327413b9c94d1"
+                                                                                       },
+                  "MetaHumans/Clothing/Jeans/LongJeans/btm_jeans_slm_N.uasset":  {
+                                                                                     "size":  9866796,
+                                                                                     "sha1":  "2aa5f2eb7e7d6bd66af802691b72ae75a757a99f"
+                                                                                 },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/btm_jeansmth_slm_AO.uasset":  {
+                                                                                          "size":  5670510,
+                                                                                          "sha1":  "89418b6097ac0708a9e15ad3832342c623e3a616"
+                                                                                      },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/btm_jeansmth_slm_D.uasset":  {
+                                                                                         "size":  13114682,
+                                                                                         "sha1":  "e66ebdd86fc1fc232376aae5456cf6513c1a44be"
+                                                                                     },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/btm_jeansmth_slm_Mask.uasset":  {
+                                                                                            "size":  4775653,
+                                                                                            "sha1":  "405891d36c9adece1328314aa2f2c5443788b6f8"
+                                                                                        },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/btm_jeansmth_slm_N.uasset":  {
+                                                                                         "size":  3889083,
+                                                                                         "sha1":  "94987566272fff80f2b67e20ea8cd4614ce01d42"
+                                                                                     },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/Clothing/Macros/macro_jeans_nrm_tile_overlay_D.uasset":  {
+                                                                                                                     "size":  816665,
+                                                                                                                     "sha1":  "fc32c6bbb83625526179884f379317554015679a"
+                                                                                                                 },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/Clothing/Micros/micro_jeans_tile_M.uasset":  {
+                                                                                                         "size":  184743,
+                                                                                                         "sha1":  "f2e3c137d559ef2d195c0c2ffc9102f2d72beebf"
+                                                                                                     },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/Clothing/Micros/micro_weave_plain.uasset":  {
+                                                                                                        "size":  355669,
+                                                                                                        "sha1":  "568a9d33e81fbe109dd2eb9aa7f54829f083e3db"
+                                                                                                    },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/Clothing/Micros/micro_weave_plain_normal.uasset":  {
+                                                                                                               "size":  2835673,
+                                                                                                               "sha1":  "da259f67965e5539e7168c1303e35ae54c07a37e"
+                                                                                                           },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/M_btm_jeans_slm_custom.uasset":  {
+                                                                                             "size":  27532,
+                                                                                             "sha1":  "cd7a6567fb804a99d27b84a5da2875d6cf2e2241"
+                                                                                         },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/M_btm_jeansmth_slm_custom.uasset":  {
+                                                                                                "size":  14331,
+                                                                                                "sha1":  "15870c270adba2b08e9b0cbea94cc8ab87a5d3b3"
+                                                                                            },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/M_jeans_nrm_custom_master.uasset":  {
+                                                                                                "size":  128637,
+                                                                                                "sha1":  "c91947a6a71047d75b46b37a1fb1e381ac5f9573"
+                                                                                            },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/MH_Female_Outfits.uasset":  {
+                                                                                        "size":  3403576,
+                                                                                        "sha1":  "4769c9292030a220d9c03af2f60d380ce4853a4e"
+                                                                                    },
+                  "MetaHumans/Clothing/Jeans/ShortJeans/MI_WI_OA_Jeansakn_M_btm_jeansmth_slm_custom.uasset":  {
+                                                                                                                  "size":  8973,
+                                                                                                                  "sha1":  "6c2e8eca1e41b6ca1ea58b6938e3dfb50c32103a"
+                                                                                                              },
+                  "MetaHumans/Clothing/Shirts/f_med_nrw_bod01_crwteetk_nrm_AO.uasset":  {
+                                                                                            "size":  2528869,
+                                                                                            "sha1":  "4e5ca685f5afea41a8b7035bd4488192acdb0217"
+                                                                                        },
+                  "MetaHumans/Clothing/Shirts/f_med_nrw_bod01_crwteetk_nrm_Mask.uasset":  {
+                                                                                              "size":  5263356,
+                                                                                              "sha1":  "6de2513044800a5c5f545c34989661a235c88c66"
+                                                                                          },
+                  "MetaHumans/Clothing/Shirts/f_med_nrw_bod01_crwteetk_nrm_N.uasset":  {
+                                                                                           "size":  4882282,
+                                                                                           "sha1":  "b600752095d1c7de2216cb7938f4c2c845fda58b"
+                                                                                       },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/clothing_N.uasset":  {
+                                                                                          "size":  6682,
+                                                                                          "sha1":  "75ad5b088ef499b05a2ee74778c7878802985003"
+                                                                                      },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/DefaultMaps/WhiteSquareTexture.uasset":  {
+                                                                                                              "size":  4812,
+                                                                                                              "sha1":  "bd8b26b1ae257624edc6d8f3443e3f669f953923"
+                                                                                                          },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/Macros/macro_fibers_distort_h_A.uasset":  {
+                                                                                                               "size":  393569,
+                                                                                                               "sha1":  "1e55fc798d9c980b86b194963e2b3c68ad546303"
+                                                                                                           },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/MaterialFunction/MatLayerBlend_Aniso.uasset":  {
+                                                                                                                    "size":  23165,
+                                                                                                                    "sha1":  "bf350ac52b12887016bb28669ee79e6c16a5a447"
+                                                                                                                },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/MaterialFunction/MF_AvgColorReplace.uasset":  {
+                                                                                                                   "size":  14172,
+                                                                                                                   "sha1":  "229b542cc8ecac3d495e739f0fa22bca5c4cbd95"
+                                                                                                               },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/MaterialFunction/MF_PowerVariation.uasset":  {
+                                                                                                                  "size":  14345,
+                                                                                                                  "sha1":  "1855fe38a573496d656407d7e6e68a03fb4fe4fa"
+                                                                                                              },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/MaterialFunction/MF_PrintGraphic.uasset":  {
+                                                                                                                "size":  25124,
+                                                                                                                "sha1":  "5a343fd299702b8a8bffa757a5a4ba87422aa60e"
+                                                                                                            },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/MaterialFunction/MF_PrintRepeats.uasset":  {
+                                                                                                                "size":  41261,
+                                                                                                                "sha1":  "dfba2380348192d39587f7462b901f26c24b4ea7"
+                                                                                                            },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/Micros/micro_poplin_height.uasset":  {
+                                                                                                          "size":  428059,
+                                                                                                          "sha1":  "fe6f2228d25d7022b7bbb0b92251812b1c75218a"
+                                                                                                      },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/Micros/micro_poplin_N.uasset":  {
+                                                                                                     "size":  1237056,
+                                                                                                     "sha1":  "8d5aaddb34d05b76e526b40eedefcec007648625"
+                                                                                                 },
+                  "MetaHumans/Clothing/Shirts/LongShirt/Clothing/upresTest/MF_NormalStrength.uasset":  {
+                                                                                                           "size":  10270,
+                                                                                                           "sha1":  "119f0ae7711cdab593d991c80ac1da73a599e319"
+                                                                                                       },
+                  "MetaHumans/Clothing/Shirts/LongShirt/f_med_nrw_bod01_crwtee_nrm_AO.uasset":  {
+                                                                                                    "size":  3527683,
+                                                                                                    "sha1":  "481d3fc61922d5c2996c227dcd028dd04f4075f0"
+                                                                                                },
+                  "MetaHumans/Clothing/Shirts/LongShirt/f_med_nrw_bod01_crwtee_nrm_Mask.uasset":  {
+                                                                                                      "size":  20996,
+                                                                                                      "sha1":  "088bd59f11b7792ce8ece01aea765b66ecc6aef8"
+                                                                                                  },
+                  "MetaHumans/Clothing/Shirts/LongShirt/f_med_nrw_bod01_crwtee_nrm_N.uasset":  {
+                                                                                                   "size":  6424849,
+                                                                                                   "sha1":  "23cc41721ed7db39cc144b3de65be1c2777fe27d"
+                                                                                               },
+                  "MetaHumans/Clothing/Shirts/LongShirt/fmnTeeLngCuf.uasset":  {
+                                                                                   "size":  73390,
+                                                                                   "sha1":  "8aafb158d1e471f4c4d62d3e63ab6e2310e20424"
+                                                                               },
+                  "MetaHumans/Clothing/Shirts/LongShirt/M_crw.uasset":  {
+                                                                            "size":  38126,
+                                                                            "sha1":  "6e0f1b312dda070d1f7c3f7b2e7de93f110780ec"
+                                                                        },
+                  "MetaHumans/Clothing/Shirts/LongShirt/M_f_bod01_crewtee.uasset":  {
+                                                                                        "size":  14387,
+                                                                                        "sha1":  "c8a3ffb46a4affae8d87794d89d83651eb27969f"
+                                                                                    },
+                  "MetaHumans/Clothing/Shirts/LongShirt/M_fabric_simpler.uasset":  {
+                                                                                       "size":  246562,
+                                                                                       "sha1":  "ad937e95c01e68b5d2d1fef6dd59bee6f1cc26a4"
+                                                                                   },
+                  "MetaHumans/Clothing/Shirts/LongShirt/MF_Passthrough.uasset":  {
+                                                                                     "size":  12398,
+                                                                                     "sha1":  "68eaf1b9b583afa520689cfef218b3746de21cb9"
+                                                                                 },
+                  "MetaHumans/Clothing/Shirts/LongShirt/MH_Female_Outfits_2.uasset":  {
+                                                                                          "size":  7647892,
+                                                                                          "sha1":  "1a945841f56b36ced9e743925f690a2c415be06c"
+                                                                                      },
+                  "MetaHumans/Clothing/Shirts/LongShirt/MI_WI_OA_TshirtLngCufSlv_M_f_bod01_crewtee.uasset":  {
+                                                                                                                 "size":  8830,
+                                                                                                                 "sha1":  "551e900cfd9d54d3bd74a52ad4aaacb6896d9c62"
+                                                                                                             },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/clothing_N.uasset":  {
+                                                                                            "size":  6686,
+                                                                                            "sha1":  "de2b6b80a96696b3a2fe82307089c4535190ed97"
+                                                                                        },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/DefaultMaps/WhiteSquareTexture.uasset":  {
+                                                                                                                "size":  4816,
+                                                                                                                "sha1":  "07952034c4408d7bdc62b0843893f19c405cd046"
+                                                                                                            },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/MaterialFunction/MatLayerBlend_Aniso.uasset":  {
+                                                                                                                      "size":  23173,
+                                                                                                                      "sha1":  "832a390ede72bbf180fbe3f0bbf5385fff53f097"
+                                                                                                                  },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/MaterialFunction/MF_AvgColorReplace.uasset":  {
+                                                                                                                     "size":  14176,
+                                                                                                                     "sha1":  "9c122d1e611b24ed3c00c2280abfbaaf48149071"
+                                                                                                                 },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/MaterialFunction/MF_PowerVariation.uasset":  {
+                                                                                                                    "size":  14349,
+                                                                                                                    "sha1":  "d9581d0c659d64be53c29f7f540363affe34c17c"
+                                                                                                                },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/MaterialFunction/MF_PrintGraphic.uasset":  {
+                                                                                                                  "size":  25128,
+                                                                                                                  "sha1":  "7998a1ef25980bd6974b5b920df237a636981940"
+                                                                                                              },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/MaterialFunction/MF_PrintRepeats.uasset":  {
+                                                                                                                  "size":  41265,
+                                                                                                                  "sha1":  "981e932401f4869ff6e0a641ac290110ed622aec"
+                                                                                                              },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/Micros/micro_doubleKnit_front_AOHCA_M.uasset":  {
+                                                                                                                       "size":  1550621,
+                                                                                                                       "sha1":  "1b12b09b6cbd0eb3fa05a13fc8ec3021c4948998"
+                                                                                                                   },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/Micros/micro_knit_front_AOHCA_M.uasset":  {
+                                                                                                                 "size":  1450460,
+                                                                                                                 "sha1":  "d1a4e8a456e7f8c7f00fea2a883521e0af1081c0"
+                                                                                                             },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/Micros/micro_knit_front_N.uasset":  {
+                                                                                                           "size":  5296776,
+                                                                                                           "sha1":  "10be525e0449ae32aa1abfa03895307a53a194bb"
+                                                                                                       },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/Clothing/upresTest/MF_NormalStrength.uasset":  {
+                                                                                                             "size":  10274,
+                                                                                                             "sha1":  "e6091a16f763c66fa96c4f804374446166e70fe8"
+                                                                                                         },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/M_fabric_simpler.uasset":  {
+                                                                                         "size":  253951,
+                                                                                         "sha1":  "e1bfb9f2612d35a1ea30c2386e422e948820742c"
+                                                                                     },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/M_top_hoodie.uasset":  {
+                                                                                     "size":  31585,
+                                                                                     "sha1":  "f8722128e31743f29e8ec5f0cc7d1f6f788dde61"
+                                                                                 },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/MF_Passthrough.uasset":  {
+                                                                                       "size":  12402,
+                                                                                       "sha1":  "de83eb5e895054520503a7361ddc14f5f107b0eb"
+                                                                                   },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/MH_Female_Outfits_2.uasset":  {
+                                                                                            "size":  5788175,
+                                                                                            "sha1":  "5cac14250ed2bc5df9c7d4c9044a6e8b4c480082"
+                                                                                        },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/MI_WI_OA_Hoodie_M_top_hoodie.uasset":  {
+                                                                                                     "size":  9375,
+                                                                                                     "sha1":  "b7ecf3c82463008ca793d40b49864741138a5d84"
+                                                                                                 },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/top_hoodie_AO.uasset":  {
+                                                                                      "size":  4641120,
+                                                                                      "sha1":  "50f94b6186d2b31126fdc7a899adf4ac6ca001af"
+                                                                                  },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/top_hoodie_Mask.uasset":  {
+                                                                                        "size":  21706372,
+                                                                                        "sha1":  "c4aa93761807278d07333d399b39090b9e0415a8"
+                                                                                    },
+                  "MetaHumans/Clothing/Shirts/LongShirt_2/top_hoodie_N.uasset":  {
+                                                                                     "size":  27660379,
+                                                                                     "sha1":  "c8f428b9e7a0eadb88b9b6f9ee3454aab1536148"
+                                                                                 },
+                  "MetaHumans/Clothing/Shoes/Clothing/clothing_N.uasset":  {
+                                                                               "size":  6660,
+                                                                               "sha1":  "884b30046c7f4205cf7f98efe3cbd9b5e4085f49"
+                                                                           },
+                  "MetaHumans/Clothing/Shoes/Clothing/DefaultMaps/WhiteSquareTexture.uasset":  {
+                                                                                                   "size":  4790,
+                                                                                                   "sha1":  "14b25eb1dfa72593e60f25c0bc644fb6b58b6a73"
+                                                                                               },
+                  "MetaHumans/Clothing/Shoes/Clothing/Macros/macro_heather_04_normal.uasset":  {
+                                                                                                   "size":  12672308,
+                                                                                                   "sha1":  "8253f7031070e22c502517860fff13454cd3db49"
+                                                                                               },
+                  "MetaHumans/Clothing/Shoes/Clothing/Macros/macro_linen_rbess3s_4K_02.uasset":  {
+                                                                                                     "size":  5206686,
+                                                                                                     "sha1":  "26644af660e2e9d43a59e294d476ddfe1f7b3a19"
+                                                                                                 },
+                  "MetaHumans/Clothing/Shoes/Clothing/Macros/macro_pilling_N.uasset":  {
+                                                                                           "size":  14515560,
+                                                                                           "sha1":  "33da1a0255330ce5cf1aee0741f8405a2af0f043"
+                                                                                       },
+                  "MetaHumans/Clothing/Shoes/Clothing/MaterialFunction/MatLayerBlend_Aniso.uasset":  {
+                                                                                                         "size":  23121,
+                                                                                                         "sha1":  "9adccfe92246000c4b0a8a6e3f347ee0bceb521f"
+                                                                                                     },
+                  "MetaHumans/Clothing/Shoes/Clothing/MaterialFunction/MF_AvgColorReplace.uasset":  {
+                                                                                                        "size":  14150,
+                                                                                                        "sha1":  "739498d42c5b66714f263cb0d4c4397a32af836c"
+                                                                                                    },
+                  "MetaHumans/Clothing/Shoes/Clothing/MaterialFunction/MF_PowerVariation.uasset":  {
+                                                                                                       "size":  14323,
+                                                                                                       "sha1":  "920709d9f11b6cf734b191c3200f7c352a74dc53"
+                                                                                                   },
+                  "MetaHumans/Clothing/Shoes/Clothing/MaterialFunction/MF_PrintGraphic.uasset":  {
+                                                                                                     "size":  25102,
+                                                                                                     "sha1":  "6d331aa5447417c1d037f4dd9df38c9a2ff3d825"
+                                                                                                 },
+                  "MetaHumans/Clothing/Shoes/Clothing/MaterialFunction/MF_PrintRepeats.uasset":  {
+                                                                                                     "size":  41239,
+                                                                                                     "sha1":  "a2b548c04bbc98c6a8365155eb9f0f5d2625407d"
+                                                                                                 },
+                  "MetaHumans/Clothing/Shoes/Clothing/upresTest/MF_NormalStrength.uasset":  {
+                                                                                                "size":  10248,
+                                                                                                "sha1":  "8f1ed3ecb24e024815bcd2e54478c9388fd74524"
+                                                                                            },
+                  "MetaHumans/Clothing/Shoes/M_fabric_simpler.uasset":  {
+                                                                            "size":  253808,
+                                                                            "sha1":  "ce0044c342d6efac0d24e9a3b6f5501fd0ffb0c8"
+                                                                        },
+                  "MetaHumans/Clothing/Shoes/M_shs_runningshoes.uasset":  {
+                                                                              "size":  41775,
+                                                                              "sha1":  "a7684763707559bf6d4e2eea79474608f13fbd70"
+                                                                          },
+                  "MetaHumans/Clothing/Shoes/MF_Passthrough.uasset":  {
+                                                                          "size":  12376,
+                                                                          "sha1":  "a8e833362ea7adf3bbca4cd70712d7aeec4860e9"
+                                                                      },
+                  "MetaHumans/Clothing/Shoes/MH_Female_Outfits_3.uasset":  {
+                                                                               "size":  4179976,
+                                                                               "sha1":  "86f3ba36cfa5f8f1ca5a2d27c663b036ba9b0823"
+                                                                           },
+                  "MetaHumans/Clothing/Shoes/MI_WI_OA_Runningshoes_M_shs_runningshoes.uasset":  {
+                                                                                                    "size":  11552,
+                                                                                                    "sha1":  "8395715d2297d38d77e919f7f668a418ca3ba5e5"
+                                                                                                },
+                  "MetaHumans/Clothing/Shoes/shs_runningshoes_AO.uasset":  {
+                                                                               "size":  5735763,
+                                                                               "sha1":  "6be68b3795fe17333007629dbb420e4f1118ee0c"
+                                                                           },
+                  "MetaHumans/Clothing/Shoes/shs_runningshoes_Mask.uasset":  {
+                                                                                 "size":  6898771,
+                                                                                 "sha1":  "44cc1301816d144a90ad6f4678b1012d37c31fea"
+                                                                             },
+                  "MetaHumans/Clothing/Shoes/shs_runningshoes_N.uasset":  {
+                                                                              "size":  10060945,
+                                                                              "sha1":  "9f9e382b597eb21dced7fd058e276b893306cc83"
+                                                                          },
+                  "MetaHumans/Clothing/Shoes/shs_runningshoes_nrm_detailTx_02.uasset":  {
+                                                                                            "size":  343941,
+                                                                                            "sha1":  "b9269e6a3a75f96b9ac79d294440d0f2e052b0a6"
+                                                                                        },
+                  "MetaHumans/Clothing/Shoes/shs_runningshoes_nrm_detailTx_N.uasset":  {
+                                                                                           "size":  5179267,
+                                                                                           "sha1":  "7046eab861be7db828175c86d4db091fc118310a"
+                                                                                       },
+                  "MetaHumans/Clothing/Shoes/shs_runningshoes_sole_mask.uasset":  {
+                                                                                      "size":  24423,
+                                                                                      "sha1":  "dbf92e4af7d2fb25f2a620b4bf178161115497c4"
+                                                                                  },
+                  "MetaHumans/Common/Body/ABP_Body_PostProcess.uasset":  {
+                                                                             "size":  132272,
+                                                                             "sha1":  "4bb34e23ef62917d07bc5fa98ea6815dfd4d1e43"
+                                                                         },
+                  "MetaHumans/Common/Body/IdentityTemplate/Body_LODSettings_High.uasset":  {
+                                                                                               "size":  57199,
+                                                                                               "sha1":  "7a9bfe2b0607afa9afbea9b4b65818fe1e526d17"
+                                                                                           },
+                  "MetaHumans/Common/Controls/CRSL_MetaHuman_Gizmo.uasset":  {
+                                                                                 "size":  4585,
+                                                                                 "sha1":  "7c48dc89eacd3d6f566a562e811c0befa0acf130"
+                                                                             },
+                  "MetaHumans/Common/Face/ABP_Face_PostProcess.uasset":  {
+                                                                             "size":  204160,
+                                                                             "sha1":  "c5c1cce648275f8d3cbb8ed8569f3fca6ef17ebe"
+                                                                         },
+                  "MetaHumans/Common/Face/CR_MetaHuman_HeadMovement_IK_Proc.uasset":  {
+                                                                                          "size":  1271617,
+                                                                                          "sha1":  "09cf0e581965b70e1285b35b655d5c488600513a"
+                                                                                      },
+                  "MetaHumans/Common/Face/Face_Archetype_Skeleton.uasset":  {
+                                                                                "size":  806816,
+                                                                                "sha1":  "84aa2a779176109a31723d2394fbc0dfbaf01227"
+                                                                            },
+                  "MetaHumans/Common/Face/Face_LODSettings_High.uasset":  {
+                                                                              "size":  96954,
+                                                                              "sha1":  "bc2209f59033df36e750adbbc05c617b3aa37dbf"
+                                                                          },
+                  "MetaHumans/Common/Face/PHYS_Face.uasset":  {
+                                                                  "size":  16877,
+                                                                  "sha1":  "85034bb8328f0a818cc1d778945e1cb002040cba"
+                                                              },
+                  "MetaHumans/Common/Female/Medium/NormalWeight/Body/metahuman_base_skel.uasset":  {
+                                                                                                       "size":  82626,
+                                                                                                       "sha1":  "eeec191e7420cc0aa04da4a390bbe6edb4ec5385"
+                                                                                                   },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_blendNormals.uasset":  {
+                                                                                                         "size":  16852,
+                                                                                                         "sha1":  "c546289e68d7b082249a89f0931164198f7fc92f"
+                                                                                                     },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_color_LinearTosRGB.uasset":  {
+                                                                                                               "size":  16338,
+                                                                                                               "sha1":  "533a49cd9472de564e93f174a35c07036c20e780"
+                                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_color_sRGBToLinear.uasset":  {
+                                                                                                               "size":  16338,
+                                                                                                               "sha1":  "6af70f6f6325b4993e376e6b1c66f42d4ccb76a0"
+                                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_normalRotator.uasset":  {
+                                                                                                          "size":  19442,
+                                                                                                          "sha1":  "af4ec589943bb03e276bdb4db7c197cfd2a2b2bb"
+                                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_normalStrength.uasset":  {
+                                                                                                           "size":  9945,
+                                                                                                           "sha1":  "9ff7a5c01df6f528eebc39e7a84398d5c4e6c0ce"
+                                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_ruler.uasset":  {
+                                                                                                  "size":  11439,
+                                                                                                  "sha1":  "51cd7d66556dc2d9f77f1ee31ddcefcb6320b71b"
+                                                                                              },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_UDIMs.uasset":  {
+                                                                                                  "size":  13568,
+                                                                                                  "sha1":  "c421149f350dceff77903dba168cc3057aa6d8ff"
+                                                                                              },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_UHM_QualitySwitch_MaterialAttributes.uasset":  {
+                                                                                                                                 "size":  14508,
+                                                                                                                                 "sha1":  "91d9aab92b08917127b14e4ce57a247bf123356d"
+                                                                                                                             },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_UHM_QualitySwitch_Scalar.uasset":  {
+                                                                                                                     "size":  14330,
+                                                                                                                     "sha1":  "533248fc96ccb48c82a9ccc49112ab0327594889"
+                                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Material_Functions/MF_UHM_QualitySwitch_Vector3.uasset":  {
+                                                                                                                      "size":  13994,
+                                                                                                                      "sha1":  "4eb7ad8ca5ca215cc7ff66be83d8770a00d03b3b"
+                                                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_Black_M.uasset":  {
+                                                                                                           "size":  7896,
+                                                                                                           "sha1":  "b77c0e4e06a09e1b306fae6227218181ce25d45d"
+                                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_Black_M_VT.uasset":  {
+                                                                                                              "size":  8454,
+                                                                                                              "sha1":  "9a02ad10bbcb4f833e68b819b3fbfce5b0c95075"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_Grey_C.uasset":  {
+                                                                                                          "size":  7703,
+                                                                                                          "sha1":  "0767a86d5a596303d924ccea073cd9a8c5263c25"
+                                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_Grey_C_VT.uasset":  {
+                                                                                                             "size":  8179,
+                                                                                                             "sha1":  "b9e7fd858b6f5a96752dc6a4d25b4765017e7964"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_Grey_HDR_C.uasset":  {
+                                                                                                              "size":  8042,
+                                                                                                              "sha1":  "45f0d36f75867ed2372c4821fdb138a73ea7110b"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_Grey_linear.uasset":  {
+                                                                                                               "size":  8016,
+                                                                                                               "sha1":  "8b8ada181e5df40185200d600574838098263a60"
+                                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_N.uasset":  {
+                                                                                                     "size":  7951,
+                                                                                                     "sha1":  "bc97c0e88939a6f49a8025a033fd11fc199dd3a1"
+                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_N_VT.uasset":  {
+                                                                                                        "size":  8462,
+                                                                                                        "sha1":  "eb147b91330132f0e9c479d7829a014c23a07624"
+                                                                                                    },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_White_C.uasset":  {
+                                                                                                           "size":  7724,
+                                                                                                           "sha1":  "6391d896eb60f2aa1b474f4e49151d43f64d4ae2"
+                                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/Placeholders/T_Flat_White_C_VT.uasset":  {
+                                                                                                              "size":  8216,
+                                                                                                              "sha1":  "e6a5ecf98a400149cab46c6f4d7279e2bf23f685"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/T_MH_BentNormal_AO.uasset":  {
+                                                                                                  "size":  898674,
+                                                                                                  "sha1":  "3e8aa24caccb369bad8b8777c7a9ee583a488f37"
+                                                                                              },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/T_MicroDetail001_N.uasset":  {
+                                                                                                  "size":  1432624,
+                                                                                                  "sha1":  "17cc3bd6a223200e99fda977acd6bb04231e82b3"
+                                                                                              },
+                  "MetaHumans/Common/Lookdev_UHM/Common/Textures/T_TilingNoise_001.uasset":  {
+                                                                                                 "size":  99174,
+                                                                                                 "sha1":  "fc9186f32d438e3868b0d6053746eda9abfe0129"
+                                                                                             },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Material_Functions/MF_circularMask.uasset":  {
+                                                                                                      "size":  15286,
+                                                                                                      "sha1":  "56d3f6591b17af47cc141920e37b1baa234f19c3"
+                                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Material_Functions/MF_customIris.uasset":  {
+                                                                                                    "size":  57198,
+                                                                                                    "sha1":  "748c0d52f12e01e5d64d66b5d0255c05bde0fcb7"
+                                                                                                },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Material_Functions/MF_pupilScale.uasset":  {
+                                                                                                    "size":  33074,
+                                                                                                    "sha1":  "7c949fe6a382e11f470a8ddf1ec330e41e869171"
+                                                                                                },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Material_Functions/MF_refractedUVs.uasset":  {
+                                                                                                      "size":  46929,
+                                                                                                      "sha1":  "68d0a5858b3412afdee7e0f77740e2637eb9099a"
+                                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/Baked/MI_EyeL_Baked.uasset":  {
+                                                                                                 "size":  10978,
+                                                                                                 "sha1":  "9b319601a6598a00e9166aed5060b7bcda85c715"
+                                                                                             },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/M_eye_eyeball_unified.uasset":  {
+                                                                                                   "size":  400934,
+                                                                                                   "sha1":  "5b7c9b9d4be49504a2fd7701a5eeb4fa01a32999"
+                                                                                               },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/M_eye_lacrimal_fluid_unified.uasset":  {
+                                                                                                          "size":  29988,
+                                                                                                          "sha1":  "3302fe84cf1441ecd59b58598ccd7127fd95cf44"
+                                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/M_eye_occlusion_unified.uasset":  {
+                                                                                                     "size":  104379,
+                                                                                                     "sha1":  "0cefd0180da6b3c107e604d225e09cb83d3bca22"
+                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/MI_eye_eyeball_unified_MH_preset_left.uasset":  {
+                                                                                                                   "size":  37735,
+                                                                                                                   "sha1":  "d433507ae77e1da89a10140b0677b6621ec460ae"
+                                                                                                               },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/MI_eye_lacrimal_fluid_unified.uasset":  {
+                                                                                                           "size":  9793,
+                                                                                                           "sha1":  "7d5ad709b5a626b45f7d1ce288a0953d456bc76d"
+                                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/MI_eye_occlusion_unified.uasset":  {
+                                                                                                      "size":  19852,
+                                                                                                      "sha1":  "1ff9a933d77c4cae43e760342a738b1440694a12"
+                                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Materials/SSP_eye_unified.uasset":  {
+                                                                                             "size":  3203,
+                                                                                             "sha1":  "1ebb6408e019131641c2b9ed72825eaf9df715e3"
+                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/Iris/feather_N.uasset":  {
+                                                                                           "size":  2069237,
+                                                                                           "sha1":  "6a385af987c6fc1bd160644fb26d2728c72eebd3"
+                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/Iris/T_Iris_H_M.uasset":  {
+                                                                                            "size":  1587162,
+                                                                                            "sha1":  "bdca11e17f3d4269dfdb731ff72505d313b1c536"
+                                                                                        },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/Iris/T_iris_H_N.uasset":  {
+                                                                                            "size":  6011683,
+                                                                                            "sha1":  "2fb0958a90a2266461a31c8a5fdb73102382a56c"
+                                                                                        },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/Iris/T_Iris_I_M.uasset":  {
+                                                                                            "size":  1418688,
+                                                                                            "sha1":  "1bdc62d4f9f1f94cb72603eb7ed8649765539202"
+                                                                                        },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/Iris/T_iris_I_N.uasset":  {
+                                                                                            "size":  5572591,
+                                                                                            "sha1":  "653c67e94b9a2b8056db90e1e067223d892fa0e0"
+                                                                                        },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_alice_sun_painted.uasset":  {
+                                                                                                "size":  228469,
+                                                                                                "sha1":  "a7d7a23e6309069b0af4934680b57e87fcbe872c"
+                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_Base_Tile_DetailNormal.uasset":  {
+                                                                                                     "size":  143442,
+                                                                                                     "sha1":  "673c374b91564a21d02f5605a5657cebed55cfe8"
+                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_EV_DustPanner_01.uasset":  {
+                                                                                               "size":  53583,
+                                                                                               "sha1":  "b57d3ae2cd7e4ccd90c33837f55711325bc5e498"
+                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_Eye_N.uasset":  {
+                                                                                    "size":  209864,
+                                                                                    "sha1":  "d46c8e1759b6c751bc6bfae840cf0bd3d97a3e7c"
+                                                                                },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_EyeMidPlaneDisplacement.uasset":  {
+                                                                                                      "size":  1106643,
+                                                                                                      "sha1":  "bb5039e5ff3a0bd452c2e833da377c18b4421897"
+                                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_EyeSclera_D.uasset":  {
+                                                                                          "size":  3869454,
+                                                                                          "sha1":  "8810b20cb85441a00862fb0f4d6bd86631a98646"
+                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_EyeSclera_N.uasset":  {
+                                                                                          "size":  15222482,
+                                                                                          "sha1":  "99766cd2e0f8d84595848e378c2af3d906f8e6eb"
+                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_iris_color_picker.uasset":  {
+                                                                                                "size":  90661,
+                                                                                                "sha1":  "eb1edc0cdb12659a228c71c87dde0b23371e35b7"
+                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_Iris001_01_D.uasset":  {
+                                                                                           "size":  1403408,
+                                                                                           "sha1":  "97ac404d5d1adac8ff00e5066109ef6480246214"
+                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_lacrimal_N.uasset":  {
+                                                                                         "size":  1432618,
+                                                                                         "sha1":  "45bce549e02d86f47b2d3d1f313688f8a5a2931a"
+                                                                                     },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_Shared_Eye_AO.uasset":  {
+                                                                                            "size":  95607,
+                                                                                            "sha1":  "c2778122c78fdda0d4f4c733f43fa08f53bbc6a9"
+                                                                                        },
+                  "MetaHumans/Common/Lookdev_UHM/Eye/Textures/T_Veins_D.uasset":  {
+                                                                                      "size":  5354115,
+                                                                                      "sha1":  "2cc81f290b60184adc795fcc0edb92ad4b05fe98"
+                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_animated.uasset":  {
+                                                                                                        "size":  103072,
+                                                                                                        "sha1":  "ec94b6277d2758595f2f64b6a56022ec49ef45ca"
+                                                                                                    },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_bakedInputs.uasset":  {
+                                                                                                           "size":  46027,
+                                                                                                           "sha1":  "2a3413db439bdbcee22e78f5f261047a8a7b2017"
+                                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_bentNormalsAO.uasset":  {
+                                                                                                             "size":  24056,
+                                                                                                             "sha1":  "702c7a28a71a1850e7a09934370c13a1bbf4c180"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_fakeAO.uasset":  {
+                                                                                                      "size":  28964,
+                                                                                                      "sha1":  "6af529f3a9ac96e99da53af377a80892e2ccf85d"
+                                                                                                  },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_fuzzApply.uasset":  {
+                                                                                                         "size":  32112,
+                                                                                                         "sha1":  "01ff7ab440fb9ca6573c4ffbcbd68614859c3f19"
+                                                                                                     },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_globalAdjustmentsPostBake.uasset":  {
+                                                                                                                         "size":  51553,
+                                                                                                                         "sha1":  "8dc9ba32a8611f2af54accc5a1829937c0f07788"
+                                                                                                                     },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_microSkinDetails.uasset":  {
+                                                                                                                "size":  55177,
+                                                                                                                "sha1":  "026a90cdcb585eaa16ab831f0ea5ee47fc69bf30"
+                                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_mipmapAdjustments.uasset":  {
+                                                                                                                 "size":  43583,
+                                                                                                                 "sha1":  "e9bc3dfeffc50b18369f7014de223fb1bad4938d"
+                                                                                                             },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_scalability.uasset":  {
+                                                                                                           "size":  57359,
+                                                                                                           "sha1":  "f31e6ca4c39d2a707e96c5096bfe74e4ccd51768"
+                                                                                                       },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_Skin_ScalableNormals.uasset":  {
+                                                                                                               "size":  193311,
+                                                                                                               "sha1":  "c46980fd83f5a29c72ef7f36034414f373ee0dee"
+                                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_Skin_ScalableNormals_Regions.uasset":  {
+                                                                                                                       "size":  30490,
+                                                                                                                       "sha1":  "0636773b33aca4082ba326994a1574d4c09137d6"
+                                                                                                                   },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_scatterAnisotropyPT.uasset":  {
+                                                                                                                   "size":  11224,
+                                                                                                                   "sha1":  "0c5682a05ba1647d02a051d7ba877d4be4d8a233"
+                                                                                                               },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/MF_skin_utils.uasset":  {
+                                                                                                     "size":  19076,
+                                                                                                     "sha1":  "2ab5ee8c56c19b573f633e9d12d1b70ac1c54912"
+                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/Skin_Animated/MF_AnimatedMaps.uasset":  {
+                                                                                                                     "size":  21254,
+                                                                                                                     "sha1":  "0a43197b95a5fd82bfb770f24fb7775f5ed300dc"
+                                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/Skin_Animated/MF_HeadMask_01A.uasset":  {
+                                                                                                                     "size":  36760,
+                                                                                                                     "sha1":  "3cafbbe355449ce3972e3f69ed2028a7e47db986"
+                                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/Skin_Animated/MF_HeadMask_02A.uasset":  {
+                                                                                                                     "size":  24698,
+                                                                                                                     "sha1":  "18060bab2ff4602797825c4fcbde4941b240e2e9"
+                                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/Skin_Animated/MF_HeadMask_03A.uasset":  {
+                                                                                                                     "size":  25696,
+                                                                                                                     "sha1":  "cf539d29623ee184f94eb1f18ea7d7573d5bf95c"
+                                                                                                                 },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Material_Functions/Skin_Animated/MF_HeadMask_TexArraySample.uasset":  {
+                                                                                                                                "size":  13671,
+                                                                                                                                "sha1":  "1e24ccc825410e1adec9816e585d1b24463551c7"
+                                                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Materials/Baked/MI_Head_Baked_LOD0.uasset":  {
+                                                                                                       "size":  17456,
+                                                                                                       "sha1":  "b25bc078d24517396414528aa0c9275bf362f996"
+                                                                                                   },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Materials/M_skin_unified_baked.uasset":  {
+                                                                                                   "size":  82888,
+                                                                                                   "sha1":  "867fcf2f5aa2ea22673922a6c4809464ac8015f5"
+                                                                                               },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Materials/SSP_skin_unified.uasset":  {
+                                                                                               "size":  3367,
+                                                                                               "sha1":  "a8efb0f5cf7f1258699cffb6122b99b87a4c7ede"
+                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_FlowMap.uasset":  {
+                                                                                                              "size":  604447,
+                                                                                                              "sha1":  "df745d10ffd32a8703073de582669c47bf683afc"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_Horizontal_Normal3C.uasset":  {
+                                                                                                                          "size":  395830,
+                                                                                                                          "sha1":  "32934e5ee285abbb245fb5971093ba09a7acec04"
+                                                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_Neutral_Normal3C.uasset":  {
+                                                                                                                       "size":  768292,
+                                                                                                                       "sha1":  "7d2facb50116fed4c91e35df304dea1022adc82c"
+                                                                                                                   },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_Nose_Normal3C.uasset":  {
+                                                                                                                    "size":  877767,
+                                                                                                                    "sha1":  "dbd9eeb3b7e9b240b26f29fd374a81fbb451cbae"
+                                                                                                                },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_PoreMask.uasset":  {
+                                                                                                               "size":  98773,
+                                                                                                               "sha1":  "0edd2ef9e17521fdaaee17d538887faaf5b77071"
+                                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_RegionMask.uasset":  {
+                                                                                                                 "size":  31441,
+                                                                                                                 "sha1":  "f59910e5bdf2ef2d9e410f73a15642f4a99d5f51"
+                                                                                                             },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Scalable_Normals/T_Pores_Vertical_Normal3C.uasset":  {
+                                                                                                                        "size":  655412,
+                                                                                                                        "sha1":  "73fe847b2027568b949081e7ef3a1cd76ff25c0c"
+                                                                                                                    },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm_msk_Array.uasset":  {
+                                                                                                               "size":  2504220,
+                                                                                                               "sha1":  "34f542ec955ad1e8d845a92ee267a08198307a4a"
+                                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm1_msk_01.uasset":  {
+                                                                                                             "size":  159939,
+                                                                                                             "sha1":  "7f34f9c566a4fe6fd58195ceac8a6e9365959f4f"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm1_msk_02.uasset":  {
+                                                                                                             "size":  249613,
+                                                                                                             "sha1":  "a211fdf76dba378b0e571798526fe2da83430a70"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm1_msk_03.uasset":  {
+                                                                                                             "size":  538599,
+                                                                                                             "sha1":  "58da2043b17429ecbb50e5a71a44856f4217c85d"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm1_msk_04a.uasset":  {
+                                                                                                              "size":  198309,
+                                                                                                              "sha1":  "d418713e332184bc29154a4b4f43deba27ed0949"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm13_msk_01.uasset":  {
+                                                                                                              "size":  59910,
+                                                                                                              "sha1":  "76e96a280c904f8f8f0f36c7230e50a62af580e3"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm2_msk_01.uasset":  {
+                                                                                                             "size":  210284,
+                                                                                                             "sha1":  "bdc1076034c3c95fd8b5c414eb33a0ff9e4f4fb0"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm2_msk_02.uasset":  {
+                                                                                                             "size":  401783,
+                                                                                                             "sha1":  "0cc8b0fd7dd4fbbec154d6b32f14fc1b3c480799"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm2_msk_03a.uasset":  {
+                                                                                                              "size":  321871,
+                                                                                                              "sha1":  "39e874cb0715d5ad0fe7d747c13deaf71e1ee23c"
+                                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm3_msk_01.uasset":  {
+                                                                                                             "size":  152351,
+                                                                                                             "sha1":  "8803da079f576af488aecf63bd59d21f132545f0"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/Skin_Animated/T_head_wm3_msk_02.uasset":  {
+                                                                                                             "size":  306700,
+                                                                                                             "sha1":  "233aca20bfda868dd82910c125eba4edcd17abfb"
+                                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/T_skinMicro3_CAV.uasset":  {
+                                                                                              "size":  1721828,
+                                                                                              "sha1":  "f48ac8fb273c466119ae4696e19900d6d1704fe9"
+                                                                                          },
+                  "MetaHumans/Common/Lookdev_UHM/Skin/Textures/T_SkinMicro3_N.uasset":  {
+                                                                                            "size":  2184366,
+                                                                                            "sha1":  "fef479fa7c078d6a86447bda83ddd6eaea71a952"
+                                                                                        },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Materials/M_teeth_unified.uasset":  {
+                                                                                               "size":  222108,
+                                                                                               "sha1":  "6f21f895fcbb7213d049c7857cd16070e0b66e30"
+                                                                                           },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Materials/MI_teeth_unified.uasset":  {
+                                                                                                "size":  10713,
+                                                                                                "sha1":  "6e41b64984dcb446bbd55f437bd2c40ad3e4b2bc"
+                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Materials/MI_teeth_unified_MH_preset.uasset":  {
+                                                                                                          "size":  22526,
+                                                                                                          "sha1":  "bc73ecde2f7afea7ad23d887608f4b54abb86a78"
+                                                                                                      },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Materials/SSP_teeth_unified.uasset":  {
+                                                                                                 "size":  3410,
+                                                                                                 "sha1":  "d79f0d2997621578313b907c106d2aecc02a919e"
+                                                                                             },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Textures/T_Teeth_BaseColor.uasset":  {
+                                                                                                "size":  4448094,
+                                                                                                "sha1":  "2580d9f54506fa01c830388aae215e7f17c3f48d"
+                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Textures/T_Teeth_DetailNormal.uasset":  {
+                                                                                                   "size":  6101847,
+                                                                                                   "sha1":  "fd7b8dbaa6dd61d8b72dbf6c773dfde843012a8d"
+                                                                                               },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Textures/T_Teeth_Masks_001.uasset":  {
+                                                                                                "size":  2230636,
+                                                                                                "sha1":  "8bac0c18e4e6bfe30cbce2f2fdf45756ae02bd13"
+                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Textures/T_Teeth_Masks_002.uasset":  {
+                                                                                                "size":  384200,
+                                                                                                "sha1":  "0fd6019539c65a0075795d504965221e084f601d"
+                                                                                            },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Textures/T_Teeth_Normal.uasset":  {
+                                                                                             "size":  2994475,
+                                                                                             "sha1":  "f51f73ed4bf9346cd7c02e54da4618159cf8d5df"
+                                                                                         },
+                  "MetaHumans/Common/Lookdev_UHM/Teeth/Textures/T_Teeth_SharpNormal.uasset":  {
+                                                                                                  "size":  2494689,
+                                                                                                  "sha1":  "5f77e79feeb81167dcf9f2a962e0a1716bdf55a0"
+                                                                                              },
+                  "MetaHumans/Common/Materials/M_Eyelashes_Cards.uasset":  {
+                                                                               "size":  22318,
+                                                                               "sha1":  "f17ed75b9054b06f6bccba12ba6af5e86dae013f"
+                                                                           },
+                  "MetaHumans/Common/Materials/M_Facial_Hair.uasset":  {
+                                                                           "size":  93241,
+                                                                           "sha1":  "15fae9bd2af12f3caad66dd83c68df6347efe54a"
+                                                                       },
+                  "MetaHumans/Common/Materials/M_hair_v4.uasset":  {
+                                                                       "size":  117713,
+                                                                       "sha1":  "ea5f7a6ff840ed48352a17b48524ac98173ee971"
+                                                                   },
+                  "MetaHumans/Common/Materials/M_Hide.uasset":  {
+                                                                    "size":  11275,
+                                                                    "sha1":  "38bdb72de0c3db031700ae16ead117e7373c4d0f"
+                                                                },
+                  "MetaHumans/Common/Materials/M_PeachFuzzMaster.uasset":  {
+                                                                               "size":  52131,
+                                                                               "sha1":  "9b30a58f207fc0dc19f0d117d38de94be0b8891e"
+                                                                           },
+                  "MetaHumans/Common/Materials/MF_Hair_Color.uasset":  {
+                                                                           "size":  20100,
+                                                                           "sha1":  "ddbd5534ffabd4945741f52879f4cf11bf45aa17"
+                                                                       },
+                  "MetaHumans/Common/Materials/MF_Hair_ColorBlending.uasset":  {
+                                                                                   "size":  37834,
+                                                                                   "sha1":  "56089a3abc1ed378920e21f7fcf4a2e4c6983f8b"
+                                                                               },
+                  "MetaHumans/Common/Materials/MF_Hair_SaltAndPeper.uasset":  {
+                                                                                  "size":  22658,
+                                                                                  "sha1":  "ce40b2c362a9311721c7ab4ce960aa32847b4411"
+                                                                              },
+                  "MetaHumans/Common/Materials/MF_Hair_SecondaryColors.uasset":  {
+                                                                                     "size":  64825,
+                                                                                     "sha1":  "59fdd234bb05e7083b21ba842c00214cd4846053"
+                                                                                 },
+                  "MetaHumans/Common/Materials/MF_HairAnisotropic.uasset":  {
+                                                                                "size":  65689,
+                                                                                "sha1":  "b6b91e6a349ee63dbd9fa26066471caf484af227"
+                                                                            },
+                  "MetaHumans/Common/Materials/MF_RedHairBoost.uasset":  {
+                                                                             "size":  16603,
+                                                                             "sha1":  "c2d3ba30fd895c3c22ca216375b3289c60148219"
+                                                                         },
+                  "MetaHumans/Common/Materials/MF_RGB2YCbCr.uasset":  {
+                                                                          "size":  19261,
+                                                                          "sha1":  "83f961a0aa772baa6ca53e546612a9ae5b712da7"
+                                                                      },
+                  "MetaHumans/Common/Materials/MF_Variation.uasset":  {
+                                                                          "size":  14673,
+                                                                          "sha1":  "f52234590955933d08bd6fbf760c5380b6cd421f"
+                                                                      },
+                  "MetaHumans/Common/Materials/MF_YCbCr2RGB.uasset":  {
+                                                                          "size":  19563,
+                                                                          "sha1":  "09ee2acff9f6b8d08e26fda9e4d6b8bd1d95f63d"
+                                                                      },
+                  "MetaHumans/Common/Materials/MF_YCbCrAdjustments_BoostRedness.uasset":  {
+                                                                                              "size":  14424,
+                                                                                              "sha1":  "a38e17bc5e0358ef7639862a92f3063c85a4e956"
+                                                                                          },
+                  "MetaHumans/Common/Materials/MI_Eyelashes_HigherLODs.uasset":  {
+                                                                                     "size":  10369,
+                                                                                     "sha1":  "c54904071ea1ca10449841c0651858102c2a156e"
+                                                                                 },
+                  "MetaHumans/Common/Materials/MI_Eyelashes_LowerLODs.uasset":  {
+                                                                                    "size":  10268,
+                                                                                    "sha1":  "5749833dfff1898dadc5bba2d76e2ed20f6c24ff"
+                                                                                },
+                  "MetaHumans/Common/Materials/MI_Facial_Hair.uasset":  {
+                                                                            "size":  12688,
+                                                                            "sha1":  "bb77115a47c9a117ed6e1c74e02b2dca8e9f9993"
+                                                                        },
+                  "MetaHumans/Common/Materials/MI_Hair.uasset":  {
+                                                                     "size":  15669,
+                                                                     "sha1":  "b053061991a24edca78a3097c54dcb78f805c385"
+                                                                 },
+                  "MetaHumans/Common/Materials/MI_Hair_Cards.uasset":  {
+                                                                           "size":  11016,
+                                                                           "sha1":  "fc43ee2c935cd314a2d84d4009c7760d08cee254"
+                                                                       },
+                  "MetaHumans/Common/Materials/MI_Hair_Helmet.uasset":  {
+                                                                            "size":  9568,
+                                                                            "sha1":  "028ccfdf85b8521663d1647bfff5e479c5b9ebbc"
+                                                                        },
+                  "MetaHumans/Common/Materials/MI_PeachFuzz.uasset":  {
+                                                                          "size":  12733,
+                                                                          "sha1":  "1cfae0af29cda2ae5eb93fea415d6a9cf2782bad"
+                                                                      },
+                  "MetaHumans/Common/Materials/T_Black_Linear.uasset":  {
+                                                                            "size":  4647,
+                                                                            "sha1":  "7de6da5067b3fbc8606a36304dba632d36f79c88"
+                                                                        },
+                  "MetaHumans/Common/Optional/BodyTextures/T_Skin_Microtiling_M.uasset":  {
+                                                                                              "size":  756302,
+                                                                                              "sha1":  "6759bd744ff62043962a08a5ba588473c311b711"
+                                                                                          },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Eyebrows/Eyebrows_M_SlightArch/Eyebrows_M_SlightArch_CardsAtlas_Attribute.uasset":  {
+                                                                                                                                                         "size":  3143818,
+                                                                                                                                                         "sha1":  "f7f7e6cabee751d9287a9f64fc5788d533f24623"
+                                                                                                                                                     },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Eyebrows/Eyebrows_M_SlightArch/Eyebrows_M_SlightArch_CardsAtlas_Tangent.uasset":  {
+                                                                                                                                                       "size":  101548,
+                                                                                                                                                       "sha1":  "7737d59671626c83d754cdb944e98748b4899125"
+                                                                                                                                                   },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_L_AfroCurly/Hair_L_AfroCurly_CardsAtlas_Attribute.uasset":  {
+                                                                                                                                           "size":  22598275,
+                                                                                                                                           "sha1":  "b886f52bb071c5f6ee5b96bd9174c605467354a7"
+                                                                                                                                       },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_L_AfroCurly/Hair_L_AfroCurly_CardsAtlas_Tangent.uasset":  {
+                                                                                                                                         "size":  657582,
+                                                                                                                                         "sha1":  "98cff23e6e6b74a73903511053d2e8e59afb9551"
+                                                                                                                                     },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_L_AfroCurly/Hair_L_AfroCurly_ColorXYDepthGroupID.uasset":  {
+                                                                                                                                          "size":  534620,
+                                                                                                                                          "sha1":  "fee4c640099c3bec763c6387244af8bc11dd2180"
+                                                                                                                                      },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_L_AfroCurly/Hair_L_AfroCurly_RootUVSeedCoverage.uasset":  {
+                                                                                                                                         "size":  6871765,
+                                                                                                                                         "sha1":  "10504ef9cc0b2cf759d6b843888aa7f3fd2e2ccc"
+                                                                                                                                     },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_L_AfroCurly/Hair_L_AfroCurly_TangentStrandU.uasset":  {
+                                                                                                                                     "size":  675487,
+                                                                                                                                     "sha1":  "531ef0f0f9b88e34a9d748a6a8cfd84a27ae9de0"
+                                                                                                                                 },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_S_Cornrows/Hair_S_Cornrows_CardsAtlas_Attribute.uasset":  {
+                                                                                                                                         "size":  18137220,
+                                                                                                                                         "sha1":  "52210a80c7ef45e3faae012db8e7ec1df8ff610e"
+                                                                                                                                     },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_S_Cornrows/Hair_S_Cornrows_CardsAtlas_Tangent.uasset":  {
+                                                                                                                                       "size":  292144,
+                                                                                                                                       "sha1":  "c3fbd6beaff4367fc167e25c55d9af566d96a852"
+                                                                                                                                   },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_S_Cornrows/Hair_S_Cornrows_ColorXYDepthGroupID.uasset":  {
+                                                                                                                                        "size":  360072,
+                                                                                                                                        "sha1":  "d211470a5706a7890843c5f80a9dc18ba0e4079a"
+                                                                                                                                    },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_S_Cornrows/Hair_S_Cornrows_RootUVSeedCoverage.uasset":  {
+                                                                                                                                       "size":  5958455,
+                                                                                                                                       "sha1":  "0846a970288ce44388f23e0f634631ec179e97c4"
+                                                                                                                                   },
+                  "MetaHumans/Common/Optional/Grooms/GroomAssets/Hair/Hair_S_Cornrows/Hair_S_Cornrows_TangentStrandU.uasset":  {
+                                                                                                                                   "size":  696443,
+                                                                                                                                   "sha1":  "647c287314e41628380f2b963e6c1d81d25cde56"
+                                                                                                                               },
+                  "MetaHumans/Common/Textures/Eyelashes/T_Eyelashes_S_Sparse_Coverage.uasset":  {
+                                                                                                    "size":  431597,
+                                                                                                    "sha1":  "e6723a41e745172f31223b93529dff899ccbaffd"
+                                                                                                },
+                  "MetaHumans/Common/Textures/T_Black_Linear.uasset":  {
+                                                                           "size":  4645,
+                                                                           "sha1":  "571d65a6a7c9fa63bb809a1d39368acdf9fbabfe"
+                                                                       },
+                  "MetaHumans/Common/Textures/T_Skin_Bar_Color_Picker.uasset":  {
+                                                                                    "size":  15342,
+                                                                                    "sha1":  "0abaf5ac8add43937426afe44772df709411591a"
+                                                                                },
+                  "MetaHumans/Common/Textures/T_TilingNoise_005.uasset":  {
+                                                                              "size":  167781,
+                                                                              "sha1":  "0921ba54a55a2c20a51899ff8c260cf858ca7fa5"
+                                                                          },
+                  "MetaHumans/Head/Baked/T_BakedNormal_LOD3.uasset":  {
+                                                                          "size":  96293,
+                                                                          "sha1":  "b69880cdbcf740480301c3e8c20a86794d0dc69c"
+                                                                      },
+                  "MetaHumans/Head/Baked/T_BakedNormal_LOD5.uasset":  {
+                                                                          "size":  105506,
+                                                                          "sha1":  "f94799f739866afb65d7fce9c3fb6200ceec144a"
+                                                                      },
+                  "MetaHumans/Head/Baked/T_EyeIrisL_BC.uasset":  {
+                                                                     "size":  529714,
+                                                                     "sha1":  "661050f8b542f942ff6255d96f49c0812c8db442"
+                                                                 },
+                  "MetaHumans/Head/Baked/T_EyeIrisL_N.uasset":  {
+                                                                    "size":  1025371,
+                                                                    "sha1":  "f749665755187b15934203f8a5e2dbea4bbd3438"
+                                                                },
+                  "MetaHumans/Head/Baked/T_EyeIrisR_BC.uasset":  {
+                                                                     "size":  529714,
+                                                                     "sha1":  "707b9dc134d7cf6be63384a4589fe0add215ed2b"
+                                                                 },
+                  "MetaHumans/Head/Baked/T_EyeIrisR_N.uasset":  {
+                                                                    "size":  1025371,
+                                                                    "sha1":  "e5d96e51fbb8f547047f90b1c03a2fb7cd5029d1"
+                                                                },
+                  "MetaHumans/Head/Baked/T_EyeScleraL_BC.uasset":  {
+                                                                       "size":  972296,
+                                                                       "sha1":  "440c40aee387f31cfaa56fa91df9fd969c176867"
+                                                                   },
+                  "MetaHumans/Head/Baked/T_EyeScleraL_N.uasset":  {
+                                                                      "size":  849602,
+                                                                      "sha1":  "0ac0cad5f0d3fc8d735ac3814b64fed51ec27237"
+                                                                  },
+                  "MetaHumans/Head/Baked/T_EyeScleraR_BC.uasset":  {
+                                                                       "size":  959382,
+                                                                       "sha1":  "6aa42e8ae049c50caf151a54d2faf22df63babb5"
+                                                                   },
+                  "MetaHumans/Head/Baked/T_EyeScleraR_N.uasset":  {
+                                                                      "size":  846642,
+                                                                      "sha1":  "4e6ce9be4fe4a9dc5b165c92bc41f85c2887e1db"
+                                                                  },
+                  "MetaHumans/Head/Baked/T_Head_LOD1_BC.uasset":  {
+                                                                      "size":  2579620,
+                                                                      "sha1":  "2cc9cddee5eef7254d3ed4d4cb22943b7e1b7704"
+                                                                  },
+                  "MetaHumans/Head/Baked/T_Head_LOD1_N.uasset":  {
+                                                                     "size":  6631948,
+                                                                     "sha1":  "c12c19c66b48504cb3e3b4d794a5e7f782cf43e5"
+                                                                 },
+                  "MetaHumans/Head/Baked/T_Head_LOD1_Scatter.uasset":  {
+                                                                           "size":  64343,
+                                                                           "sha1":  "69a8170c382b59947bfebdf926ad9b0ce0d74030"
+                                                                       },
+                  "MetaHumans/Head/Baked/T_Head_LOD1_SRMF.uasset":  {
+                                                                        "size":  9488759,
+                                                                        "sha1":  "977ea9b4732ad529ab6086d5dfa1f82ed7c397ba"
+                                                                    },
+                  "MetaHumans/Head/Baked/T_Head_LOD5to7_BC.uasset":  {
+                                                                         "size":  314836,
+                                                                         "sha1":  "e9e7c50fe02b9595cfb7e13b1fa94102cad0ae97"
+                                                                     },
+                  "MetaHumans/Head/Baked/T_Head_LOD5to7_N.uasset":  {
+                                                                        "size":  470557,
+                                                                        "sha1":  "654a0d86ac87ad1652ed8e6dd25112735ae866b4"
+                                                                    },
+                  "MetaHumans/Head/Baked/T_Head_LOD5to7_Scatter.uasset":  {
+                                                                              "size":  23382,
+                                                                              "sha1":  "36fbff842b2c70575ac754530ccbe387211054e0"
+                                                                          },
+                  "MetaHumans/Head/Baked/T_Head_LOD5to7_SRMF.uasset":  {
+                                                                           "size":  525180,
+                                                                           "sha1":  "42f8add43dda2e5d6eee962e4da12e26dccaa27b"
+                                                                       },
+                  "MetaHumans/Head/Baked/T_Teeth_BC.uasset":  {
+                                                                  "size":  329129,
+                                                                  "sha1":  "ec22c2496b9428b5df4baf200da33477d75f5107"
+                                                              },
+                  "MetaHumans/Head/Baked/T_Teeth_N.uasset":  {
+                                                                 "size":  1775084,
+                                                                 "sha1":  "17a525a9986bee19915629b79047ff3f23fe65e9"
+                                                             },
+                  "MetaHumans/Head/Baked/T_Teeth_Scatter.uasset":  {
+                                                                       "size":  5688,
+                                                                       "sha1":  "90a22f672e4a1f49394784ee642d893f7332a58e"
+                                                                   },
+                  "MetaHumans/Head/Baked/T_Teeth_SRM.uasset":  {
+                                                                   "size":  270081,
+                                                                   "sha1":  "9b8f9b6cd8c24185869f99126ba20b275006d48e"
+                                                               },
+                  "MetaHumans/Head/Materials/MI_EyeL_Baked.uasset":  {
+                                                                         "size":  19241,
+                                                                         "sha1":  "8b339dd46063b220ed486ee2371ce5267ec579ad"
+                                                                     },
+                  "MetaHumans/Head/Materials/MI_EyeR_Baked.uasset":  {
+                                                                         "size":  16254,
+                                                                         "sha1":  "7db467892ac7a21db3a91289d5e4e4629a307c13"
+                                                                     },
+                  "MetaHumans/Head/Materials/MI_Face_Eyelashes.uasset":  {
+                                                                             "size":  8832,
+                                                                             "sha1":  "1ca5f025e05621468989fd5168276a4ab9e1582e"
+                                                                         },
+                  "MetaHumans/Head/Materials/MI_Face_EyelashesHiLODs.uasset":  {
+                                                                                   "size":  9310,
+                                                                                   "sha1":  "c5ccb70bb76a88fe66ea8eda9ce040886b574d65"
+                                                                               },
+                  "MetaHumans/Head/Materials/MI_Face_EyeShell.uasset":  {
+                                                                            "size":  6586,
+                                                                            "sha1":  "729d942aec28191bf50d3df6e612d8bf4ea3d19f"
+                                                                        },
+                  "MetaHumans/Head/Materials/MI_Face_LacrimalFluid.uasset":  {
+                                                                                 "size":  7558,
+                                                                                 "sha1":  "250c53fe2997ccded055a13b221d3a179c429e2d"
+                                                                             },
+                  "MetaHumans/Head/Materials/MI_Face_Skin_Baked_LOD1.uasset":  {
+                                                                                   "size":  14233,
+                                                                                   "sha1":  "b28910f526466d76e705675c029904fee9699f71"
+                                                                               },
+                  "MetaHumans/Head/Materials/MI_Face_Skin_Baked_LOD3.uasset":  {
+                                                                                   "size":  13053,
+                                                                                   "sha1":  "5cac999da2e05e272bb4c4eaa1a47f623c399169"
+                                                                               },
+                  "MetaHumans/Head/Materials/MI_Face_Skin_Baked_LOD5to7.uasset":  {
+                                                                                      "size":  14704,
+                                                                                      "sha1":  "51525022d5f16a666dc4f079b37bb8cf03c52f7e"
+                                                                                  },
+                  "MetaHumans/Head/Materials/MI_Teeth_Baked.uasset":  {
+                                                                          "size":  11904,
+                                                                          "sha1":  "14e62d532f1674b0379a5b24ea2cb8430fb95cfa"
+                                                                      },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch.uasset":  {
+                                                                                            "size":  146298,
+                                                                                            "sha1":  "81f2ae8764c01b7d030ce7c69c387c33c93847f9"
+                                                                                        },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch_Binding.uasset":  {
+                                                                                                    "size":  6361,
+                                                                                                    "sha1":  "9d27957d01fce958f4c02e3c07b0e2534532077d"
+                                                                                                },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch_CardsMesh_Group0_LOD0.uasset":  {
+                                                                                                                  "size":  283612,
+                                                                                                                  "sha1":  "4235286fec280a30d47610a3a7a61e88131337ed"
+                                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch_CardsMesh_Group0_LOD1.uasset":  {
+                                                                                                                  "size":  194916,
+                                                                                                                  "sha1":  "38627ab41228a682f80ebb6ddefef82cc9d2b1d7"
+                                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch_CardsMesh_Group0_LOD2.uasset":  {
+                                                                                                                  "size":  126326,
+                                                                                                                  "sha1":  "e2c8d80b4f90bc9758a6a6fc418db9241a399e49"
+                                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch_CardsMesh_Group0_LOD3.uasset":  {
+                                                                                                                  "size":  105803,
+                                                                                                                  "sha1":  "7998bef144139880bfbbff1a67da51501fd877d9"
+                                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyebrows_M_SlightArch_CardsMesh_Group0_LOD4.uasset":  {
+                                                                                                                  "size":  81434,
+                                                                                                                  "sha1":  "dd0e205418a63c45aff1b0aa1e453524e7dfdd1c"
+                                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyelashes_L_SlightCurl.uasset":  {
+                                                                                             "size":  171709,
+                                                                                             "sha1":  "310e43c13fcb6910958d3a72fec949da53404cac"
+                                                                                         },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Eyelashes_L_SlightCurl_Binding.uasset":  {
+                                                                                                     "size":  6767,
+                                                                                                     "sha1":  "59d074d51a1c7a4eb0c2c27aed1bab36f6590db5"
+                                                                                                 },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly.uasset":  {
+                                                                                       "size":  44832016,
+                                                                                       "sha1":  "e2b562b050c2a20b6cafaaa235df9adb9410978c"
+                                                                                   },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_Binding.uasset":  {
+                                                                                               "size":  7377,
+                                                                                               "sha1":  "0a48fab1ce1c821020ce5d5bbef4d790460377a2"
+                                                                                           },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_CardsMesh_Group0_LOD0.uasset":  {
+                                                                                                             "size":  1597896,
+                                                                                                             "sha1":  "4b03c3c0c6fc2a08ff6574678e75fa63d2975dd2"
+                                                                                                         },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_CardsMesh_Group0_LOD1.uasset":  {
+                                                                                                             "size":  1231436,
+                                                                                                             "sha1":  "e7cf93302a9827762ed2cf184cca5a1c1a3e6b13"
+                                                                                                         },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_CardsMesh_Group0_LOD2.uasset":  {
+                                                                                                             "size":  1144708,
+                                                                                                             "sha1":  "5414a913c69a03dba90d6a9bffa4e5f7664c6f9e"
+                                                                                                         },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_CardsMesh_Group0_LOD3.uasset":  {
+                                                                                                             "size":  882645,
+                                                                                                             "sha1":  "74251dcdbf457e12cf61380b27c0f215a7210e01"
+                                                                                                         },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_CardsMesh_Group0_LOD4.uasset":  {
+                                                                                                             "size":  828863,
+                                                                                                             "sha1":  "7769d0880353b8f701b4a4b896bc8eeba408e793"
+                                                                                                         },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_Helmet_LOD5.uasset":  {
+                                                                                                   "size":  34609,
+                                                                                                   "sha1":  "e9fed230a20e64a6f89651b87870553ceb456ea5"
+                                                                                               },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_Helmet_LOD6.uasset":  {
+                                                                                                   "size":  23713,
+                                                                                                   "sha1":  "8ab9793b82f1289c2fc2d97672cf5aa4dd9e9729"
+                                                                                               },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly_Helmet_LOD7.uasset":  {
+                                                                                                   "size":  19995,
+                                                                                                   "sha1":  "6364268ff560061904f58ca016edbaff5fea5746"
+                                                                                               },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Peachfuzz_M_Thin.uasset":  {
+                                                                                       "size":  3564681,
+                                                                                       "sha1":  "02bd0f2e51122a06ed925d4088015d2c80629220"
+                                                                                   },
+                  "MetaHumans/Head/MH_Female_Groom_Afro/Peachfuzz_M_Thin_Binding.uasset":  {
+                                                                                               "size":  6637,
+                                                                                               "sha1":  "1561469414a2b73615078c9d7e1b6372c35fd568"
+                                                                                           },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows.uasset":  {
+                                                                                      "size":  32631707,
+                                                                                      "sha1":  "6b2bb8ef8d37660e790ebba6c62cf01f66ea2612"
+                                                                                  },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_Binding.uasset":  {
+                                                                                              "size":  6815,
+                                                                                              "sha1":  "ed02fa75b4aabbfe051db7b8f66f012b24a5bfa9"
+                                                                                          },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_CardsMesh_Group0_LOD0.uasset":  {
+                                                                                                            "size":  1979218,
+                                                                                                            "sha1":  "4c6accd2c3a63ce1dcce347321e5005cce8de70c"
+                                                                                                        },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_CardsMesh_Group0_LOD1.uasset":  {
+                                                                                                            "size":  1633776,
+                                                                                                            "sha1":  "d641df00e82381265d7efc8c847e3c92d13699c1"
+                                                                                                        },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_CardsMesh_Group0_LOD2.uasset":  {
+                                                                                                            "size":  1207462,
+                                                                                                            "sha1":  "6cee32550b22f989b8b57029195c5b7e952e729c"
+                                                                                                        },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_CardsMesh_Group0_LOD3.uasset":  {
+                                                                                                            "size":  869790,
+                                                                                                            "sha1":  "001bc21be49c8f8b5ce5f9abc8f32822bd29f63b"
+                                                                                                        },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_CardsMesh_Group0_LOD4.uasset":  {
+                                                                                                            "size":  713082,
+                                                                                                            "sha1":  "64817187b52cc6d5a70a2db5caa84b2407b04df1"
+                                                                                                        },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_Helmet_LOD5.uasset":  {
+                                                                                                  "size":  52466,
+                                                                                                  "sha1":  "8678cfbc0b339e79cda45282f4eb71157656c578"
+                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_Helmet_LOD6.uasset":  {
+                                                                                                  "size":  36089,
+                                                                                                  "sha1":  "4f469702af4a01173f4767c50a50cb9dc9abc87b"
+                                                                                              },
+                  "MetaHumans/Head/MH_Female_Groom_Corn/Hair_S_Cornrows_Helmet_LOD7.uasset":  {
+                                                                                                  "size":  35131,
+                                                                                                  "sha1":  "2fda711f03cc2c37d76135f05668f40cdb4afe42"
+                                                                                              },
+                  "MetaHumans/Head/SKM_MH_Female_FaceMesh.uasset":  {
+                                                                        "size":  7305177,
+                                                                        "sha1":  "b18fb8076d730a926181c5e912146f1b399f2834"
+                                                                    },
+                  "MetaHumans/Head/SKM_MH_Female_FaceMesh_DNA.uasset":  {
+                                                                            "size":  5404673,
+                                                                            "sha1":  "92a0034bc9a011dedaabc9f9300b6f43f75ef574"
+                                                                        },
+                  "MetaHumans/Head/Textures/T_Face_Basecolor_Animated_CM1.uasset":  {
+                                                                                        "size":  109442,
+                                                                                        "sha1":  "c5e176e7b2fbd4f6619bbd1dddcab87ddf1871e9"
+                                                                                    },
+                  "MetaHumans/Head/Textures/T_Face_Basecolor_Animated_CM2.uasset":  {
+                                                                                        "size":  107983,
+                                                                                        "sha1":  "f2a31e62cc6553a6ebb0f54e7412231f0ded30b6"
+                                                                                    },
+                  "MetaHumans/Head/Textures/T_Face_Basecolor_Animated_CM3.uasset":  {
+                                                                                        "size":  43433,
+                                                                                        "sha1":  "5808db731b1e137689ed56377bfee53aac742bd5"
+                                                                                    },
+                  "MetaHumans/Head/Textures/T_Face_Normal_Animated_WM1.uasset":  {
+                                                                                     "size":  694983,
+                                                                                     "sha1":  "112f91da44ffa9154dd26839a3dca6a26eb470cb"
+                                                                                 },
+                  "MetaHumans/Head/Textures/T_Face_Normal_Animated_WM2.uasset":  {
+                                                                                     "size":  657737,
+                                                                                     "sha1":  "28ddcb05cde57a2e718b8df71e5b5360b34e1796"
+                                                                                 },
+                  "MetaHumans/Head/Textures/T_Face_Normal_Animated_WM3.uasset":  {
+                                                                                     "size":  289491,
+                                                                                     "sha1":  "2c521f083d6a2bd3f5b91f8953b4affc8dee2ce5"
+                                                                                 },
+                  "Showcase/COs/MetaHuman/CO_MH_Female.uasset":  {
+                                                                     "size":  75759,
+                                                                     "sha1":  "1813bf86aa0ca21afb861f10618d2956ac6ec053"
+                                                                 },
+                  "Showcase/COs/MetaHuman/CO_MH_Female_Inst.uasset":  {
+                                                                          "size":  6014,
+                                                                          "sha1":  "c7e49e69fbc178c3dfe8d20d83deceddceb3cbfa"
+                                                                      }
+              }
+}
