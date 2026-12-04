@@ -3,7 +3,7 @@
 > À mettre à jour à la fin de chaque session.
 
 **Dernière mise à jour :** 2026-12-04
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : étape 1 faite, **point de contrôle 1 en attente du porteur**
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : point de contrôle 1 ✅ validé le 2026-12-04 ; en attente de la copie intacte de l'exemple Mutable (porteur)
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
 
 ## ✅ Décisions du porteur (2026-12-04)
@@ -45,7 +45,8 @@ vérifiée qu'en mode VR simulé.
 4. Projet commun pour le code partagé entre modules du noyau (bilan 2.2, point 8) : pas urgent.
 5. Toujours en attente : mesures de durée de la 1.4 (D6) ; critère E3 et leviers (D3).
 
-**Prochaine étape exacte** : test au casque et décisions ci-dessus ; ensuite seulement, sous-étape 2.3 (pas commencée).
+**Prochaine étape exacte** (mise à jour le 2026-12-04) : sous-étape 2.3 **en cours** — point de contrôle 1 validé ; voir
+« Prochaine étape exacte » en fin de fichier.
 
 ## ✅ Décisions du porteur (2026-12-03)
 - **ADR-0009** (avatars) et **ADR-0010** (règle R1) : **acceptés** ; conditions ouvertes suivies en 2.3 à 2.7.

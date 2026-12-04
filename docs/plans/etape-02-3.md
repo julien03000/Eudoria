@@ -1,7 +1,7 @@
 # Plan — Sous-étape 2.3 : le contenu avatar dans Eudoria
 
-- **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; étape 1 faite : **point de contrôle 1
-  en attente du porteur** (§ 9).
+- **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; étape 1 faite, **point de contrôle 1 validé le
+  2026-12-04** (§ 9.7) ; en cours : étapes qui ne dépendent pas de la copie intacte de l'exemple.
 - **Branche :** `etape-02-avatars`.
 - **Liée à :** ADR-0003 (C++, scripts Python), ADR-0005 (Git LFS), ADR-0009 (avatars), ADR-0010 (règle R1) ;
   plan 2.1 § 13–14 ; plan 2.2 (format et catalogue).
@@ -205,3 +205,14 @@ l'ouverture (à mesurer).
 1. Valider la liste des fichiers (356 fichiers, 629 Mo, hors du dépôt).
 2. Valider les plugins (§ 9.4) et **Q-A**.
 3. Créer la copie intacte de l'exemple « Mutable Sample » (et dire où).
+
+### 9.7 Réponses du porteur (2026-12-04) : point de contrôle 1 validé
+1. **Liste des fichiers** (356 fichiers, 629 Mo, hors du dépôt) : **validée**, y compris les 3 tenues « en souple », à
+   réexaminer à l'étape 4.
+2. **Plugins du § 9.4 : validés.** **Q-A : (a)** — MetaHumanCharacter et GeometryScripting **réservés à l'éditeur**
+   (`TargetAllowList: Editor`, jamais dans le client). **Mesurer la RAM de l'éditeur à l'ouverture, avant et après leur
+   activation**, et la noter ici (§ 9.8).
+3. **Copie intacte de l'exemple** : créée par le porteur dans `E:\Dev\Sources\MutableSample` ; il préviendra quand c'est
+   fait. En attendant : avancer sur ce qui n'en dépend pas, sinon s'arrêter proprement.
+4. **Prévenir le porteur avant toute étape qui demande sa connexion au compte Epic** ; s'arrêter au prochain point de
+   contrôle.
