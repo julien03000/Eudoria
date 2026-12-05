@@ -73,6 +73,8 @@ Packaged/
 # repository; tools/dev/setup-avatars.ps1 puts them back. Our own avatar assets live elsewhere (LFS).
 /unreal/Content/MetaHumans/
 /unreal/Content/Showcase/
+# Faces made with MetaHuman Creator from Epic's presets (unreal/Scripts/build_faces.py, plan 2.3 D4): this PC only.
+/unreal/Content/AvatarFaces/
 # Crash reports & profiling captures
 *.dmp
 *.utrace
