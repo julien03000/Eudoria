@@ -441,6 +441,12 @@ unreal/
   (`unreal/Scripts/retouch_avatar_content.py`, éditeur sans fenêtre) et vérifie leur résultat
   (`tools/avatars/retouched-content.sha1.json`). Recette : `docs/avatars/assets.md`. Notre objet Mutable `CO_Eudoria`
   (dans le dépôt) est créé et compilé par `unreal/Scripts/make_customizable_object.py`.
+- **Atelier des visages (2.3, hors du dépôt) :** `unreal/Content/AvatarFaces/` (**ignoré par git**, ~15,5 Go pour les
+  29 visages) : visages fabriqués avec MetaHuman Creator (`unreal/Scripts/build_faces.py`, éditeur complet, par lots),
+  morphoses d'identité sans le cou sur une copie de la tête d'Epic (`make_identity_morphs.py`, mesurées en C++ par
+  `UEudoriaAvatarEditorLibrary::MeasureMorphTarget`), captures (`capture_avatar_boards.py`) et mesures des corps
+  (`measure_bodies.py`) ; planches assemblées par `tools/avatars/compose-board.ps1`. Le jeu n'y fait jamais référence ;
+  les analyses du projet (règle R1, coiffures) **sautent ce dossier** (`EudoriaBlueprintRules::IsWorkshopContent`).
 - **Scène de test de rendu (1.7)** — module `Eudoria`, dossier `RenderTest/` :
   - `EudoriaLocomotion` (fonctions pures : état sol / saut / chute / réception, position dans l'espace de mélange),
     `UEudoriaRenderTestInput` (touches construites en C++, aucune ressource d'entrée), `UEudoriaRenderTestSettings`

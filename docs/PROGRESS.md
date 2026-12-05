@@ -2,9 +2,52 @@
 
 > À mettre à jour à la fin de chaque session.
 
-**Dernière mise à jour :** 2026-12-04
-**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : point de contrôle 1 ✅ validé ; plugins activés (+0,25 Go pour l'éditeur) ; contenu d'Epic en place (copie intacte vérifiée) ; règle R1, retouches sans les visages et `CO_Eudoria` faits ; **point de contrôle 2 : en attente du porteur** (essai couleurs D6, connexion Epic pour les visages)
+**Dernière mise à jour :** 2026-12-05 (fin de la session autonome n° 5)
+**Étape en cours :** étape 2 — Création et personnalisation des avatars (branche `etape-02-avatars`) ; sous-étape 2.1 (évaluation) : plan ✅ validé ; phase R faite ; **évaluation terminée** (phases R, P, M ; corrections du point de contrôle P faites) ; **terminée, ADR-0009 et ADR-0010 acceptés le 2026-12-03** ; sous-étape 2.2 : ✅ **validée le 2026-12-04** ; sous-étape 2.3 : plan ✅ validé le 2026-12-04, **en cours** : point de contrôle 1 ✅ validé ; plugins activés (+0,25 Go pour l'éditeur) ; contenu d'Epic en place (copie intacte vérifiée) ; règle R1, retouches sans les visages et `CO_Eudoria` faits ; point de contrôle 2 répondu (2026-12-05) ; **29 visages fabriqués**, morphoses sans le cou, test des coiffures ; **point de contrôle 3 : en attente du porteur** (emplacement des morphoses, corps masculin)
 **Phase 0 :** 🟢 validée par le porteur le 2026-11-24 (sur `main`).
+
+## 🌙 Session autonome n° 5 (2026-12-05, 01:20 → 05:45) — résumé
+Détail complet, mesures lot par lot et questions : **plan 2.3 § 9.13 et § 9.14**.
+
+**Fait**
+- **P1 : les 29 visages fabriqués** (MetaHuman Creator, rig et textures par le service d'Epic, connexion tenue toute la
+  nuit) : 12 lancements de l'éditeur (fermé entre deux lots), **15,5 Go sur E:** hors dépôt (`unreal/Content/AvatarFaces/`).
+- **P2 : morphoses d'identité sans le cou** pour les 29 visages, par script rejouable (2ᵉ passage : mesures identiques),
+  et planches comparées à celle du prototype.
+- **P3 : test Unreal « chaque coiffure en Angular Springs »** et son test du test ; **51 tests Unreal, 0 échec**,
+  compilation sans avertissement.
+- **P4 : captures et mesures des 17 corps masculins candidats**, avec recommandation technique. **Aucun choix fait.**
+- Commits poussés sur `etape-02-avatars` toutes les ~30 min.
+
+**Résultats clés**
+- **Couture du cou immobile, mesurée sur le fichier enregistré** : 0,0 mm sur les 29 visages × 4 niveaux de détail
+  (visages : jusqu'à 61 mm de différence). La méthode du prototype **déplaçait la couture** (poids du cou de 0,63 à 1,0
+  au bord) : corrigé par une rampe de 5 cm.
+- Les morphoses sont sur une **copie** de la tête d'Epic (31 Mo), jamais sur le fichier d'Epic.
+- **Corps fabriqués taillés sous les vêtements par défaut d'Epic** (ils s'arrêtent au col) : le corps masculin choisi
+  devra être refabriqué sans ces vêtements, puis réajusté au cou de la tête de base.
+- **16 Go de RAM** : au plus 2–3 visages par lancement ; RAM libre au plus bas 0,00–0,33 Go à chaque lot.
+
+**Problèmes**
+- Lot 3 (5 visages) : **manque de mémoire** au 5ᵉ visage (« fichier de pagination insuffisant ») ; 1ʳᵉ nouvelle tentative
+  avec un lot plus petit réussie, puis lots de 2. Rien de perdu.
+- Lot 7 : démarrage **bloqué 30 min** par le service de cache d'Unreal (Zen server), relancé seul par Unreal.
+- Processus qui refusent la fermeture normale (laissés ouverts, jamais forcés) : 1 Discord, `oculus-platform-runtime`,
+  `OVRRedir`.
+- Coiffure fabriquée de Mateo qui pend jusqu'au sol sur les captures (atelier seulement, non utilisée par le jeu).
+
+**Ce qui t'attend**
+- **À regarder** (dans `unreal/Saved/AvatarBoards/`, sur ce PC) :
+  `morphs/comparaison-prototype.jpg` (à comparer à `E:\Dev\Proto\AvatarEval\Saved\P3\P3_melanges_3_visages.jpg`),
+  `morphs/29-visages-face.jpg`, `morphs/29-visages-profil.jpg`, `bodies/candidats-masculins.jpg`,
+  `bodies/tous-les-corps.jpg`.
+- **À décider (point de contrôle 3, plan § 9.14)** :
+  1. où vivent les morphoses (recommandation : notre propre tête dans le dépôt, LFS, ~31 Mo) ;
+  2. dossier atelier `/Game/AvatarFaces` sauté par les vérifications R1 et coiffures : d'accord ?
+  3. **corps masculin** : ton choix (recommandation technique : **Lorenzo** ; alternatives Walter, Lani), puis accord pour
+     le refabriquer sans vêtements et le réajuster au cou ; confirmer aussi la liste des 17 candidats masculins (à vue) ;
+  4. rampe de 5 cm au-dessus de la couture : rendu acceptable ?
+- Le **réajustement des vêtements** attend son point de contrôle (non commencé).
 
 ## ✅ Décisions du porteur (2026-12-04)
 - **Test au casque de la version n° 6** : la caméra n'est plus dans le corps ✅. Reste : le personnage **flotte au-dessus
@@ -45,7 +88,7 @@ vérifiée qu'en mode VR simulé.
 4. Projet commun pour le code partagé entre modules du noyau (bilan 2.2, point 8) : pas urgent.
 5. Toujours en attente : mesures de durée de la 1.4 (D6) ; critère E3 et leviers (D3).
 
-**Prochaine étape exacte** (mise à jour le 2026-12-04, soir) : sous-étape 2.3 **en cours** — **point de contrôle 2** (plan 2.3 § 9.11) ; voir
+**Prochaine étape exacte** (mise à jour le 2026-12-05) : sous-étape 2.3 **en cours** — **point de contrôle 3** (plan 2.3 § 9.14) ; voir
 « Prochaine étape exacte » en fin de fichier.
 
 ## ✅ Décisions du porteur (2026-12-03)
@@ -612,8 +655,15 @@ et le jeu continue à l'écran (vérifié).
 1. ✅ **Porteur (2026-12-05)** : **D6 = méthode (b)** — couleurs de peau et de cheveux appliquées **en C++ par le jeu**
    sur les matériaux générés, essai court avec l'acteur avatar (**2.4**) ; `CO_Eudoria` jamais modifié à la main.
    Connexion Epic : faite par le porteur lui-même ; vérification par un visage de test (plan 2.3 § 9.12).
-2. **Claude**, avec la connexion du porteur : fabrication des **29 visages** et du **corps masculin** (MetaHuman Creator),
-   puis morphoses sans le cou (retouches), catalogue généré depuis `CO_Eudoria` (étape 5), test des solveurs (étape 7).
+2. ✅ **Claude, session autonome n° 5 (2026-12-05)** : **29 visages** fabriqués, morphoses sans le cou (couture immobile,
+   mesurée), test des solveurs (étape 7), captures et mesures des corps masculins candidats (plan 2.3 § 9.13).
+
+**Prochaine étape exacte** — point de contrôle 3 de la 2.3 (plan § 9.14) :
+1. **Porteur** : regarder les planches (`unreal/Saved/AvatarBoards/`) et répondre aux 4 questions du § 9.14 (emplacement
+   des morphoses, dossier atelier, **corps masculin**, rampe du cou).
+2. **Claude**, ensuite : selon les réponses — placer la tête aux morphoses (et la brancher dans `CO_Eudoria`),
+   refabriquer le corps masculin choisi sans vêtements et le réajuster au cou ; puis, au point de contrôle suivant,
+   le réajustement des vêtements ; enfin le catalogue généré depuis `CO_Eudoria` (étape 5) et le bilan (étape 8).
 
 ### Avant l'étape 2 (historique)
 - **Étape 1 terminée** (🟢 le 2026-11-28) : `etape-01-identite` fusionnée dans `main` (merge sans avance rapide), tag

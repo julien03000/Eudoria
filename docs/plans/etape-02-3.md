@@ -3,7 +3,9 @@
 - **Statut :** ✅ **Validé par le porteur le 2026-12-04** (décisions au § 3 bis) ; étape 1 faite, **point de contrôle 1 validé le
   2026-12-04** (§ 9.7) ; plugins activés et script de mise en place écrit (§ 9.8, 9.9) ; copie intacte vérifiée,
   contenu d'Epic en place, **règle R1** (étape 6), **retouches sans les visages** (étape 3) et **`CO_Eudoria`** (étape 4)
-  faits (§ 9.10) ; **point de contrôle 2 : en attente du porteur** (§ 9.11 : essai couleurs D6, connexion Epic).
+  faits (§ 9.10) ; point de contrôle 2 répondu le 2026-12-05 (§ 9.12) ; **session autonome n° 5** (§ 9.13) : **29 visages
+  fabriqués**, morphoses sans le cou (couture immobile, mesurée), test des coiffures, captures des corps masculins ;
+  **point de contrôle 3 : en attente du porteur** (§ 9.14 : emplacement des morphoses, corps masculin).
 - **Branche :** `etape-02-avatars`.
 - **Liée à :** ADR-0003 (C++, scripts Python), ADR-0005 (Git LFS), ADR-0009 (avatars), ADR-0010 (règle R1) ;
   plan 2.1 § 13–14 ; plan 2.2 (format et catalogue).
@@ -278,8 +280,8 @@ copie (356 copiés), 2ᵉ passage (0 copié), `-Check` OK.
 - **49 tests Unreal, 0 échec** (les 7 tests d'intégration sautés : noyau non lancé, leur code n'a pas changé).
 
 **Retouches sans les visages (étape 3)** — `unreal/Scripts/retouch_avatar_content.py`, lancé par `setup-avatars.ps1` :
-- état mesuré : sur les **6 coiffures**, seule l'afro a un groupe en « Cosserat Rods » (avec simulation) : passée en
-  « Angular Springs » ; les 5 autres l'étaient déjà (règle C7 : toutes les coiffures en « Angular Springs ») ;
+- état mesuré : sur les **5 coiffures** (« 6 » à l'origine : erreur corrigée le 2026-12-05), seule l'afro a un groupe en
+  « Cosserat Rods » (avec simulation) : passée en « Angular Springs » ; les 4 autres l'étaient déjà (règle C7 : toutes les coiffures en « Angular Springs ») ;
 - squelette du corps compatible avec celui du mannequin (animations de la 1.7) ;
 - **découverte** : en enregistrant le squelette, le moteur y note un « maillage d'aperçu » choisi **au hasard**
   (2 versions différentes du fichier sur 4 lancements) ; corrigé en fixant cet aperçu au corps (fonction C++
@@ -336,3 +338,126 @@ de lot plus petit possible) ; aucune n'a échoué.
    Avant son départ : fermer l'éditeur, le rouvrir et fabriquer **un visage de test de bout en bout** (rig et textures
    par le service d'Epic) pour vérifier que la connexion tient ; rapporter réussite, durée, taille sur disque, RAM libre
    au plus bas ; puis attendre son message de session autonome.
+
+### 9.13 Session autonome n° 5 (2026-12-05, 01:20 → 05:45) : visages, morphoses, coiffures, corps masculins
+
+**Vérification de la connexion (avant le départ du porteur)** : éditeur fermé puis rouvert, la connexion Epic tient (pas
+de portail). Visage de test Ada : rig 30 s, textures 12 s, assemblage réussi (~5 min), RAM libre au plus bas 0,23 Go ;
+mais une erreur Python levée par les messages d'Epic (« Cannot break link » dans 2 Control Rigs copiés) avait empêché
+l'enregistrement → corrigé (ces messages sont notés comme avertissements ; le vrai contrôle est le dossier produit).
+
+**RAM au départ** : 8,02 Go libres ; fermés normalement (sans forcer) : Discord (5 processus sur 6), Epic Games Launcher,
+Roblox, Riot, OVRServer ; Docker n'était pas lancé ; `wsl --shutdown`. Restés ouverts car ils **refusent la fermeture
+normale** (jamais forcés) : 1 processus Discord, `oculus-platform-runtime`, `OVRRedir`. Après : 7,94 Go libres.
+
+**P1 — les 29 visages : faits** (`unreal/Scripts/build_faces.py`, éditeur complet, fermé entre deux lots) :
+
+| Lot | Visages | Durée (lancement → fermeture) | Disque (atelier, cumul) | RAM libre départ / au plus bas | Remarques |
+|---|---|---|---|---|---|
+| 1 | Ada | 287 s | 797 Mo | 7,88 / 0,29 Go | 4 messages « Cannot break link » d'Epic, sans effet |
+| 2 | Aera, Aoi, Asha | 737 s | 2 386 Mo | 7,62 / 0,22 Go | — |
+| 3 | Bo, Bruce, Cameron, Celeste, (Dominic) | 1 152 s | 4 700 Mo | 9,17 / **0,00** Go | **manque de mémoire** au 5ᵉ visage (« Ran out of memory allocating 256 MiB… fichier de pagination insuffisant ») ; Dominic non enregistré, les 4 autres complets |
+| 3 bis | Dominic, Etta, Grace | 616 s | 6 232 Mo | 8,32 / **0,00** Go | 1ʳᵉ nouvelle tentative, lot plus petit : réussie → lots de **2** ensuite |
+| 4 | Isaiah, Jelena | 554 s | 7 219 Mo | 8,56 / 0,02 Go | — |
+| 5 | Jorge, Kelvin | 368 s | 8 250 Mo | 8,44 / 0,00 Go | — |
+| 6 | Lani, Lorenzo | 438 s | 9 347 Mo | 8,74 / 0,00 Go | — |
+| 7 | Mateo, Mikel | **2 214 s** | 10 372 Mo | 9,02 / 0,00 Go | démarrage **bloqué 30 min** : le cache d'Unreal (Zen server, données sur E:) n'a pas répondu, Unreal l'a relancé seul (« waited for 1784.8 seconds ») ; travail réel 349 s |
+| 8 | Omari, Orlando | 500 s | 11 486 Mo | 8,68 / 0,00 Go | — |
+| 9 | Sook-ja, Sunita | 433 s | 12 494 Mo | 9,06 / 0,13 Go | — |
+| 10 | Trey, Tuya | 478 s | 13 525 Mo | 8,86 / 0,32 Go | — |
+| 11 | Victor, Vivian | 473 s | 14 523 Mo | 8,89 / 0,32 Go | — |
+| 12 | Walter, Zuri | 443 s | 15 531 Mo | 8,75 / 0,33 Go | — |
+
+- **29 visages sur 29**, aucun refus du service d'Epic ; par visage : rig 19–40 s, textures 12–15 s, assemblage
+  65–190 s ; dossier `Built/<Nom>` 324–465 Mo + `Characters/MHC_<Nom>` ~110 Mo ; dossier commun 991 Mo.
+  **Total sur E: : 15,5 Go** (hors dépôt, `unreal/Content/AvatarFaces/`, ignoré par git). C: : −0,7 Go sur la session (la baisse
+  observée vient des données de l'application Claude, pas d'Unreal ; fichier d'échange sur E:).
+- **16 Go de RAM** : chaque visage amène la mémoire libre près de 0 (l'éditeur grossit de visage en visage) ; au-delà
+  de 3 visages par lancement, plantage. Avec 32 Go, des lots plus gros seront possibles.
+
+**Règles du projet et atelier** : la fabrication copie des Control Rigs et Animation Blueprints d'Epic dans
+`/Game/AvatarFaces/Built/Common` ; le test `NoBlueprintLogic` et le nouveau test des coiffures **sautent ce dossier**
+(`EudoriaBlueprintRules::IsWorkshopContent`, testé : un nom voisin n'est pas sauté) → question 2 du § 9.14.
+
+**P3 — test « chaque coiffure en Angular Springs » : fait** : `Eudoria.Editor.GroomSolvers` (5 coiffures d'Epic
+vérifiées : afro, tresses, sourcils, cils, duvet — et non 6 comme écrit au § 9.10) et son test du test
+`Eudoria.Editor.GroomSolversDetectsFault` (une coiffure en mémoire avec 2 solveurs interdits → 2 erreurs nommées).
+**51 tests Unreal, 0 échec** ; compilation sans avertissement.
+
+**P2 — morphoses sans le cou : faites, rejouables, mesurées** (`unreal/Scripts/make_identity_morphs.py`) :
+- une morphose `ID_<Nom>` par visage, sur les 4 niveaux de détail, écrite sur une **copie** de la tête d'Epic
+  (`/Game/AvatarFaces/Morphs/SKM_FaceIdentity`, 31 Mo avec les 29) : **le fichier d'Epic n'est pas modifié** (question 1) ;
+- **découverte** : la règle du prototype (mouvement × (1 − poids du cou)) **déplaçait la couture** avec le corps : les
+  92 sommets du bord bas du cou ont un poids de cou de 0,63 à 1,0 seulement. Ajout : une rampe douce de 0 sur la couture
+  à 1 à 5 cm de celle-ci ;
+- **mesure sur le fichier enregistré** (C++, `MeasureMorphTarget`, à partir des déplacements réellement stockés) :
+  **couture (93 sommets rendus) : 0,0 mm** et sommets « cou pur » : 0,0 mm, pour **les 29 visages × 4 niveaux** ;
+  visage : jusqu'à 60,8 mm (Jorge) ; Ada : 1,9 mm seulement (la tête de l'exemple d'Epic est **pratiquement Ada**) ;
+- **test du test** : une morphose de contrôle (tout de +1 cm) sur une copie jetable → la mesure voit bien 10 mm sur la
+  couture et le cou ; copie supprimée ;
+- **rejouable** : 2ᵉ exécution → mesures identiques pour les 29 visages (178 s et 232 s ; RAM au plus bas 0,32 Go).
+
+**Planches** (`unreal/Scripts/capture_avatar_boards.py` + `tools/avatars/compose-board.ps1` ; hors dépôt, dans
+`unreal/Saved/AvatarBoards/`) :
+- `morphs/comparaison-prototype.jpg` : **même disposition que la planche du prototype**
+  (`E:\Dev\Proto\AvatarEval\Saved\P3\P3_melanges_3_visages.jpg`) : Ada, Vivian, Kelvin, Lorenzo à 100 % et les 5 mêmes
+  mélanges. Les identités se lisent comme dans le prototype ; différences : tête nue (pas de tresses ni de sweat),
+  éclairage de studio, et cou fixe ;
+- `morphs/29-visages-face.jpg` (fabriqué par Epic / morphose 100 %) et `morphs/29-visages-profil.jpg` (couture du cou) ;
+- 128 captures en 222 s, aucune manquée.
+
+**P4 — corps masculin : captures et mesures préparées, choix NON fait** (décision du porteur) :
+- `bodies/tous-les-corps.jpg` (les 29) et `bodies/candidats-masculins.jpg` (17 candidats, face et profil) ;
+  mesures : `bodies/measure_bodies.json` (`unreal/Scripts/measure_bodies.py`) ;
+- **découvertes** :
+  1. les corps fabriqués sont **taillés sous les vêtements par défaut d'Epic** (t-shirt, short) : 23 780 sommets contre
+     30 455 pour le corps de l'exemple, et ils s'arrêtent au col → **aucun n'est utilisable tel quel** ; le corps choisi
+     devra être refabriqué **sans ces vêtements** (dans notre copie du personnage) ;
+  2. l'avatar garde la **tête de l'exemple** (qui porte les morphoses) : son cou est fixe ; le corps masculin devra donc
+     être **réajusté au cou** à cette couture. L'écart de **forme** de la couture (tête fabriquée contre tête de base,
+     sommet par sommet, décalage moyen retiré car le squelette l'absorbe) mesure l'ampleur de ce réajustement ;
+- candidats masculins (identifiés à vue, **à confirmer**), triés par écart de forme du cou (moyen / max, mm) :
+
+| Candidat | Taille (cm) | Largeur bras compris (cm) | Écart du cou moyen / max (mm) |
+|---|---|---|---|
+| Lani | 163,9 | 100,4 | 10,0 / 20,5 |
+| Walter | 178,3 | 102,9 | 10,3 / 19,5 |
+| **Lorenzo** | 184,1 | 108,5 | 12,4 / 23,4 |
+| Mateo | 188,5 | 113,0 | 16,1 / 22,9 |
+| Mikel | 182,4 | 113,6 | 16,2 / 25,8 |
+| Aoi | 178,8 | 109,7 | 18,1 / 27,4 |
+| Trey | 185,7 | 113,3 | 18,5 / 24,2 |
+| Kelvin | 180,2 | 107,1 | 22,4 / 31,3 |
+| Cameron | 185,9 | 114,4 | 22,5 / 35,3 |
+| Isaiah | 184,2 | 113,1 | 23,8 / 31,5 |
+| Victor | 187,9 | 115,2 | 26,3 / 33,4 |
+| Orlando | 189,8 | 114,6 | 31,5 / 42,5 |
+| Omari | 184,8 | 114,2 | 33,5 / 46,5 |
+| Dominic | 178,2 | 114,6 | 35,2 / 44,3 |
+| Bo | 181,3 | 113,1 | 42,5 / 52,2 |
+| Bruce | 194,2 | 121,9 | 43,3 / 52,9 |
+| Jorge | 186,7 | 121,1 | 55,0 / 71,4 |
+
+  (Corps féminin de l'exemple : 172,7 cm, 102,1 cm. Les tailles incluent la tête de chaque MetaHuman.)
+- **recommandation technique (pas une décision)** : **Lorenzo** — un des plus petits écarts de cou (12 mm), taille et
+  carrure moyennes d'homme (184 cm, 108 cm), donc un réajustement modéré des vêtements féminins existants ; déjà utilisé
+  comme visage masculin dans le prototype. Alternatives : **Walter** (cou le plus proche et carrure la plus proche du
+  corps féminin, mais silhouette plus âgée) ; **Lani** (cou proche mais 164 cm). À éviter techniquement : Jorge, Bruce,
+  Bo (cou et carrure très éloignés).
+- le **réajustement des vêtements attend son point de contrôle** (non commencé).
+
+**Autres constats** : la coiffure fabriquée de **Mateo** pend jusqu'au sol sur les captures (simulation du groom
+fabriqué dans l'atelier ; ces coiffures ne sont pas utilisées par le jeu) ; le service Zen bloqué une fois (lot 7).
+
+### 9.14 Point de contrôle 3 — questions au porteur
+1. **Où vivent les morphoses** (aujourd'hui : copie de la tête d'Epic dans l'atelier, hors dépôt, 31 Mo) ?
+   (a) retouche du fichier d'Epic par `setup-avatars.ps1` (mais elle dépend des visages fabriqués sur le PC, donc pas
+   d'empreinte fixe possible) ; (b) **notre propre tête** `/Game/Avatars/SKM_FaceIdentity` dans le dépôt (LFS, ~31 Mo),
+   paramètre `Head` de `CO_Eudoria` ; (c) rester hors dépôt et refaire les morphoses sur chaque PC (29 visages = ~1 h 30
+   et la connexion Epic). Recommandation : **(b)**.
+2. **Dossier atelier sauté par les vérifications** (`/Game/AvatarFaces`, R1 et coiffures) : d'accord ?
+3. **Corps masculin** : ton choix parmi les candidats (recommandation technique : Lorenzo) ; puis d'accord pour le
+   **refabriquer sans les vêtements par défaut** dans notre copie, et pour un **réajustement au cou** de la tête de base
+   (même méthode que les vêtements) ?
+4. **Rampe de 5 cm** au-dessus de la couture du cou : le rendu des planches te convient-il ?
+5. Pour info : le blocage de 30 min du service Zen (cache d'Unreal) ; je ne change pas sa configuration sans ton accord.
