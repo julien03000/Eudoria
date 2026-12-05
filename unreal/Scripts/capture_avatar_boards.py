@@ -32,7 +32,7 @@ MODE = os.environ.get("EUDORIA_BOARD_MODE", "morphs")
 SAVED = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir())
 OUT = os.environ.get("EUDORIA_BOARD_OUT") or os.path.join(SAVED, "AvatarBoards", MODE)
 SHOT_DIR = os.path.join(SAVED, "Screenshots", "WindowsEditor")
-SPACING = 400.0
+SPACING = 1000.0   # subjects side by side along X (they face +Y): far more than the camera distances
 assets = unreal.EditorAssetLibrary
 levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
 actors_sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
@@ -98,11 +98,11 @@ if MODE == "morphs":
     subjects.append(("head", [head.get_name(), body.get_name()], "head"))
     for face in faces:
         x += 1
-        made = spawn(assets.load_blueprint_class(blueprint(face)), unreal.Vector(0, x * SPACING, 0))
+        made = spawn(assets.load_blueprint_class(blueprint(face)), unreal.Vector(x * SPACING, 0, 0))
         subjects.append((face, [made.get_name()], "made"))
 else:
     for face in faces:
-        made = spawn(assets.load_blueprint_class(blueprint(face)), unreal.Vector(0, x * SPACING, 0))
+        made = spawn(assets.load_blueprint_class(blueprint(face)), unreal.Vector(x * SPACING, 0, 0))
         subjects.append((face, [made.get_name()], "made"))
         x += 1
 camera = spawn(unreal.CameraActor, unreal.Vector(300, 0, 160))
@@ -177,7 +177,7 @@ def aim(key, view):
     side = owner.get_actor_forward_vector()
     if view.startswith("corps"):
         target = owner.get_actor_location() + unreal.Vector(0, 0, 95)
-        distance, fov = 420.0, 30.0
+        distance, fov = 650.0, 30.0
     else:
         head = face.get_socket_location("head")
         target = unreal.Vector(head.x, head.y, head.z + 2.0) + facing * 4.0
