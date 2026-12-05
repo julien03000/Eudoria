@@ -54,7 +54,7 @@ Les fichiers d'Epic ne sont **jamais** retouchés à la main : `unreal/Scripts/r
 
 | Fichier | Retouche | Pourquoi |
 |---|---|---|
-| `MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly` | solveur des cheveux « Cosserat Rods » → **« Angular Springs »** (les 5 autres coiffures l'ont déjà) | l'afro d'Epic « explose » en 5.8 (ADR-0009, C7) |
+| `MetaHumans/Head/MH_Female_Groom_Afro/Hair_L_AfroCurly` | solveur des cheveux « Cosserat Rods » → **« Angular Springs »** (les 4 autres « grooms » l'ont déjà : tresses, sourcils, cils, duvet ; test Unreal `Eudoria.Editor.GroomSolvers`) | l'afro d'Epic « explose » en 5.8 (ADR-0009, C7) |
 | `MetaHumans/Common/…/Body/metahuman_base_skel` | squelette du corps **compatible** avec celui du mannequin ; maillage d'aperçu **fixé au corps** | jouer les animations de la 1.7 ; sans aperçu fixé, le moteur en prend un au hasard et le fichier enregistré change d'une fois sur l'autre |
 
 Une retouche donne **toujours les mêmes octets** (vérifié 3 fois en repartant de l'original) : leurs empreintes sont
@@ -67,6 +67,24 @@ on réenregistre ces empreintes :
 
 Les 3 Animation Blueprints / Control Rig d'Epic nécessaires ne sont **pas** retouchés : ils sont acceptés tels quels par
 la règle R1 (liste blanche `unreal/Config/EudoriaBlueprintWhitelist.txt`, ADR-0010).
+
+## 3 ter. Atelier des visages (hors dépôt, plan 2.3)
+
+Les 29 visages d'Epic sont **fabriqués sur ce PC** avec MetaHuman Creator (rig et textures par le service en ligne
+d'Epic : le **porteur** est connecté à son compte Epic, il tape lui-même ses identifiants). Tout ce que l'atelier produit
+va dans `unreal/Content/AvatarFaces/` (**ignoré par git**, ~0,5 Go par visage) ; le jeu n'y fait jamais référence. Les
+analyses du projet (règle R1, coiffures) **sautent ce dossier** : la fabrication y copie des Control Rigs d'Epic.
+
+| Script | Rôle | Lancement |
+|---|---|---|
+| `unreal/Scripts/build_faces.py` | copie un préréglage, rig « joints only », textures 2K, assemblage → `AvatarFaces/Built/<Nom>` | éditeur **complet**, par lots (`EUDORIA_FACES=Ada,Aera`) |
+| `unreal/Scripts/make_identity_morphs.py` | morphoses d'identité **sans le cou** `ID_<Nom>` sur une **copie** de la tête d'Epic (`AvatarFaces/Morphs/SKM_FaceIdentity`) ; mesure le cou sur le fichier enregistré | éditeur en ligne de commande |
+| `unreal/Scripts/capture_avatar_boards.py` | captures : visages (fabriqué / morphose / mélanges) ou corps entiers | éditeur complet (partie jouée dans l'éditeur) |
+| `unreal/Scripts/measure_bodies.py` | taille, épaules, hanches de chaque corps, et écart au corps féminin des vêtements | éditeur en ligne de commande |
+| `tools/avatars/compose-board.ps1` | assemble les captures en une planche annotée (JPEG) | PowerShell |
+
+Un visage déjà fabriqué est sauté (relancer ne change rien) ; pour le refaire, supprimer ses dossiers
+`AvatarFaces/Built/<Nom>` et `AvatarFaces/Characters/MHC_<Nom>`.
 
 ## 4. Plugins
 

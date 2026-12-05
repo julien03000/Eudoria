@@ -73,11 +73,6 @@ log["faces"] = faces
 log["mixes"] = [[list(p) for p in mix] for mix in mixes]
 
 # Throwaway level: the default template (sky, sun, floor), a game mode that only spawns a hidden default pawn.
-try:
-    perf = unreal.get_default_object(unreal.EditorPerformanceSettings)
-    perf.set_editor_property("throttle_cpu_when_not_foreground", False)   # keep rendering when not in front
-except Exception as error:
-    log["errors"].append("throttle: %s" % error)
 if assets.does_asset_exist(LEVEL):
     assets.delete_asset(LEVEL)
 levels.new_level_from_template(LEVEL, "/Engine/Maps/Templates/Template_Default")
