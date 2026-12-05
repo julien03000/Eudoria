@@ -376,7 +376,8 @@ unreal/
 │           └── EudoriaWelcomeScreen     # « Bienvenue, <pseudo> » (GET /v1/me), « Se déconnecter »
 │   └── EudoriaEditor/                   # module ÉDITEUR SEUL (jamais livré) : vérifications de l'éditeur
 │       ├── EudoriaBlueprintRules        # « aucune logique dans les Blueprints » (ADR-0003) et règle R1 (ADR-0010) + tests
-│       └── EudoriaAvatarEditorLibrary   # réglages d'assets inaccessibles en Python (aperçu de squelette, morphoses temps réel)
+│       ├── EudoriaAvatarEditorLibrary   # réglages d'assets inaccessibles en Python (aperçu de squelette, morphoses temps réel)
+│       └── EudoriaAvatarRules           # règles du contenu avatar : chaque coiffure en « Angular Springs » (C7) + tests
 └── Plugins/EudoriaCore/                 # plugin socle (Runtime), ne dépend d'aucun monde
     └── Source/EudoriaCore/
         ├── EudoriaCoreSettings          # CoreBaseUrl, délai par requête (10 s)

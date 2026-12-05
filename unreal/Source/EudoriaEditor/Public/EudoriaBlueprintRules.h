@@ -54,8 +54,19 @@ namespace EudoriaBlueprintRules
 	EUDORIAEDITOR_API TArray<FName> GetProjectContentRoots();
 
 	/**
+	 * Workshop folders: content made on this PC by our editor scripts, git-ignored and never referenced by the game
+	 * (/Game/AvatarFaces: the faces made with MetaHuman Creator, whose build copies Epic's Control Rigs and animation
+	 * Blueprints there). The project scans skip them; what the game takes from them is checked where it lands.
+	 */
+	EUDORIAEDITOR_API const TArray<FString>& GetWorkshopContentPaths();
+
+	/** True if the package (long name) is inside a workshop folder. */
+	EUDORIAEDITOR_API bool IsWorkshopContent(const FString& PackageName);
+
+	/**
 	 * Checks the whitelist, then every Blueprint (widget and animation Blueprints, Control Rigs included) and every
-	 * new-style Control Rig asset under the project content roots. Returns one line per problem, prefixed by the
+	 * new-style Control Rig asset under the project content roots
+	 * (workshop folders excepted). Returns one line per problem, prefixed by the
 	 * asset path; OutBlueprintCount = Blueprints and Control Rig assets checked.
 	 */
 	EUDORIAEDITOR_API TArray<FString> ScanProjectBlueprints(int32& OutBlueprintCount);

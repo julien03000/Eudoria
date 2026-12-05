@@ -403,6 +403,24 @@ namespace EudoriaBlueprintRules
 		return Roots;
 	}
 
+	const TArray<FString>& GetWorkshopContentPaths()
+	{
+		static const TArray<FString> Paths = {TEXT("/Game/AvatarFaces")};
+		return Paths;
+	}
+
+	bool IsWorkshopContent(const FString& PackageName)
+	{
+		for (const FString& Path : GetWorkshopContentPaths())
+		{
+			if (PackageName.StartsWith(Path + TEXT("/"), ESearchCase::IgnoreCase))
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
 	TArray<FString> ScanProjectBlueprints(int32& OutBlueprintCount)
 	{
 		TArray<FString> Problems;
@@ -427,6 +445,10 @@ namespace EudoriaBlueprintRules
 		OutBlueprintCount = 0;
 		for (const FAssetData& Asset : Assets)
 		{
+			if (IsWorkshopContent(Asset.PackageName.ToString()))
+			{
+				continue;
+			}
 			const UObject* Object = Asset.GetAsset();
 			if (!Object)
 			{
