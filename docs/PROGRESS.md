@@ -609,9 +609,9 @@ et le jeu continue à l'écran (vérifié).
   (League of Legends, ~3 Go) ouvert pendant la session ; aucune opération n'a échoué.
 
 **Prochaine étape exacte** — point de contrôle 2 de la 2.3 (plan § 9.11) :
-1. **Porteur** : trancher l'**essai couleurs (D6)** — (a) paramètres ajoutés à la main dans `CO_Eudoria`, ou
-   (b, recommandé) couleurs appliquées par le jeu en C++ ; dire quand il peut **se connecter à son compte Epic** dans
-   l'éditeur.
+1. ✅ **Porteur (2026-12-05)** : **D6 = méthode (b)** — couleurs de peau et de cheveux appliquées **en C++ par le jeu**
+   sur les matériaux générés, essai court avec l'acteur avatar (**2.4**) ; `CO_Eudoria` jamais modifié à la main.
+   Connexion Epic : faite par le porteur lui-même ; vérification par un visage de test (plan 2.3 § 9.12).
 2. **Claude**, avec la connexion du porteur : fabrication des **29 visages** et du **corps masculin** (MetaHuman Creator),
    puis morphoses sans le cou (retouches), catalogue généré depuis `CO_Eudoria` (étape 5), test des solveurs (étape 7).
 

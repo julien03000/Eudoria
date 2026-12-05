@@ -51,7 +51,7 @@ performances (2.7).
 | D3 | Recommandation : retouches des fichiers d'Epic **refaites par script** à chaque mise en place |
 | D4 | **29 visages** (précision du porteur, 2026-12-04 : **on garde les 29 même si c'est plus lent ou plus lourd** avec 16 Go ; si la mémoire coince, travail **par lots**, éditeur fermé entre deux lots, mesures de RAM notées ; 32 Go attendus vers Noël). Initialement : 29 s'ils restent **hors du dépôt**, 8 s'ils devaient aller dans le dépôt. Vérifier aussi que leurs **données dérivées** (morphoses dans `CO_Eudoria`, etc.) ne font pas exploser la taille du dépôt, et **mesurer la mémoire dans le jeu avec 29 visages** ; si c'est trop lourd, proposer un nombre au porteur |
 | D5 | **Les deux corps (féminin et masculin) dès la 2.3** |
-| D6 | **Oui** : teinte de peau et couleur des cheveux, **si l'essai court réussit** (contrat 1.6.0) |
+| D6 | **Oui** : teinte de peau et couleur des cheveux, **si l'essai court réussit** (contrat 1.6.0). **Méthode (b)**, décidée le 2026-12-05 (point de contrôle 2, § 9.12) : couleurs **appliquées en C++ par le jeu** sur les matériaux générés ; essai court avec l'**acteur avatar (2.4)** ; `CO_Eudoria` **jamais modifié à la main** |
 | D7 | Recommandation : chercher la cause de C4 (une demi-journée au plus), puis interdire ce niveau de détail si on ne trouve pas, en mesurant le coût |
 | D8 | Recommandation : n'activer **que** les plugins dont la liste des dépendances prouve le besoin ; liste présentée au point de contrôle 1 |
 | D9 | **Nouveau catalogue `eudoria-avatar-2`**, avec la **conversion des avatars existants** (de `-1` vers `-2`) |
@@ -328,3 +328,11 @@ de lot plus petit possible) ; aucune n'a échoué.
 3. **Ce qui peut avancer sans connexion** : l'étape 5 (catalogue généré depuis `CO_Eudoria`) et l'étape 7 (test Unreal
    « chaque coiffure en Angular Springs »). Le catalogue dépend des options finales de l'objet (corps masculin), donc
    mieux après les visages.
+
+### 9.12 Réponses du porteur (2026-12-05) : point de contrôle 2
+1. **D6 : méthode (b).** Les couleurs de peau et de cheveux seront appliquées **en C++ par le jeu** sur les matériaux
+   générés ; **essai court avec l'acteur avatar (2.4)**. `CO_Eudoria` **n'est pas modifié à la main**.
+2. **Connexion Epic** : le porteur est présent ; il se connecte **lui-même** (Claude ne tape jamais ses identifiants).
+   Avant son départ : fermer l'éditeur, le rouvrir et fabriquer **un visage de test de bout en bout** (rig et textures
+   par le service d'Epic) pour vérifier que la connexion tient ; rapporter réussite, durée, taille sur disque, RAM libre
+   au plus bas ; puis attendre son message de session autonome.
